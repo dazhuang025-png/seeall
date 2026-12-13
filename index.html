@@ -257,8 +257,8 @@
     --ink:#181917; --ink-2:#585B54; --ink-3:#6B6E64; --line:#E0DDD4; --line-strong:#C9C5B8;
     --accent:#9E3B24; --accent-ink:#8C3220; --accent-soft:#F1E4DC; --teal:#24584C;
   }
-  body.fs-small{--prose-size:16px}
-  body.fs-large{--prose-size:19.5px}
+  body.fs-small{--prose-size:15.5px}
+  body.fs-large{--prose-size:21px}
   .reader-bar{
     position:sticky; top:0; z-index:5; max-width:780px; margin:0 auto;
     display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -287,7 +287,7 @@
   .view-article .back-btn{display:none}
   .article-head{padding:16px 0 0}
   .article-head h1{font-family:var(--serif); font-weight:900; font-size:clamp(28px,5.4vw,40px); line-height:1.32; margin:14px 0 14px}
-  .article-head .standfirst{font-size:17px; color:var(--ink-2); line-height:1.8; margin:0 0 8px}
+  .article-head .standfirst{font-size:calc(var(--prose-size) * .97); color:var(--ink-2); line-height:1.8; margin:0 0 8px}
   .article-hero{margin:24px 0 8px; border:1px solid var(--line); background:var(--surface)}
   .article-hero img{width:100%; height:auto}
   .caption{font-size:12.5px; color:var(--ink-3); padding:10px 14px; line-height:1.6}
@@ -301,14 +301,14 @@
   }
   blockquote.pull cite{display:block; margin-top:10px; font-size:13.5px; font-weight:400; color:var(--ink-2); font-style:normal; font-family:var(--sans)}
   .factbox{
-    font-family:var(--sans); font-size:14.5px; line-height:1.8; background:var(--surface);
+    font-family:var(--sans); font-size:calc(var(--prose-size) * .83); line-height:1.8; background:var(--surface);
     border:1px solid var(--line); padding:18px 20px; margin:1.5em 0;
   }
   .factbox h3{font-size:14px; margin:0 0 8px; color:var(--accent-ink)}
   .factbox ul{margin:0; padding-left:1.2em}
   .sources{border-top:1px solid var(--line); margin-top:36px; padding:20px 0 8px}
-  .sources h2{font-family:var(--serif); font-size:18px; margin:0 0 10px}
-  .sources ul{margin:0; padding-left:1.2em; font-size:14.5px}
+  .sources h2{font-family:var(--serif); font-size:calc(var(--prose-size) * 1.03); margin:0 0 10px}
+  .sources ul{margin:0; padding-left:1.2em; font-size:calc(var(--prose-size) * .83)}
   .sources li{margin-bottom:7px; overflow-wrap:anywhere}
   .next-nav{display:grid; grid-template-columns:1fr 1fr; gap:0 36px; border-top:1px solid var(--ink); margin:32px 0 6px; padding-top:6px}
   .next-nav button{
@@ -324,16 +324,16 @@
   .defgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:1.4em 0; font-family:var(--sans)}
   .defgrid .def{background:var(--surface); padding:16px 18px}
   .defgrid .def h3{font-size:15px; margin:0 0 6px; color:var(--accent-ink)}
-  .defgrid .def p{font-size:14px; line-height:1.75; color:var(--ink-2); margin:0}
+  .defgrid .def p{font-size:calc(var(--prose-size) * .8); line-height:1.75; color:var(--ink-2); margin:0}
   .timeline{font-family:var(--sans); margin:1.4em 0; border-top:1px solid var(--line); padding:2px 0}
   .timeline .tl{display:flex; gap:18px; padding:13px 2px; border-bottom:1px solid var(--line)}
   .timeline .tl b{flex:0 0 108px; font-size:13.5px; color:var(--accent-ink); padding-top:2px}
-  .timeline .tl div{font-size:14.5px; line-height:1.7; color:var(--ink-2)}
+  .timeline .tl div{font-size:calc(var(--prose-size) * .83); line-height:1.7; color:var(--ink-2)}
   .timeline .tl div strong{color:var(--ink); display:block; font-size:15px}
   .person{font-family:var(--sans); border-top:1px solid var(--line); padding:16px 2px 6px; margin:6px 0}
   .person h3{font-size:16px; margin:0 0 4px}
   .person h3 span{font-size:13px; color:var(--ink-3); font-weight:400; margin-left:6px}
-  .person p{font-size:14.5px; line-height:1.8; color:var(--ink-2); margin:0 0 6px}
+  .person p{font-size:calc(var(--prose-size) * .83); line-height:1.8; color:var(--ink-2); margin:0 0 6px}
   .person p:last-child{margin-bottom:0}
   .person p b{color:var(--ink)}
   @media (max-width:680px){
