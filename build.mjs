@@ -27,9 +27,22 @@ if (!html.includes('guestbook.js')) {
   const js = '<script defer src="guestbook.js"></script>';
   html = html.includes('</body>') ? html.replace('</body>', `${js}\n</body>`) : html + js;
 }
+// Reader fixes (返回键/回顶部/阅读位置/标题/✕): same injection pattern.
+// reader-fix.js no-ops if the space export already carries the fix inline
+// (window.__SEEALL_READER_FIX__), so daily sync can never double-apply it.
+if (!html.includes('reader-fix.css')) {
+  const css = '<link rel="stylesheet" href="reader-fix.css" />';
+  html = html.includes('</head>') ? html.replace('</head>', `${css}\n</head>`) : css + html;
+}
+if (!html.includes('reader-fix.js')) {
+  const js = '<script defer src="reader-fix.js"></script>';
+  html = html.includes('</body>') ? html.replace('</body>', `${js}\n</body>`) : html + js;
+}
 await writeFile('dist/index.html', html);
 await copyFile('guestbook.js', 'dist/guestbook.js');
 await copyFile('guestbook.css', 'dist/guestbook.css');
+await copyFile('reader-fix.js', 'dist/reader-fix.js');
+await copyFile('reader-fix.css', 'dist/reader-fix.css');
 
 for (const name of await readdir('assets')) {
   if (!name.endsWith('.b64')) continue;

@@ -39,3 +39,15 @@
   文后留言区不要用 `#comments` 等锚点，滚动定位用 scrollIntoView。
 - 空间版无后端，页脚“留言”链到独立站全站墙（`#guestbook`）；
   文后留言只在独立站，空间每日导出同步不冲掉上述文件即可。
+
+## 阅读层修复（2026-12-13，木木实测反馈）
+
+- `reader-fix.js` + `reader-fix.css`，由 `build.mjs` 注入（同留言板方式），
+  独立于 `index.html`，每日同步覆盖 index.html 不会冲掉。
+- 修：返回键出站（打开文章 pushState 新增历史，popstate 开/关弹窗，
+  直达 #slug 返回先回列表）、回顶部按钮、sessionStorage 保存阅读位置
+  （刷新/返回恢复，列表新点开从头读）、标签页标题带文章名、工具栏 ✕ 关闭。
+- 空间版若已自带同类修复并设置 `window.__SEEALL_READER_FIX__`，
+  本文件自动跳过，避免双重处理历史记录。
+- **每日同步注意**：不要删 `reader-fix.js`、`reader-fix.css`，
+  也不要改 `build.mjs` 的注入逻辑。
