@@ -202,6 +202,23 @@
     text-decoration:underline; text-decoration-color:var(--line-strong);
     text-decoration-thickness:1px; text-underline-offset:4px;
   }
+  .colophon{
+    font-family:var(--serif); font-size:13px; line-height:1.8;
+    letter-spacing:.04em; color:var(--ink-2);
+  }
+  .colophon a{
+    color:inherit; text-decoration:underline;
+    text-decoration-color:var(--line-strong); text-decoration-thickness:1px;
+    text-underline-offset:4px; overflow-wrap:anywhere;
+  }
+  .colophon a:hover{color:var(--accent-ink); text-decoration-color:var(--accent)}
+  .site-in .colophon{
+    flex:1 1 100%; border-top:1px solid var(--line);
+    margin:8px 0 0; padding-top:14px;
+  }
+  .about-sheet .colophon{
+    border-top:1px solid var(--line); margin:20px 0 0; padding-top:14px;
+  }
 
   /* ---------- About dialog ---------- */
   .about-overlay{
@@ -566,6 +583,7 @@
       <!-- 留言入口预留位置：代码到手后在此接入 -->
       <a class="guestbook-note" id="guestbook-slot" href="https://seeall.bbroot.com/#guestbook">留言</a>
       <span class="site-meta">9 篇已收录 · 每日 09:30 更新</span>
+      <p class="colophon">柏拉那工作室出品 · 主编：柏拉那 · 耕牛：木芽 · 商务合作：<a href="mailto:admin@gezhe.ccwu.cc">admin@gezhe.ccwu.cc</a></p>
     </div>
   </footer>
 </main>
@@ -586,6 +604,7 @@
         <span><b>2026.12.09</b>起刊</span>
         <span><b>5–20 分钟</b>每篇读完</span>
     </div>
+    <div class="colophon">柏拉那工作室出品 · 主编：柏拉那 · 耕牛：木芽 · 商务合作：<a href="mailto:admin@gezhe.ccwu.cc">admin@gezhe.ccwu.cc</a></div>
   </div>
 </div>
 
