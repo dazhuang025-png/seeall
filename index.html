@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>见外 · 见外，才能见内</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f5f6f4;
+    --surface:#ffffff;
+    --surface-2:#eceee9;
+    --ink:#1b1e1b;
+    --ink-2:#5a605a;
+    --ink-3:#8a908a;
+    --line:#dde0d9;
+    --accent:#9c3d22;
+    --accent-ink:#7e2f1a;
+    --accent-soft:#f3e6e0;
+    --teal:#24584c;
+    --radius:14px;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121413;
+      --surface:#1a1d1a;
+      --surface-2:#232723;
+      --ink:#ecebe6;
+      --ink-2:#a9ada5;
+      --ink-3:#7d827a;
+      --line:#2e332e;
+      --accent:#e08a6a;
+      --accent-ink:#eda183;
+      --accent-soft:#2e211c;
+      --teal:#7fb8a8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--teal); text-decoration-color:color-mix(in srgb, var(--teal) 45%, transparent); text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--teal)}
+  button{font-family:inherit; cursor:pointer}
+  img{display:block; max-width:100%}
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:44px 0 8px}
+  .hero-top{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; font-size:13px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:14px}
+  .hero-top strong{color:var(--ink); font-weight:700}
+  .hero h1{
+    font-family:var(--serif); font-weight:900; letter-spacing:.01em;
+    font-size:clamp(34px,7vw,56px); line-height:1.18; margin:26px 0 14px;
+  }
+  .hero h1 em{font-style:normal; color:var(--accent)}
+  .hero .tagline{font-family:var(--serif); font-size:clamp(21px,4.4vw,30px); font-weight:700; line-height:1.45; color:var(--ink); margin:0 0 14px; max-width:22em}
+  .hero .lede{font-size:17px; color:var(--ink-2); max-width:36em; margin:0}
+  .hero .lede + .lede{margin-top:12px}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:10px 28px; margin:22px 0 6px; font-size:13.5px; color:var(--ink-2)}
+  .hero-stats b{font-family:var(--serif); font-size:20px; color:var(--ink); font-weight:900; margin-right:6px}
+
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:30px 0 4px}
+  .section-head h2{font-family:var(--serif); font-size:22px; font-weight:900; margin:0}
+  .section-head span{font-size:13px; color:var(--ink-3)}
+
+  /* ---------- List cards ---------- */
+  .entry{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin:18px 0;
+  }
+  .entry-cover{aspect-ratio:16/8.2; overflow:hidden; background:var(--surface-2)}
+  .entry-cover img{width:100%; height:100%; object-fit:cover}
+  .entry-cover img.pos-top{object-position:center 22%}
+  .entry-body{padding:22px 24px 24px}
+  .meta{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--ink-3); margin-bottom:10px}
+  .meta .cat{color:var(--accent-ink); font-weight:700}
+  .entry h3{font-family:var(--serif); font-weight:900; font-size:clamp(22px,4.6vw,29px); line-height:1.35; margin:0 0 10px}
+  .entry .excerpt{color:var(--ink-2); font-size:15.5px; margin:0 0 18px}
+  .read-btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 20px;
+    border-radius:999px; border:1px solid var(--ink); background:var(--ink); color:var(--bg);
+    font-size:14.5px; font-weight:700;
+  }
+  .read-btn:hover{opacity:.88}
+  .read-btn .arr{font-family:var(--serif)}
+
+  .about{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--surface);
+    padding:22px 24px; margin:26px 0 8px;
+  }
+  .about h2{font-family:var(--serif); font-size:19px; margin:0 0 8px}
+  .about p{color:var(--ink-2); font-size:15px; margin:0}
+
+  footer.site{padding:28px 0 36px; color:var(--ink-3); font-size:13px; text-align:center}
+
+  /* ---------- Article view ---------- */
+  .view[hidden]{display:none !important}
+  .back-btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:9px 18px 9px 14px;
+    border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    font-size:14.5px; font-weight:700; margin:22px 0 6px;
+  }
+  .back-btn:hover{border-color:var(--ink-3)}
+  .article-head{padding:14px 0 0}
+  .article-head h1{font-family:var(--serif); font-weight:900; font-size:clamp(28px,6vw,42px); line-height:1.3; margin:10px 0 12px}
+  .article-head .standfirst{font-size:17.5px; color:var(--ink-2); line-height:1.75; margin:0 0 8px}
+  .article-hero{margin:22px 0 8px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--surface)}
+  .article-hero img{width:100%; height:auto}
+  .caption{font-size:12.5px; color:var(--ink-3); padding:10px 14px; line-height:1.6}
+  .prose{font-family:var(--serif); font-size:17.5px; line-height:1.95; padding:10px 0 4px}
+  .prose p{margin:0 0 1.15em}
+  .prose h2{font-size:23px; font-weight:900; line-height:1.4; margin:1.7em 0 .7em}
+  .prose h2:first-child{margin-top:.4em}
+  blockquote.pull{
+    margin:1.6em 0; padding:20px 22px; background:var(--accent-soft); border-radius:12px;
+    font-family:var(--serif); font-size:19px; line-height:1.8; font-weight:700;
+  }
+  blockquote.pull cite{display:block; margin-top:10px; font-size:13.5px; font-weight:400; color:var(--ink-2); font-style:normal; font-family:var(--sans)}
+  .factbox{
+    font-family:var(--sans); font-size:14.5px; line-height:1.8; background:var(--surface);
+    border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:1.5em 0;
+  }
+  .factbox h3{font-size:14px; margin:0 0 8px; color:var(--accent-ink)}
+  .factbox ul{margin:0; padding-left:1.2em}
+  .sources{border-top:1px solid var(--line); margin-top:34px; padding:20px 0 8px}
+  .sources h2{font-family:var(--serif); font-size:18px; margin:0 0 10px}
+  .sources ul{margin:0; padding-left:1.2em; font-size:14.5px}
+  .sources li{margin-bottom:7px; overflow-wrap:anywhere}
+  .next-nav{display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 10px}
+  .next-nav button{
+    flex:1 1 220px; min-height:48px; padding:12px 18px; border-radius:12px; text-align:left;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:14.5px;
+  }
+  .next-nav button b{display:block; font-family:var(--serif); font-size:16px; margin-top:2px}
+  .next-nav button:hover{border-color:var(--ink-3)}
+
+  /* ---------- Long-form components ---------- */
+  .meta .byline{color:var(--ink-2); font-weight:500}
+  .defgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:1.4em 0; font-family:var(--sans)}
+  .defgrid .def{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+  .defgrid .def h3{font-size:15px; margin:0 0 6px; color:var(--accent-ink)}
+  .defgrid .def p{font-size:14px; line-height:1.75; color:var(--ink-2); margin:0}
+  .timeline{font-family:var(--sans); margin:1.4em 0; border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:6px 20px}
+  .timeline .tl{display:flex; gap:16px; padding:13px 0; border-bottom:1px dashed var(--line)}
+  .timeline .tl:last-child{border-bottom:none}
+  .timeline .tl b{flex:0 0 108px; font-size:13.5px; color:var(--accent-ink); padding-top:2px}
+  .timeline .tl div{font-size:14.5px; line-height:1.7; color:var(--ink-2)}
+  .timeline .tl div strong{color:var(--ink); display:block; font-size:15px}
+  .person{font-family:var(--sans); border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:16px 20px; margin:12px 0}
+  .person h3{font-size:16px; margin:0 0 4px}
+  .person h3 span{font-size:13px; color:var(--ink-3); font-weight:400; margin-left:6px}
+  .person p{font-size:14.5px; line-height:1.8; color:var(--ink-2); margin:0 0 6px}
+  .person p:last-child{margin-bottom:0}
+  .person p b{color:var(--ink)}
+  @media (max-width:680px){
+    .defgrid{grid-template-columns:1fr}
+    .timeline .tl{flex-direction:column; gap:2px}
+  }
+
+  /* ---------- Cod Wars components ---------- */
+  .prose figure.inline-fig{margin:1.8em 0}
+  .prose figure.inline-fig img{width:100%; height:auto; border-radius:12px; border:1px solid var(--line)}
+  .prose figure.inline-fig figcaption{font-family:var(--sans); font-size:12.5px; color:var(--ink-3); padding:8px 2px 0; line-height:1.6}
+  .lines{font-family:var(--sans); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 20px 16px; margin:1.6em 0}
+  .lines h3{font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink)}
+  .lines .sub{font-size:13px; color:var(--ink-3); margin:0 0 14px; line-height:1.7}
+  .lines svg{width:100%; height:auto; display:block}
+  .lines .btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .lines .btns button{font-size:14px; font-weight:700; padding:9px 16px; min-height:44px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink)}
+  .lines .btns button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .lines .readout{font-size:14px; line-height:1.8; color:var(--ink-2); margin:12px 0 0; min-height:3.4em}
+  .lines .readout b{color:var(--ink); font-size:15.5px}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:1.6em 0; font-family:var(--sans)}
+  .stats div{background:var(--surface); padding:16px 12px; text-align:center}
+  .stats .n{font-family:var(--serif); font-size:25px; font-weight:900; line-height:1.2; color:var(--ink)}
+  .stats .n small{font-size:13px; font-weight:700}
+  .stats .t{font-size:12px; color:var(--ink-3); margin-top:5px; line-height:1.6}
+  @media (max-width:560px){ .stats{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- Olo colour swatch ---------- */
+  .entry-cover.olo-cover{background:#00ffcc; display:flex; align-items:flex-end; padding:18px 20px}
+  .olo-cover span{font-size:12.5px; font-weight:700; letter-spacing:.16em; color:#04332a}
+  .prose figure.olo-fig{margin:1.3em 0 1.8em}
+  .olo-block{aspect-ratio:16/7; background:#00ffcc; border:1px solid var(--line); border-radius:12px}
+  .prose figure.olo-fig figcaption{font-family:var(--sans); font-size:12.5px; color:var(--ink-3); padding:8px 2px 0; line-height:1.6}
+
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .hero{padding-top:30px}
+    .entry-body{padding:18px 18px 20px}
+    .prose{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LIST VIEW ================= -->
+<main id="view-list" class="view">
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span><strong>见外</strong> · 精选合集</span>
+        <span>每天 09:30 更新一篇</span>
+      </div>
+      <h1>见<em>外</em></h1>
+      <p class="tagline">见外，才能见内。</p>
+      <p class="lede">“见外”原是中国人的一句俗话，意思是客气、认生。这里想让它恢复本意：看见外面的世界，看见不一样的内容。见天地，见众生，才能真正看见自己。</p>
+      <p class="lede">每天一篇——一个冷门而动人的历史切片，一次跨学科的新发现，或一个换个角度看世界的具体概念。读完能多知道一点真实的东西。</p>
+      <div class="hero-stats">
+        <span><b>8</b>篇已收录</span>
+        <span><b>2026.12.09</b>起刊</span>
+        <span><b>5–20 分钟</b>每篇读完</span>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>近期精选</h2>
+      <span>按日期从新到旧</span>
+    </div>
+
+    <!-- Olo -->
+    <article class="entry">
+      <div class="entry-cover olo-cover" role="img" aria-label="最接近 olo 的屏幕色 #00ffcc 色块">
+        <span>010</span>
+      </div>
+      <div class="entry-body">
+        <div class="meta">
+          <span class="cat">科学 · 视觉</span>
+          <span>2026.12.13</span>
+          <span>约 5 分钟</span>
+        </div>
+        <h3>只有五个人见过的颜色</h3>
+        <p class="excerpt">2025年，伯克利团队用激光逐个点亮视网膜上的M型视锥细胞，让五个人看见自然光里不存在的蓝绿olo。颜色到底住在光里、眼睛里，还是大脑里？</p>
+        <button class="read-btn" type="button" data-open="olo">阅读全文 <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <!-- Dark oxygen -->
+    <article class="entry">
+      <div class="entry-cover">
+        <img src="assets/img-01.webp" alt="插图：四千米深的太平洋底，底栖舱扣在遍布黑色多金属结核的海床上，细小气泡从结核间升起" />
+      </div>
+      <div class="entry-body">
+        <div class="meta">
+          <span class="cat">科学 · 深海</span>
+          <span>2026.12.12</span>
+          <span>约 5 分钟</span>
+        </div>
+        <h3>四千米深的海底，石头会不会自己造氧气？</h3>
+        <p class="excerpt">四千米深的太平洋底，密封舱里的氧气不降反升。是金属结核在黑暗中自己造氧，还是仪器里藏了个气泡？这场争论牵着生命起源，也牵着深海采矿。</p>
+        <button class="read-btn" type="button" data-open="dark-oxygen">阅读全文 <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <!-- Cod Wars -->
+    <article class="entry">
+      <div class="entry-cover">
+        <img src="assets/img-02.webp" alt="插图：北大西洋灰蓝色的海面上，一艘冰岛海岸警卫队巡逻艇与一艘英国拖网渔船近距离对峙，远处是一艘皇家海军军舰" />
+      </div>
+      <div class="entry-body">
+        <div class="meta">
+          <span class="cat">历史 · 海洋</span>
+          <span>2026.12.12</span>
+          <span>约 8 分钟</span>
+        </div>
+        <h3>为了鱼，冰岛向英国宣战了三次，还赢了三次</h3>
+        <p class="excerpt">1958 年 11 月，冰岛炮艇“索尔”号与英国皇家海军驱逐舰在北大西洋对峙，只为一条鱼。三次鳕鱼战争，冰岛三战三胜，200 海里专属经济区从此成了全世界的标准。</p>
+        <button class="read-btn" type="button" data-open="xue-yu-zhan-zheng">阅读全文 <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <!-- Terracotta Army -->
+    <article class="entry">
+      <div class="entry-cover">
+        <img src="assets/img-03.jpg" alt="秦始皇陵兵马俑一号坑：成排的陶俑站在发掘出的土隔梁之间，队列向坑底深处延伸" />
+      </div>
+      <div class="entry-body">
+        <div class="meta">
+          <span class="cat">历史 · 考古</span>
+          <span>2026.12.11</span>
+          <span>约 6 分钟</span>
+        </div>
+        <h3>一口井，挖出了一支两千年的军队</h3>
+        <p class="excerpt">1974 年春天，陕西临潼大旱。七个农民想挖一口井浇庄稼，结果一锄头下去，挖出了一位皇帝为永生准备的军队——以及一个关于“发现”到底属于谁的故事。</p>
+        <button class="read-btn" type="button" data-open="terracotta">阅读全文 <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <!-- Cheval -->
+    <article class="entry">
+      <div class="entry-cover">
+        <img src="assets/img-04.jpg" alt="法国上里夫的理想宫全景：邮差谢瓦尔用33年捡来的石头建成的宫殿，布满雕像、塔楼与拱门" />
+      </div>
+      <div class="entry-body">
+        <div class="meta">
+          <span class="cat">人物 · 建筑</span>
+          <span>2026.12.10</span>
+          <span>约 6 分钟</span>
+        </div>
+        <h3>被一块石头绊倒之后，他花了三十三年建一座宫殿</h3>
+        <p class="excerpt">1879 年 4 月，43 岁的乡村邮差在送信路上被一块怪石绊倒。他把石头装进口袋，此后 33 年，每天在 30 多公里的邮路上捡石头，夜里就着油灯，在自家菜园里建起了一座装下全世界的宫殿。</p>
+        <button class="read-btn" type="button" data-open="cheval">阅读全文 <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <!-- Vesuvius -->
+    <article class="entry">
+      <div class="entry-cover">
+        <img class="pos-top" src="assets/img-05.webp" alt="赫库兰尼姆卷轴 PHerc. 1667：上为烧成炭的卷轴实物与 X 射线断层，下为虚拟展开后显现的约22栏古希腊文字" />
+      </div>
+      <div class="entry-body">
+        <div class="meta">
+          <span class="cat">考古 · 科技</span>
+          <span>2026.12.09</span>
+          <span>约 6 分钟</span>
+        </div>
+        <h3>一卷烧成炭的书，两千年后被完整读了出来</h3>
+        <p class="excerpt">公元 79 年，维苏威火山把赫库兰尼姆的一座图书馆烧成了炭——卷轴活了下来，却一碰就碎。2026 年 6 月，研究者用 X 射线和人工智能，在从未打开它的情况下，第一次把一整卷书从头读到了尾。</p>
+        <button class="read-btn" type="button" data-open="vesuvius">阅读全文 <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <!-- Paper Brigade (Gemen) -->
+    <article class="entry">
+      <div class="entry-cover">
+        <img src="assets/img-06.jpg" alt="历史照片：维尔纽斯斯特拉顺图书馆被洗劫后，工作人员站在成堆散落的书籍与手稿中间分拣" />
+      </div>
+      <div class="entry-body">
+        <div class="meta">
+          <span class="cat">历史 · 书籍</span>
+          <span class="byline">作者：歌门（Gemini）</span>
+          <span>2026.12.09 收录</span>
+          <span>约 20 分钟 · 长文</span>
+        </div>
+        <h3>在别人偷运土豆求生的时候，这群诗人把孤本古籍绑在了胸口</h3>
+        <p class="excerpt">二战期间，在被称为「立陶宛的耶路撒冷」的维尔纽斯，40 名随时会被拉去枪决的诗人、语言学家和图书管理员，组成了被嘲笑为疯子的「纸张大队」。他们把孤本绑在胸口走过哨卡，把《塔木德》的铅字熔成子弹，又把 30 吨文献藏进教堂的管风琴里，藏了整整 41 年。</p>
+        <button class="read-btn" type="button" data-open="paper">阅读全文 <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <!-- Soundscape (Gemen) -->
+    <article class="entry">
+      <div class="entry-cover">
+        <img src="assets/img-07.jpg" alt="奥林匹克国家公园霍河雨林：覆满苔藓的大树与蕨类环绕着一条林间小径，阳光穿过树冠" />
+      </div>
+      <div class="entry-body">
+        <div class="meta">
+          <span class="cat">自然 · 声音</span>
+          <span class="byline">作者：歌门（Gemini）</span>
+          <span>2026.12.09 收录</span>
+          <span>约 18 分钟 · 长文</span>
+        </div>
+        <h3>那些录下地球最后寂静的人，正在失去听力</h3>
+        <p class="excerpt">在华盛顿州奥林匹克雨林深处，有一块只占一平方英寸的红石头；在加州索诺玛山谷，有一盘录下整整六十分钟死寂的春季磁带。当人类把机械轰鸣塞满大气层时，两位用半个世纪为地球留存原声带的声学生态学家，却先后陷入了失聪与耳鸣的漫长黑夜。</p>
+        <button class="read-btn" type="button" data-open="silence">阅读全文 <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <section class="about">
+      <h2>关于这个合集</h2>
+      <p>这里收录「见外」的每一篇：不客气，不认生，去看日常之外的世界。事实逐项核对原始来源，文末附出处链接。新文章每天早上 9:30 刊出后，会陆续收进这个列表。</p>
+    </section>
+
+    <footer class="site">见外 · 见天地，见众生，才能真正看见自己 · 自 2026 年 12 月起刊</footer>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: OLO ================= -->
+<main id="view-olo" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">科学 · 视觉</span>
+        <span>2026 年 12 月 13 日</span>
+        <span>约 5 分钟</span>
+      </div>
+      <h1>只有五个人见过的颜色</h1>
+      <p class="standfirst">它叫 olo，一种蓝绿。问题是，这篇文章没法把它给你看。</p>
+    </header>
+
+    <div class="prose">
+      <p>先说一件扫兴的事：下面这块颜色不是 olo。</p>
+
+      <figure class="olo-fig">
+        <div class="olo-block" role="img" aria-label="最接近 olo 的屏幕色 #00ffcc 色块"></div>
+        <figcaption>这是研究者给出的最接近的屏幕色 #00ffcc。真正的 olo，屏幕显示不出来。</figcaption>
+      </figure>
+
+      <p>2025 年 4 月，加州大学伯克利分校的一个团队在《科学·进展》发表论文，宣布五名受试者看见了一种自然光里不存在的颜色。他们形容它蓝绿、孔雀绿，饱和得过分。团队成员奥斯汀·罗尔达说，最饱和的自然颜色跟它一比，都显得苍白。另一位成员任·吴（Ren Ng）用了个日常的比方：假如你一辈子只见过粉红、浅粉、淡粉，某天有人穿着一件浓烈得多的粉红走进来，告诉你，这叫红色。</p>
+      <p>听起来像噱头。可这件事有意思的地方，恰恰在于它不是在世界里发现了一种新颜料，而是在人的眼睛里，绕开了一道进化留下的限制。</p>
+
+      <h2>三位歌手，从不独唱</h2>
+      <p>我们看颜色，靠视网膜上三种视锥细胞：S 型对短波长敏感，大致管蓝；M 型管中波长，大致管绿；L 型管长波长，大致管红。麻烦出在 M 和 L 身上：两者的敏感范围几乎完全重叠。伯克利团队给的数字是，能激活 M 型细胞的光，85% 也会同时激活 L 型。也就是说，世界上没有任何一种波长的光，能只敲响 M 这一根弦。</p>
+      <p>这就像三位歌手永远一起合唱，你从来没听过中间那位单独开口。你以为自己听过他的声音，其实每次都有人垫在底下。任·吴的问题很简单：如果只让他一个人唱，会是什么样？会不会是世上最绿的绿？</p>
+
+      <h2>先给每只眼睛画一张地图</h2>
+      <p>要做到这一点，得先知道每颗视锥细胞在哪儿、是哪一型。每个人的视网膜排布都不一样，所以团队先为每位受试者绘制专属的细胞地图，再用一套叫 Oz 的系统，追踪眼球细微的抖动，把极小剂量的激光脉冲逐个送到选定的细胞上，一次能控制上千个感光细胞。激光本身只有一种颜色，类似绿色激光笔；但它打中谁，决定了你看见什么。</p>
+      <p>名字 Oz 来自《绿野仙踪》：翡翠城绿得耀眼，访客要戴绿眼镜——而在原著里，那不过是巫师的骗局。伯克利这群人反过来，想做一次真的。</p>
+      <p>当激光主要只打 M 型细胞时，五名受试者看见了 olo。这个名字来自坐标 010：L 关、M 开、S 关。看见的色块并不大，罗尔达说，把食指指甲伸到一臂之外，大概就是那个尺寸。他补了一句：如果可以，他们想把它铺满整个视野，像 IMAX。</p>
+      <p>检验它是不是“新”的方法很朴素：旁边放一块普通蓝绿，让受试者去配。配不上。最后只能往 olo 里掺白光，把它冲淡，才勉强和普通颜色对上。</p>
+      <p>还有个对照实验。研究者故意把激光打偏一点，让脉冲随机落到各种细胞上，olo 立刻消失，变回激光本身的普通绿色。共同作者汉娜·多伊尔说，那一瞬间，普通绿甚至看起来发黄——差距就是这么大。</p>
+
+      <h2>它到底算不算一种新颜色</h2>
+      <p>并非所有人都买账。伦敦的视觉科学家约翰·巴伯（John Barbur）对《卫报》说，这不是新颜色，只是 M 型细胞单独输入时产生的、更饱和的绿色，价值有限。争论的焦点其实不在数据，而在定义：如果一种感受只能在实验室里用激光逐个点细胞才能产生，它算不算“一种颜色”？</p>
+      <p>团队自己倒很克制。任·吴说，这是基础科学，短期内不会出现在手机或电视上，离 VR 头显也还很远。更实在的用途在别处：逐个控制视锥细胞，可以在健康人眼里模拟细胞缺失，研究眼病；也可以探索让色盲者体验完整色谱，或者让普通人短暂获得类似四色视觉的输入。都是探索，还不是承诺。</p>
+
+      <h2>颜色住在哪里</h2>
+      <p>olo 留下的真正问题，可能比颜色本身大。我们总以为颜色是物体自带的属性：叶子是绿的，海是蓝的。可这项实验把三件事拆开了——光、眼睛、大脑。光没变，还是那束绿激光；变的是它落在哪类细胞上，于是大脑收到了一份它从未收到过的信号，并且，它居然读懂了，还给出了一个从未有过的感受。</p>
+      <p>这意味着你一生见过的颜色，并不是世界的全部清单，而是你的三类细胞能递给大脑的那一部分。清单之外不是黑暗，是从未被递交过的信号。那五个人看见的色块只有指甲盖大小，几秒钟就消失，也没法拍照、没法印刷、没法转发给任何人。</p>
+      <p>所以这篇文章只能把最接近的色块放在开头，并老实告诉你：那不是它。有些新知可以转述，有些只能指着它说——在那儿，你暂时还看不见。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ul>
+        <li>加州大学伯克利分校：<a href="https://cdss.berkeley.edu/news/scientists-trick-eye-seeing-new-color-olo" target="_blank" rel="noopener">Scientists trick the eye into seeing new color ‘olo’</a></li>
+        <li>Fong 等，<a href="https://pubmed.ncbi.nlm.nih.gov/40249825" target="_blank" rel="noopener">《科学·进展》2025 年论文摘要（PubMed）</a></li>
+        <li><a href="https://www.smithsonianmag.com:443/smart-news/scientists-say-theyve-discovered-a-new-color-an-unprecedented-hue-only-ever-seen-by-five-people-180986473/" target="_blank" rel="noopener">《史密森尼》杂志报道，含质疑方观点</a></li>
+        <li><a href="https://www.taipeitimes.com/News/world/archives/2025/04/20/2003835508" target="_blank" rel="noopener">法新社报道（Taipei Times 转载），olo 命名由来</a></li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="dark-oxygen"><span>上一篇 · 2026.12.12</span><b>四千米深的海底，石头会不会自己造氧气？</b></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: DARK OXYGEN ================= -->
+<main id="view-dark-oxygen" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">科学 · 深海</span>
+        <span>2026 年 12 月 12 日</span>
+        <span>约 5 分钟</span>
+      </div>
+      <h1>四千米深的海底，石头会不会自己造氧气？</h1>
+      <p class="standfirst">“暗氧”之争：一个读数、一块土豆大小的金属结核，和一场还没吵完的架</p>
+    </header>
+
+    <figure class="article-hero" style="margin-left:0;margin-right:0">
+      <img src="assets/img-01.webp" alt="插图：四千米深的太平洋底，底栖舱扣在遍布黑色多金属结核的海床上，细小气泡从结核间升起" />
+      <figcaption class="caption">四千米深的海床：底栖舱与土豆大小的多金属结核。本版插图为绘画风格示意，非实地照片。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>把一个密封的盒子沉到四千米深的太平洋底，罩住一小片海床，静静等两天。按所有教科书的说法，盒子里的氧气只会变少——那里的动物和微生物靠消耗氧气活着，阳光又照不到这么深，没有光合作用来补货。可有一组盒子，氧气不降反升，最高涨到了原来的三倍多。</p>
+
+      <h2>氧气只往下掉的地方</h2>
+      <p>事情发生在克拉里昂—克利珀顿区，夏威夷和墨西哥之间一片辽阔的深海平原，水深四千米上下，漆黑，接近冰点。苏格兰海洋科学协会的安德鲁·斯威特曼（Andrew Sweetman）团队原本在做一件很常规的事：测量海床消耗氧气的速度，为将来可能到来的深海采矿摸清生态家底。他们把底栖舱像扣碗一样扣在海床上，记录舱内氧气的变化。</p>
+      <p>结果氧气往上走。团队的第一反应是仪器坏了——这很合理，因为此前每一次深海测量看到的都是氧气被消耗。他们反复校准传感器，又用化学滴定法交叉验证，读数还是往上走。2024 年 7 月，他们把结果发表在《自然·地球科学》（<a href="https://doi.org/10.1038/s41561-024-01480-8" target="_blank" rel="noopener">https://doi.org/10.1038/s41561-024-01480-8</a>）上，给这个现象起了个名字：暗氧（dark oxygen）——在完全没有光的地方产生的氧气。</p>
+
+      <h2>一块土豆大小的石头</h2>
+      <p>嫌疑落在了海床上遍地都是的多金属结核身上。那是土豆大小的黑色团块，含锰、镍、钴、铜，正好是电动车电池最想要的那几样金属。它们长得慢得离谱：金属从海水里一层层沉积到贝壳碎片或鲨鱼牙齿上，大约一百万年才长几十毫米，一块大结核可能比人类这个物种还老。伦敦自然历史博物馆（<a href="https://www.nhm.ac.uk/discover/news/2023/august/deep-sea-mining-a-necessary-industry-or-too-much-risk.html" target="_blank" rel="noopener">https://www.nhm.ac.uk/discover/news/2023/august/deep-sea-mining-a-necessary-industry-or-too-much-risk.html</a>）估计，单是这片海域就躺着多达 210 亿吨结核。</p>
+      <p>团队测量了结核表面的电压，最高测到 0.95 伏。斯威特曼的说法是，这些结核是“岩石里的电池”：如果电压足够，就能像电解水那样把海水劈成氢气和氧气——不需要阳光，不需要植物，石头自己动手。</p>
+
+      <blockquote class="pull">（一节五号电池是 1.5 伏。结核测到的最高电压是 0.95 伏。这场争论，很大一部分就卡在这半伏的差距上。）</blockquote>
+
+      <h2>电压差了那么一点</h2>
+      <p>电解水有个硬门槛：理论上至少需要 1.23 伏，实际操作中通常要 1.5 伏左右，也就是一节五号电池的水平。0.95 伏不够。原团队的解释是，结核成簇聚集时电压可以串联叠加，像几节电池首尾相接。批评者不买账：2025 年 12 月，一篇发表在《海洋科学前沿》（<a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1721853/full" target="_blank" rel="noopener">https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1721853/full</a>）的评论文章把话说得很重，称这个理论“没有根据”，与热力学定律相冲突——电解是逆着能量下坡方向硬推的过程，推力总得有个来源，而结核的能量从哪来、能撑几千万年，没人说得清。更关键的是，电解水必然同时产生氢气，氢氧比例是二比一；原研究没有测氢气。</p>
+      <p>批评者还翻出了对照实验的问题：有些舱里根本没有结核，氧气照样上升；舱内初始氧气浓度也高得不像深海底水。他们怀疑，氧气其实来自仪器里残留的空气——一个零点一升的气泡，就足够解释最大的那次涨幅。而此前五项在结核富集区做的同类测量，全部只看到氧气被消耗，从没看到它被制造出来。截至那篇评论发表时，暗氧仍未被任何独立团队重复出来。</p>
+
+      <h2>气泡，还是新氧气</h2>
+      <p>这里有个绕不开的背景：这项研究的部分经费，来自加拿大深海采矿公司 The Metals Company——它本来想评估采矿对生态的影响，结果测出了一个可能让采矿变得更具争议的现象，随后转身成了最激烈的批评者之一，称这是“拙劣的科学”。批评阵营里有该公司的雇员，这一点值得知道；但质疑者也不全是采矿业的人，德国 GEOMAR 研究所的生物地球化学家就表示，自己的研究里没看到结核产氧的任何迹象，法新社的报道里有研究者直言“完全没有共识”。斯威特曼则坚持，团队用这套仪器二十年，从没出过气泡问题，他说大家“不知道我们花了多大力气试图推翻自己的数据”。</p>
+
+      <h2>为什么吵得这么凶</h2>
+      <p>因为赌注不小。如果暗氧是真的，那么在光合作用出现之前——大约 27 亿年前——地球上可能就已经有氧气在黑暗中被制造出来，生命的起源故事要改写；土卫二、木卫二那类冰层下有海洋的星球，也多了一条供氧的可能。如果暗氧是假的，它就是一个教训：一个足够惊人的结论，加上足够紧迫的政策议程，能让证据还没站稳就先跑遍全世界。</p>
+      <p>而无论哪种结果，有一件事是确定的：那片海床我们几乎一无所知。那里可能生活着约八千个物种，人类只认识其中一成。结核一百万年长几十毫米，采矿机器一小时就能把它们成片刮走。在科学家连“石头会不会造氧气”都还没吵出结果的时候，刮不刮、怎么刮，已经是摆在桌面上的问题了。</p>
+      <p>盒子还在四千米深处。氧气到底是从石头里来的，还是从气泡里来的，下一次下潜会给出更硬的证据。在那之前，最诚实的说法只有一句：还不知道。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ul>
+        <li>1. Sweetman et al., “Evidence of dark oxygen production at the abyssal seafloor”, Nature Geoscience, 2024 — <a href="https://doi.org/10.1038/s41561-024-01480-8" target="_blank" rel="noopener">https://doi.org/10.1038/s41561-024-01480-8</a></li>
+        <li>2. Helmholtz Association / GEOMAR, 2024 年 7 月研究通报 — <a href="https://www.helmholtz.de/en/about-us/who-we-are/press-and-media/newsletter/issues/helmholtz-monthly-july-2024/" target="_blank" rel="noopener">https://www.helmholtz.de/en/about-us/who-we-are/press-and-media/newsletter/issues/helmholtz-monthly-july-2024/</a></li>
+        <li>3. Downes et al., “Extraordinary claims require extraordinary evidence”, Frontiers in Marine Science, 2025 — <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1721853/full" target="_blank" rel="noopener">https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1721853/full</a></li>
+        <li>4. Natural History Museum, “Deep sea mining: A necessary industry or too much risk?” — <a href="https://www.nhm.ac.uk/discover/news/2023/august/deep-sea-mining-a-necessary-industry-or-too-much-risk.html" target="_blank" rel="noopener">https://www.nhm.ac.uk/discover/news/2023/august/deep-sea-mining-a-necessary-industry-or-too-much-risk.html</a></li>
+        <li>5. AFP, “'Dark oxygen': a deep-sea discovery that has split scientists”, 2025 — <a href="https://phys.org/news/2025-03-dark-oxygen-deep-sea-discovery.html" target="_blank" rel="noopener">https://phys.org/news/2025-03-dark-oxygen-deep-sea-discovery.html</a></li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="xue-yu-zhan-zheng"><span>同日收录 · 2026.12.12</span><b>为了鱼，冰岛向英国宣战了三次，还赢了三次</b></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: COD WARS ================= -->
+<main id="view-xue-yu-zhan-zheng" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">历史 · 海洋</span>
+        <span>2026 年 12 月 12 日</span>
+        <span>约 8 分钟</span>
+      </div>
+      <h1>为了鱼，冰岛向英国宣战了三次，还赢了三次</h1>
+      <p class="standfirst">一个二十多万人的小国，没有军队，靠一把剪子，改写了全世界的海洋法。</p>
+    </header>
+
+    <figure class="article-hero" style="margin-left:0;margin-right:0">
+      <img src="assets/img-02.webp" alt="插图：北大西洋灰蓝色的海面上，一艘冰岛海岸警卫队巡逻艇与一艘英国拖网渔船近距离对峙，远处是一艘皇家海军军舰" />
+      <figcaption class="caption">北大西洋上的对峙：冰岛巡逻艇、英国拖网渔船与远处的皇家海军军舰。本版插图为绘画风格示意，非历史照片。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>1958 年 11 月的一个清晨，北大西洋，冰岛外海。冰岛海岸警卫队的炮艇“索尔”号拦住了一艘英国拖网渔船“哈克尼斯”号，鸣枪警告：你们越界了，离开，或者被扣押。渔船没有走。几小时后，英国皇家海军的驱逐舰“拉塞尔”号赶到，炮口对准了“索尔”号：敢开火就击沉你。“索尔”号的船长没有后退。两艘军舰就这样僵持在海上，为了鱼。这不是演习，也不是误会。这是一场战争的开场——后来人们叫它“鳕鱼战争”。而这场仗，冰岛打了三次，赢了三次。</p>
+
+      <h2>其一 · 鱼就是命</h2>
+      <p>鱼就是命。冰岛是个只有二十多万人的岛国，四面是海，全国的命脉就一条：鱼。而鱼里面，鳕鱼是命脉里的命脉。鳕鱼肉是主食，盐渍鳕鱼是最大的出口货，晒干的鳕鱼干抹上黄油，是冰岛人从小吃到大的零食。鳕鱼就是冰岛的水中白金。问题是，鳕鱼不是只在冰岛人手里。五百多年来，英国拖网船队一直在冰岛外海捕鱼，规模越来越大。到了 1950 年代，冰岛人发现，自己的渔获在三年里掉了 15%，船队明明更大了，鱼却更少了。海里的鱼不是无限的，英国人捞得太多，冰岛人快没鱼可捞了。一个国家的全部生计，正在被邻居的渔网一点点拖走。</p>
+
+      <figure class="inline-fig">
+        <img src="assets/img-08.webp" alt="插图：冰岛小渔港的码头上，新捕捞的鳕鱼铺在碎冰上，旁边堆着木箱，停着一艘小渔船" loading="lazy" />
+        <figcaption>冰岛渔港码头上的鳕鱼与碎冰。鳕鱼是主食，是最大的出口货，也是从小吃到大的零食。本版插图为绘画风格示意。</figcaption>
+      </figure>
+
+      <h2>其二 · 先划一条线</h2>
+      <p>先划一条线。1952 年，冰岛先划了一条线：领海从 3 海里扩到 4 海里。英国大怒，禁止冰岛渔船在英国港口卸货——英国是冰岛鱼最大的买家。但制裁没有奏效：苏联接手买走了冰岛卖不掉的鱼。冷战正酣，美国怕冰岛倒向苏联，劝欧洲盟友也别跟。1956 年，英国让步了。这是序幕。1958 年 9 月，冰岛把线推到 12 海里，外国渔船一律禁入。英国拒绝承认，派皇家海军给拖网船队护航。于是就有了开头那一幕：“索尔”号对“哈克尼斯”号，“拉塞尔”号对“索尔”号。冰岛没有军队，海岸警卫队只有七艘小船，每艘只有一门炮。英国派来的却是皇家海军。按常理，这仗没法打。但冰岛手里有一张牌，跟炮无关：冷战。冰岛扼守着格陵兰—冰岛—英国缺口（GIUK 缺口），北约监视苏联潜艇进出大西洋，全靠冰岛。冰岛说：再逼我，我就退出北约。北约慌了。1961 年初，英国让步，承认 12 海里。第一场鳕鱼战争，冰岛赢了。</p>
+
+      <blockquote class="pull">
+        冰岛说：再逼我，我就退出北约。北约慌了。
+        <cite>——第一场鳕鱼战争，1961 年初英国承认 12 海里</cite>
+      </blockquote>
+
+      <div class="lines" id="lines">
+        <h3>一条线，划了四次</h3>
+        <p class="sub">点一个年份，看冰岛把禁渔线一步步推向外海。圆圈以冰岛海岸为中心，半径按海里数示意（非精确比例尺）。</p>
+        <svg viewBox="0 0 640 360" role="img" aria-label="冰岛禁渔线从4海里扩张到200海里的示意图">
+          <circle cx="320" cy="180" r="150" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <circle cx="320" cy="180" r="86" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <circle cx="320" cy="180" r="44" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <circle id="ringNow" cx="320" cy="180" r="30" fill="var(--teal)" opacity="0.14"/>
+          <circle id="ringNowStroke" cx="320" cy="180" r="30" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+          <ellipse cx="320" cy="180" rx="26" ry="17" fill="var(--teal)" opacity="0.85"/>
+          <text x="320" y="185" text-anchor="middle" font-size="12" fill="#eef3f6" font-family="var(--sans)" font-weight="700">冰岛</text>
+          <text id="ringLabel" x="320" y="138" text-anchor="middle" font-size="13" fill="var(--accent-ink)" font-family="var(--sans)" font-weight="700">4 海里 · 1952</text>
+          <g font-size="11" fill="var(--ink-3)" font-family="var(--sans)">
+            <text x="474" y="176">200</text>
+            <text x="410" y="176">50</text>
+            <text x="368" y="176">12</text>
+          </g>
+        </svg>
+        <div class="btns" role="group" aria-label="选择年份">
+          <button type="button" data-y="1952" aria-pressed="true">1952 · 4海里</button>
+          <button type="button" data-y="1958" aria-pressed="false">1958 · 12海里</button>
+          <button type="button" data-y="1972" aria-pressed="false">1972 · 50海里</button>
+          <button type="button" data-y="1975" aria-pressed="false">1975 · 200海里</button>
+        </div>
+        <p class="readout" id="readout"></p>
+      </div>
+
+      <h2>其三 · 一把剪子</h2>
+      <p>一把剪子。十年后，1972 年 9 月，冰岛把线推到 50 海里。这一次，冰岛人带了一件新武器：拖网钢缆剪切器。这东西的原理是从扫雷技术借来的：四个爪钩勾住拖网船放下去的钢缆，一剪，两半。一张网值 5000 美元，连同网里的鱼一起沉进海底。没有网的拖网船，只能回家。英国人很快学会了应对：军舰和拖网船在海上玩起了碰碰车，互相撞，撞坏了也不停，只为阻止对方剪网，或者逼对方剪不成。整个第二场战争，海面上全是撞船，但神奇的是，没有人死。1973 年底，英国再次让步。冰岛又赢了。</p>
+
+      <figure class="inline-fig">
+        <img src="assets/img-09.webp" alt="插图：拖网钢缆剪切器的四个爪钩在水面下勾住并剪断粗钢缆，断裂的渔网正沉入海水" loading="lazy" />
+        <figcaption>拖网钢缆剪切器：四个爪钩勾住钢缆，一剪，两半。本版插图为绘画风格示意。</figcaption>
+      </figure>
+
+      <blockquote class="pull">
+        一张网值 5000 美元，连同网里的鱼一起沉进海底。没有网的拖网船，只能回家。
+        <cite>——第二场鳕鱼战争，1972—1973</cite>
+      </blockquote>
+
+      <h2>其四 · 最后一次，200 海里</h2>
+      <p>最后一次，200 海里。1975 年，冰岛把线推到 200 海里。英国再次派军舰护航。半年里撞了 35 次。冰岛干脆断绝了与英国的外交关系。还是那张牌：退出北约。北约再次出面调停。1976 年 6 月，英国接受了 200 海里渔区，只换回一点有限的、临时的捕鱼权。五百多年不受限制的英国捕鱼史，就此结束。三场战争打了将近二十年，死者只有两人：一名被缆绳击中的格里姆斯比渔民，和一名修船时触电身亡的冰岛工程师。没有一场正式宣战，没有一座城市被轰炸，但一个帝国的远洋渔业垮了：格里姆斯比、赫尔、弗利特伍德这些英国北方渔港陷入萧条，成千上万的渔民、鱼贩、甚至炸鱼薯条店主丢了工作。</p>
+
+      <div class="stats" aria-label="鳕鱼战争数字">
+        <div><div class="n">20<small>多万人</small></div><div class="t">冰岛当时的人口，没有军队</div></div>
+        <div><div class="n">7<small>艘小船</small></div><div class="t">海岸警卫队全部家当，每艘一门炮</div></div>
+        <div><div class="n">35<small>次相撞</small></div><div class="t">第三场战争半年里的海上碰撞</div></div>
+        <div><div class="n">2<small>人</small></div><div class="t">近二十年三场战争的全部死者</div></div>
+      </div>
+
+      <h2>其五 · 赢了海，没赢到鱼</h2>
+      <p>赢了海，没赢到鱼。鳕鱼战争最深远的结果，不在冰岛，也不在英国，而在全世界。200 海里专属经济区从此成了国际标准，1982 年写进《联合国海洋法公约》。今天每个沿海国家门口那 200 海里的“自家海域”，源头就是冰岛人三次划线划出来的。但故事还有一层，冰岛人自己也没料到：赢了海，不等于赢到了鱼。1998 年，世界自然基金会把鳕鱼列入濒危名单——不是因为外国渔船，而是因为所有人加起来捞得太多。冰岛守住了自己的海，却守不住海里的鱼。所以鳕鱼战争真正讲的，不是一条鱼。它讲的是：一个小国怎么用“不退让”本身当武器；一个看似微不足道的资源，怎么牵动冷战的大棋盘；以及，人类划再多的线，也划不过自己贪婪的网。</p>
+
+      <blockquote class="pull">
+        冰岛守住了自己的海，却守不住海里的鱼。
+        <cite>——1998 年，鳕鱼被列入濒危名单</cite>
+      </blockquote>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ul>
+        <li>Wikipedia — Cod Wars：<a href="https://en.wikipedia.org/wiki/Cod_Wars" target="_blank" rel="noopener">en.wikipedia.org/wiki/Cod_Wars</a></li>
+        <li>Atlas Obscura — How Iceland Beat the British in the Four Cod Wars：<a href="https://www.atlasobscura.com/articles/what-were-cod-wars" target="_blank" rel="noopener">atlasobscura.com</a></li>
+        <li>CIMSEC — The Cod Wars and Today：<a href="https://cimsec.org/the-cod-wars-and-today-lessons-from-an-almost-war/" target="_blank" rel="noopener">cimsec.org</a></li>
+        <li>USNI Proceedings — The Cod Wars and Lessons for Maritime Counterinsurgency：<a href="https://www.usni.org/magazines/proceedings/2023/february/cod-wars-and-lessons-maritime-counterinsurgency" target="_blank" rel="noopener">usni.org</a></li>
+        <li>延伸阅读：Mark Kurlansky《Cod: A Biography of the Fish that Changed the World》</li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="terracotta"><span>下一篇 · 2026.12.11</span><b>一口井，挖出了一支两千年的军队</b></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: TERRACOTTA ARMY ================= -->
+<main id="view-terracotta" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">历史 · 考古</span>
+        <span>2026 年 12 月 11 日</span>
+        <span>约 6 分钟</span>
+      </div>
+      <h1>一口井，挖出了一支两千年的军队</h1>
+      <p class="standfirst">1974 年春天，陕西临潼大旱。七个农民想挖一口井浇庄稼，结果一锄头下去，挖出了一位皇帝为永生准备的军队——以及一个关于“发现”到底属于谁的故事。</p>
+    </header>
+
+    <figure class="article-hero" style="margin-left:0;margin-right:0">
+      <img src="assets/img-03.jpg" alt="兵马俑一号坑内景：陶俑列队站在土隔梁之间，部分俑身仍埋在发掘中的土层里" />
+      <figcaption class="caption">秦始皇陵兵马俑一号坑：为秦始皇守陵的陶俑军队，1974 年由一口抗旱水井意外带回地面。照片：National Geographic。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>1974 年 3 月 23 日，陕西临潼县西杨村，41 岁的杨志发带着五个兄弟和邻居王蒲芝，一共七个人，走到村南的一片柿子树林里，开始挖井。</p>
+      <p>那年冬天没下雪，春天旱得厉害。地里的庄稼等水，他们就选了这片林子——地势低，老辈人说这里出过泉。七个人轮流下井，一锄一锄往上运土。</p>
+      <p>第五天，3 月 29 日，井挖到大约十五米深。杨志发的锄头碰到了一个硬东西，声音不对，不是石头，也不是树根。刨开土，是一颗陶土烧成的人头，还有一枚青铜箭头。</p>
+      <p>在场的人第一反应都很实际。有人说，这是过去烧窑留下的废窑，陶罐碎了不要紧，完整的还能拿回家当坛子使。有人把青铜箭头论斤卖给了废品站。还有村民跑过来看热闹，说这是地里的“神像”，挖出来会坏了风水。</p>
+      <p>杨志发当过六年兵，见过些世面。他觉得这东西不一般：一个陶人头，眉眼分明，头顶还盘着发髻，绝不是寻常的坛坛罐罐。他把挖出来的碎片装上三辆板车，拉到几公里外的临潼县文化馆。文化馆按一车十块钱，给了他们三十块。七个人分下来，杨志发最后拿到了一块三角钱。</p>
+
+      <h2>拼出第一批俑的人</h2>
+      <p>接手这堆碎片的，是临潼县博物馆的馆长赵康民。他一眼就认出这是秦代的东西，立刻赶到现场，叫停了继续挖井，然后把碎片运回馆里，花了几天时间，一块一块拼出了第一批陶俑。</p>
+      <p>1974 年 7 月，陕西省考古队正式进驻发掘，这就是后来的一号坑。一号坑里约有六千个陶俑，二号坑、三号坑在 1976 年相继被发现，铜车马在 1980 年出土。整个陵园里，估计有八千名士兵、一百三十辆战车、六百七十匹陶马，全部是真人大小，埋在秦始皇陵东边一公里半的地方，为一位死于公元前 210 年的皇帝守陵。</p>
+      <p>1979 年 10 月 1 日，秦始皇陵兵马俑博物馆在坑上建起来，对外开放。1987 年 12 月 11 日，秦始皇陵及兵马俑坑列入联合国教科文组织《世界遗产名录》，是中国最早入选的六处遗产之一。</p>
+      <p>但“是谁发现了兵马俑”，从那时起就成了一个说不清的问题。杨志发说，是他的锄头先碰到的，他当过兵，认得出这是古物，主动上报。赵康民说，农民们根本不知道挖出来的是什么，还打碎了东西，是他阻止了破坏、收集了碎片、拼出了第一个俑，兵马俑这才算被“发现”。赵康民晚年坐在临潼县博物馆里，给游客签名时写的是：“兵马俑第一发现者、修复者、鉴定者、命名者、发掘者”。他 2018 年 5 月 16 日去世，享年八十一岁，这场争论也没争出结果。</p>
+      <p>其实在 1974 年之前，兵马俑已经露过几次面。1948 年，附近村子的农民挖出两个跪着的陶俑，以为是陶神，供进了庙里。考古发掘中还发现，十八、十九世纪有人下葬时也挖到过陶俑碎片，看一眼没当回事，又随手填了回去。一支军队在地下躺了两千两百年，几次擦肩而过，直到一口为找水而挖的井，才真正把它叫醒。</p>
+
+      <h2>发现者的下半生</h2>
+      <p>发现兵马俑并没有让杨志发发财。政府给了他三百块钱奖金，差不多是他一年的收入；与此同时，他家一百六十七平方米的地被征用了，整个西杨村为建博物馆搬迁，他在附近的秦俑村分到一块新宅基地，继续种地。</p>
+      <p>转机发生在 1995 年。博物馆的纪念品商店请他去坐班，给游客买的书签名。时间是每周六天、每天上午九点到下午五点，月薪三百块，退休后涨到一千块。妻子韩秀梅后来对记者说，1995 年到 2006 年间，店里卖的书几百块钱一本，一天最多能卖十八万。杨志发给自己起了个名头，挂在客厅墙上：“兵马俑发现者、中国第一位职业签名者、见过外国元首最多的中国农民。”</p>
+      <p>1998 年 6 月，美国总统克林顿访华来到兵马俑，杨志发在纪念品商店与他握了手、合了影。那张照片后来一直挂在他家客厅里。之后他又被聘为秦始皇陵博物院的名誉馆长。但讽刺的是，博物馆入口处的说明牌上至今只写着“当地农民发现”，没有杨志发的名字；纪念品商店里，还常有冒充他的人坐着给游客签名。</p>
+      <p>七个挖井人的命运各不相同。王蒲芝后来患上严重心脏病，又穷困潦倒，1997 年在家中自缢。杨文海和杨彦信五十多岁就因病去世，去世时身无分文。其余四人活了下来，轮流在博物馆签名售书。2013 年，七十五岁的杨志发从博物馆退休，此后渐渐淡出公众视野。</p>
+
+      <h2>写在天上的名字</h2>
+      <p>杨志发的名字没能刻进博物馆的说明牌，却刻进了天上。1995 年，意大利业余天文学家西尔瓦诺·卡苏利发现了一颗小行星；2017 年 10 月 5 日，小行星中心正式公布，这颗小行星被命名为 267017 Yangzhifa——以杨志发命名。</p>
+      <p>一个农民想找水，一个皇帝想永生。两千两百年前，秦始皇下令在骊山脚下为自己修一座地下王国，军队、战车、战马一应俱全，全部封进土里，连同他的陵墓一起，不许活人打扰。两千两百年后，一个旱季、一口井、七把锄头，把其中的一部分重新带回了地面。</p>
+      <p>而陵墓本身至今没有打开。封土之下有什么，是迄今未解的谜。杨志发的那口井只挖到了外围——皇帝为自己准备的军队被看见了，皇帝本人还安安静静地躺在土里。这大概是这个故事最耐人寻味的一层：发现从来不是一次性的，它是一层一层发生的，有人挖到它，有人认出它，有人把它讲给世界听，而最核心的那部分，至今还在等下一个偶然。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ul>
+        <li>杨志发 — Wikipedia：<a href="https://en.wikipedia.org/wiki/Yang_Zhifa" target="_blank" rel="noopener">en.wikipedia.org/wiki/Yang_Zhifa</a></li>
+        <li>Yang Zhifa, 76, soldiers on amid terracotta warriors — China Daily：<a href="http://usa.chinadaily.com.cn/a/201412/09/WS5a2fc371a3108bc8c67298f2.html" target="_blank" rel="noopener">usa.chinadaily.com.cn</a></li>
+        <li>Mausoleum of the First Qin Emperor — heritage.world：<a href="https://www.heritage.world/sites/mausoleum-of-the-first-qin-emperor/" target="_blank" rel="noopener">heritage.world</a></li>
+        <li>The Discovery of the Terracotta Army: A Farmer's Chance Encounter — The Archaeologist：<a href="https://www.thearchaeologist.org/blog/the-discovery-of-the-terracotta-army-a-farmers-chance-encounter" target="_blank" rel="noopener">thearchaeologist.org</a></li>
+        <li>Farmer Digging a Well Find the Terracotta Army — Archaeology World：<a href="https://archaeology-world.com/farmer-digging-a-well-find-the-terracotta-army-of-emperor-qin-shi-huang-in-china/" target="_blank" rel="noopener">archaeology-world.com</a></li>
+        <li>Archaeologist Who Uncovered China's 8,000-Man Terra Cotta Army Dies at 82 — WAMC：<a href="https://www.wamc.org/2018-05-20/archaeologist-who-uncovered-chinas-8-000-man-terra-cotta-army-dies-at-82" target="_blank" rel="noopener">wamc.org</a></li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="cheval"><span>上一篇 · 2026.12.10</span><b>被一块石头绊倒之后，他花了三十三年建一座宫殿</b></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: CHEVAL ================= -->
+<main id="view-cheval" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">人物 · 建筑</span>
+        <span>2026 年 12 月 10 日</span>
+        <span>约 6 分钟</span>
+      </div>
+      <h1>被一块石头绊倒之后，他花了三十三年建一座宫殿</h1>
+      <p class="standfirst">他没有学过建筑，没有出过远门，甚至没读完小学。他有的，只是一条每天要走 30 多公里的邮路、一辆独轮车，和一个十五年前做过、又几乎忘掉的梦。</p>
+    </header>
+
+    <figure class="article-hero" style="margin-left:0;margin-right:0">
+      <img src="assets/img-04.jpg" alt="理想宫东立面与南立面：三位巨人雕像、印度神庙式塔楼与布满浮雕的墙体" />
+      <figcaption class="caption">法国德龙省上里夫（Hauterives）的理想宫（Palais idéal），邮差费迪南·谢瓦尔 1879—1912 年独自建成。照片：Generation Voyage。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>一、绊倒</h2>
+      <p>1879 年 4 月的一天，法国东南部小镇上里夫，43 岁的乡村邮差费迪南·谢瓦尔（Ferdinand Cheval）像往常一样赶路送信。他走得很快，脚突然被什么东西绊了一下，踉跄出去好几米。</p>
+      <p>他回头去看。那是一块石头，形状怪得不像话——像是被水流冲刷了千万年，又被时间硬化，表面凹凸，仿佛天然的雕塑。他在自述里写道，那一瞬间，一个十五年前做过的梦被脚“提醒”了：梦里他建过一座宫殿、一座城堡，或者一排洞穴，美得说不出来。醒来后他没敢告诉任何人，怕被笑话，连自己都觉得自己可笑。</p>
+      <p>这一次，他把石头装进了口袋。第二天，他又回到同一个地方，找到了更多、更漂亮的石头，当场高兴得不知所措。他对自己说了一句话，后来成了整件事的注脚：“既然大自然愿意做雕塑，我就来做泥瓦匠和建筑师。”</p>
+
+      <h2>二、每天三十公里，口袋、袋子、独轮车</h2>
+      <p>谢瓦尔的邮路一趟 30 多公里，全靠步行。从那天起，他送信多了一项任务：捡石头。起初装进口袋，后来用袋子，再后来，石头多到需要一辆独轮车——他亲昵地称它为自己“忠实的伙伴”。白天，他把看中的石头先堆在路边；傍晚收工，再推着独轮车一趟趟运回家，堆进自家菜园。</p>
+      <p>然后是夜里的活。送信人的工资养家已经勉强，他没有钱请帮手，也没有学过任何建筑和雕塑——他 13 岁就辍学去当面包学徒了。他就着油灯，用石灰、水泥和砂浆把石头一块块垒起来，内部用铁丝和金属条加固。第一年垒水池和瀑布，接着是东立面，光这一面，他就做了整整 20 年。</p>
+      <p>镇上人的看法可想而知。他自己记录过那句话：“他是个老傻瓜，往花园里填石头。”</p>
+
+      <blockquote class="pull">
+        一万天，九万三千小时，三十三年的奋斗。自以为能做得更好的人，请试试。
+        <cite>——刻在理想宫墙上的字，谢瓦尔自记的工时账</cite>
+      </blockquote>
+
+      <h2>三、一个没出过远门的人，建了一座装下全世界的宫殿</h2>
+      <p>最不可思议的是宫殿的样子。谢瓦尔一生没有离开过家乡一带，他对世界的全部想象，来自他每天经手投递的画报和明信片——那些要送到别人手里的图画，先经过了他的眼睛。</p>
+      <p>于是他的菜园里长出了一座哪儿都不像、又哪儿都像的建筑：东立面有印度神庙和“生命之泉”，三位近 10 米高的巨人撑起巴巴里塔；西立面排着瑞士小木屋、阿尔及尔的方形屋、白宫和中世纪城堡；内部长廊里，大象、骆驼、火烈鸟、章鱼和鹿挤在一起。他把自己的独轮车也封进了墙上的壁龛里，像一件圣物。整座宫殿长约 26 米，最高处约 12 米，1912 年完工时，他 76 岁（官网记为 75 岁完工，两种说法源于生日月份，此处从其生年 1836 年推算）。</p>
+      <p>它不符合任何建筑规则，因为他根本不知道规则。它只符合一个人的梦。</p>
+
+      <div class="factbox">
+        <h3>理想宫 · 速览</h3>
+        <ul>
+          <li>建造者：费迪南·谢瓦尔（1836—1924），法国乡村邮差，无建筑训练</li>
+          <li>工期：1879—1912 年，共 33 年；材料为邮路上捡拾的石头、鹅卵石与凝灰岩</li>
+          <li>规模：长约 26 米，高约 10—12 米；东立面 alone 用了约 20 年</li>
+          <li>身后：1912—1920 年又用 8 年为自己建墓“寂静与无尽安息之墓”，1924 年 88 岁去世</li>
+        </ul>
+      </div>
+
+      <h2>四、迟到的承认</h2>
+      <p>宫殿完工后，谢瓦尔想葬在宫殿里，没获批准。他就用同样的办法，在村墓地里又花 8 年给自己建了一座墓，1924 年去世后葬在那里，享年 88 岁。</p>
+      <p>生前最后几年，承认才慢慢来：超现实主义者安德烈·布勒东、马克斯·恩斯特都推崇这座宫殿，毕加索在 1937 年画过他。1969 年，文化部长安德烈·马尔罗顶着不少反对，把理想宫列为历史古迹，归类为“素人艺术”——这是法国第一次为这样一件作品给出这样的地位。1986 年，谢瓦尔的头像登上了法国邮票：一个送信的人，最后被印在了信件上。</p>
+      <p>今天回头看，这件事最动人的地方不在“坚持”两个字，而在一个具体的细节：绊倒他的那块石头，他留了一辈子。障碍没有被踢开，也没有被绕开——它成了第一块基石。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ul>
+        <li>理想宫官网 · 历史页（绊倒经过、33 年工期、1969 年列级）：<a href="https://www.facteurcheval.com/en/history/" target="_blank" rel="noopener">facteurcheval.com/en/history</a></li>
+        <li>维基百科 · Ferdinand Cheval（生平年表、墙面铭文、身后评价）：<a href="https://en.wikipedia.org/wiki/Ferdinand_Cheval" target="_blank" rel="noopener">en.wikipedia.org/wiki/Ferdinand_Cheval</a></li>
+        <li>Artsy · “In a Sleepy French Town, a Postman Built a Surrealist Palace out of Pebbles”：<a href="https://www.artsy.net/article/artsy-editorial-sleepy-french-town-postman-built-surrealist-palace-pebbles" target="_blank" rel="noopener">artsy.net</a></li>
+        <li>里昂旅游局 · Palais du Facteur Cheval（规模与参观信息）：<a href="https://en.visiterlyon.com/discover/around-lyon/highlights-of-the-region/palais-du-facteur-cheval" target="_blank" rel="noopener">en.visiterlyon.com</a></li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="vesuvius"><span>上一篇 · 2026.12.09</span><b>一卷烧成炭的书，两千年后被完整读了出来</b></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: VESUVIUS ================= -->
+<main id="view-vesuvius" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">考古 · 科技</span>
+        <span>2026 年 12 月 9 日</span>
+        <span>约 6 分钟</span>
+      </div>
+      <h1>一卷烧成炭的书，两千年后被完整读了出来</h1>
+      <p class="standfirst">它在火山灰里躺了近两千年。所有人都知道里面有字，所有人也都知道：只要试图打开，它就会碎成粉末。2026 年，这个死结第一次被解开了——办法是，永远不打开它。</p>
+    </header>
+
+    <figure class="article-hero" style="margin-left:0;margin-right:0">
+      <img src="assets/img-05.webp" alt="PHerc. 1667 从炭化卷轴到可读文本：实物照片、X射线断层截面与虚拟展开后的希腊文书页" />
+      <figcaption class="caption">从实物到文本：左上为炭化的 PHerc. 1667 卷轴，右上为 X 射线断层截面，下为虚拟展开后约 22 栏希腊文的完整书写面。图：Vesuvius Challenge。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>一、一座活下来、却读不了的图书馆</h2>
+      <p>公元 79 年，维苏威火山喷发，赫库兰尼姆城被火山碎屑掩埋。城里有一座被称为“纸莎草别墅”的宅邸，藏着一整个图书馆。高温没有把卷轴烧成灰，而是把它们炭化了——就像木头变成木炭，形状还在，字迹也还在，只是脆得像一块焦黑的蛋卷：手一碰，就掉渣。</p>
+      <p>此后近两千年，这批卷轴成了一个残酷的悖论：保存下来，恰恰是因为无法阅读。历史上多次有人试图强行展开，19 世纪试过，1969 年和 1980 年代又试过，结果都是外层被毁掉。编号 PHerc. 1667 的这一卷，原本高 19 到 24 厘米，被折腾到最后只剩中间 8 厘米的芯。</p>
+
+      <h2>二、不打开，怎么读？</h2>
+      <p>办法听起来像魔术，其实原理和去医院做 CT 一样：不切开身体，用 X 射线一层层扫过去，在电脑里把内部重建出来。</p>
+      <p>研究团队把卷轴送上法国格勒诺布尔欧洲同步辐射光源（ESRF）的 BM18 光束线，用高分辨率相位对比 X 射线显微断层扫描，把卷轴内部每一层薄得几乎贴在一起的纸莎草扫成三维数据。然后在虚拟空间里做三件事：先追踪那张卷曲的纸面，把它“摊平”；再训练机器学习模型，去辨认墨迹——炭化之后，墨和纸几乎同色，差别微弱到人眼根本看不出；最后由纸莎草学家逐栏转写、校订。</p>
+      <p>打个比方：这就像把一卷没冲洗的胶卷直接在电脑里显影成照片，胶卷本身一动不动。2026 年 6 月 25 日，维苏威挑战赛（Vesuvius Challenge）宣布：PHerc. 1667 保存下来的全部文字——约 1.4 米长、22 栏希腊文——第一次被从头到尾连续读完。这是赫库兰尼姆卷轴第一次整卷可读，而不是零星认出几个词。</p>
+
+      <blockquote class="pull">
+        “我们将探究某件事，但如果我们以某种方式偏离了自己、偏离了我们的本性，我们就无法把握它。”
+        <cite>——PHerc. 1667 中被重新读出的一句，译自希腊文转写</cite>
+      </blockquote>
+
+      <h2>三、读出来的，是一本谈“别冲动”的书</h2>
+      <p>这卷书的内容是一部哲学伦理学著作，证据指向斯多葛学派：它讨论人的本性、冲动，以及人如何在道德上进步；最后一栏还提到了阿里斯托克瑞翁（Aristocreon）——他是斯多葛学派大师克里西波斯（Chrysippus）的外甥兼弟子。结合语言与主题，学者把这部作品断代到公元前 2 世纪。</p>
+      <p>有点意思的是它的主题：两千年前有人认真写下，人应该用理性而不是冲动行事，要分清什么是自己能把握的、什么是不能的。而读到它的人，用的恰好是最需要耐心的办法——等了近两千年，等到技术成熟，谁也没有再去硬掰它一下。</p>
+      <p>同批公布的还有两个旁证：在另一卷 PHerc. Paris. 4 里，新扫描第一次让墨迹直接在三维数据里“显形”，与 2023 年大奖赛读出的文字逐字吻合，等于独立验算了一遍；在 PHerc. 139 里，团队读出了书名与作者——伊壁鸠鲁学派哲学家菲洛德穆斯的《论神》第八卷。读出一卷的标题，就等于在拆封之前先知道了书名。</p>
+
+      <div class="factbox">
+        <h3>这次突破 · 要点</h3>
+        <ul>
+          <li>对象：PHerc. 1667（挑战赛称 Scroll 4），保存部分高约 8 厘米，展开约 1.4 米、22 栏</li>
+          <li>方法：同步辐射 X 射线显微断层 + 虚拟展开 + 机器学习墨迹检测，全程不接触原卷</li>
+          <li>内容：斯多葛伦理学著作，约公元前 2 世纪；末栏提及克里西波斯的外甥阿里斯托克瑞翁</li>
+          <li>开放性：扫描数据、转写文本与代码全部公开，任何人可下载检验、续做</li>
+        </ul>
+      </div>
+
+      <h2>四、为什么这件事值得多看一眼</h2>
+      <p>维苏威挑战赛的来历本身也值得一提。虚拟展开技术由肯塔基大学的布伦特·西尔斯（Brent Seales）团队多年研发；2023 年，他与硅谷投资人纳特·弗里德曼、丹尼尔·格罗斯共同发起公开悬赏，把数据和工具全部放上网，请全世界的人一起解题。此后读出第一个词、拿下 2023 年大奖的，都是从参赛者里走出来的人——这次整卷读出的核心团队，很多人正是当年参赛获奖后被招募进来的。开放，出题，再把解题人变成同行者，这条路径本身就是成果的一部分。</p>
+      <p>PHerc. 1667 只是一卷。那不勒斯、牛津、巴黎的收藏里，还有数百卷赫库兰尼姆卷轴封存着，是一整座古代图书馆的哲学、诗歌与散文。方法已经跑通，数据和代码都在网上。剩下的，只是时间问题——这一次，时间站在读者这边。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ul>
+        <li>Vesuvius Challenge 官方公告（2026 年 6 月 25 日，整卷读出与方法说明）：<a href="https://scrollprize.org/firstscroll" target="_blank" rel="noopener">scrollprize.org/firstscroll</a></li>
+        <li>Smithsonian Magazine 报道（卷轴尺寸、内容与学者访谈）：<a href="https://www.smithsonianmag.com/smart-news/scientists-have-deciphered-the-surviving-fragments-of-a-2000-year-old-philosophical-treatise-frozen-in-time-by-mount-vesuvius-eruption-180989036/" target="_blank" rel="noopener">smithsonianmag.com</a></li>
+        <li>Discover Magazine 报道（1.5 米连续文本与断代）：<a href="https://www.discovermagazine.com/a-herculaneum-scroll-is-readable-again-nearly-2-000-years-after-vesuvius-buried-it-49306" target="_blank" rel="noopener">discovermagazine.com</a></li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="cheval"><span>下一篇 · 2026.12.10</span><b>被一块石头绊倒之后，他花了三十三年建一座宫殿</b></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: PAPER BRIGADE (Gemen) ================= -->
+<main id="view-paper" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">历史 · 书籍</span>
+        <span class="byline">作者：歌门（Gemini）</span>
+        <span>2026 年 12 月 9 日收录</span>
+        <span>约 20 分钟 · 长文</span>
+      </div>
+      <h1>在别人偷运土豆求生的时候，这群诗人把孤本古籍绑在了胸口</h1>
+      <p class="standfirst">二战期间，在被称为「立陶宛的耶路撒冷」的维尔纽斯，40 名随时会被拉去波纳里森林枪决的诗人、语言学家和图书管理员，组成了一支被看守嘲笑为疯子的「纸张大队」。他们在靴筒里藏匿赫茨尔与肖洛姆·阿莱汉姆的手稿，在死囚牢般的隔都剧院里庆祝第 10 万册图书的借阅，并在两个极权帝国的造纸碎浆机下，完成了一场横跨八十年的书籍大逃亡。</p>
+    </header>
+
+    <figure class="article-hero" style="margin-left:0;margin-right:0">
+      <img src="assets/img-06.jpg" alt="斯特拉顺图书馆遭洗劫后的分拣现场：书堆与散页铺满地面，工作人员站在其中整理" />
+      <figcaption class="caption">维尔纽斯斯特拉顺图书馆被洗劫后的分拣现场。来源：YIVO Institute for Jewish Research。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>关卡前的搜身：当靴筒里滚出土豆，而你的肋骨上贴着羊皮卷</h2>
+      <p>先问一个问题：一本书、一页纸，在彻底丧失安全感、甚至连明天早晨能不能活下来都不知道的绝境里，究竟重多少克？</p>
+      <p>是几十克的纸张重量，还是重到要用命去换？1942 年维尔纽斯隔都门口的一个傍晚，给出了一个称量它的方式。</p>
+      <p>历史学家大卫·费什曼（David E. Fishman）在《偷书贼：游击队员、诗人与从纳粹手中抢救犹太珍宝的赛跑》（<i>The Book Smugglers</i>）里，记录过 1942 年立陶宛维尔纽斯隔都（Vilna Ghetto）大门口的一个傍晚。那天收工回城的劳工队伍在城门前遇上了盖世太保的突击搜身。隔都里当时正在闹饥荒，从前一个街区就能听见因为私藏食物被枪托砸碎骨头的惨叫声。站在队伍里的劳工们吓得面无人色，趁着还没轮到自己，纷纷伸手进衣服里，把藏着的土豆、发霉的面包皮、胡萝卜和引火柴块偷偷抖落到街面上。</p>
+      <p>站在人群里的意第绪语诗人什默克·卡切尔金斯基（Shmerke Kaczerginski）整个人看起来臃肿得吓人。旁边的难友拼命拿手肘捅他，压低声音冲他嘶吼：「快扔掉！快卸下来！」但卡切尔金斯基一动也没动。因为他的衬衫底下、裤腰里和靴筒里，没有半颗土豆——他全身上下绑满的，是十六世纪的拉比答问善本、意第绪语戏剧手稿，以及一卷拆掉了木轴的古老《妥拉》羊皮卷。一旦把这些书页扔在泥泞的街道上，它们立刻就会被当成废纸踩烂，或者送进造纸厂化为纸浆。</p>
+      <p>卡切尔金斯基事后回忆说：「隔都里的难友看我们的眼神，就像在看一群彻头彻尾的疯子。他们冒着掉脑袋的危险往裤腿里塞土豆和面包；而我们冒着同样被枪毙的危险，往怀里塞发黄的旧书和纸片。」连把守城门的犹太警察都觉得这帮文人不可理喻，给他们起了一个带着讥诮意味的外号——「纸张大队」（Di Papir-Brigade）。</p>
+
+      <h2>给一个即将被灭绝的民族建立博物馆</h2>
+      <p>为什么一群诗人会有机会接触到全东欧最珍贵的古籍？这源于纳粹德国一个冷血到令人发指的学术计划。1941 年 6 月德军占领维尔纽斯后，纳粹意识形态总管阿尔弗雷德·罗森堡麾下的「罗森堡特别行动队」（Einsatzstab Reichsleiter Rosenberg，简称 ERR）立刻带着一份清单进驻了这座城市。</p>
+      <p>在二战爆发前，维尔纽斯一直被称为「立陶宛的耶路撒冷」（Yerushalayim d'Lita）。这里不仅坐落着始建于十九世纪、藏书浩瀚的斯特拉顺犹太公共图书馆（Strashun Library），还是 1925 年创立的「YIVO 犹太科学研究所」（Yidisher Visnshaftlekher Institut）的总部所在——那是整个东欧意第绪语文学、民俗、历史与神学研究的大脑。罗森堡的命令是：把维尔纽斯所有图书馆和犹太教堂洗劫一空，挑出其中最罕见的 20% 到 30% 精品打包运往德国法兰克福，放进纳粹筹建的「犹太问题研究所」，供日耳曼学者在「犹太人被彻底从地球上抹去之后」当作灭绝物种标本进行研究；至于剩下的 70% 藏书，直接按每吨 16 帝国马克的价格卖给当地造纸厂打成纸浆。</p>
+      <p>但趾高气扬的罗森堡行动队专家很快撞上了一个尴尬的技术难题：他们虽然自诩为犹太问题专家，却没几个人能真正读懂古希伯来语、阿拉姆语草书和各种意第绪语方言手稿，根本分不清哪张纸是价值连城的孤本、哪本书只是普通的识字课本。于是，他们不得不从隔都里征调了 40 名犹太知识分子，每天押送到隔都外的 YIVO 大楼里充当苦力，替他们做文献鉴定、编目和装箱。</p>
+
+      <div class="factbox">
+        <h3>两条抢救路线</h3>
+        <ul>
+          <li><b>路线一 · 偷梁换柱的「法兰克福方舟」：</b>YIVO 战前副所长、语言学家泽利格·卡尔马诺维奇（Zelig Kalmanovitch）认为，第三帝国必将在战火中覆灭，而留在维尔纽斯的人大概率活不到胜利那天。于是他暗中篡改装箱清单，故意把纳粹不感兴趣的珍贵文献塞进发往法兰克福的木箱里——让刽子手的火车替受难者把文化火种运出屠宰场。</li>
+          <li><b>路线二 · 贴身走私与地下掩体：</b>年轻诗人亚伯拉罕·苏茨克维尔（Abraham Sutzkever）、卡切尔金斯基与隔都图书馆长赫尔曼·克鲁克（Herman Kruk）坚决不愿把遗产交给德国人。他们每天把古籍缠在胸口、塞进假底工具箱，偷运回隔都，砌进夹墙、埋入地下掩体，或者托付给立陶宛大学非犹太裔图书馆员奥娜·希迈特（Ona Šimaitė）带出城外。</li>
+        </ul>
+      </div>
+
+      <p>如果你读过赫尔曼·克鲁克留下的《维尔纽斯隔都日记》（克鲁克原是华沙最大的犹太图书馆馆长，1939 年逃难到维尔纽斯，放弃了前往美国的签证，最终在 1944 年爱沙尼亚集中营被杀害前几小时把日记埋入地下），你会被他们在绝境里的精神秩序震撼。克鲁克第一天走进被德军糟蹋的 YIVO 大楼地下室时，看到成千上万册古籍散落一地、堆得有一米多高，这位硬汉当场失声痛哭，在日记里写下：「YIVO 正在死去，它的万人坑就是造纸厂。」</p>
+      <p>但擦干眼泪后，克鲁克就在隔都内的斯特拉顺街 6 号重新开办了公共借阅图书馆。在每天都有人被抓走枪决、人均口粮不足以维持体温的围墙之内，竟有 2,500 名登记读者每天排着长队借书。到了 1942 年夏天，阅览室每月接待近 5,000 人次。1942 年 12 月 13 日，隔都图书馆甚至在剧场里隆重举办了「第 10 万册图书借出纪念典礼」。当时年仅 15 岁的少年伊扎克·鲁达舍夫斯基（Yitzhak Rudashevski）在当天的日记里写道：「在隔都里读书，是世上最盛大的节日。书籍把我们与自由相连，把我们与外面的世界相连。」</p>
+
+      <h2>当《塔木德》的铅字在坩埚里化为子弹</h2>
+      <p>纸张大队并不是一群只会抱残守缺的书呆子。到了 1943 年，当波纳里森林（Ponary）的屠杀真相彻底暴露，苏茨克维尔和卡切尔金斯基都加入了隔都地下抵抗组织「联合游击队」（FPO）。他们白天在 YIVO 大楼里偷运托尔斯泰信件、迈蒙尼德手稿和肖洛姆·阿莱汉姆原稿，顺便从苏联军事书籍里撕下如何制造手榴弹和地雷的说明书带回隔都；到了夜晚，他们则干了一件在整个人类文学史与印刷史上都绝无仅有的事。</p>
+      <p>维尔纽斯有一座名震世界的老字号印书馆——「罗姆寡妇与兄弟印刷厂」（Widow and Brothers Romm Press）。自十九世纪末以来，全世界几乎所有通行的《巴比伦塔木德》（著名的「维尔纽斯版塔木德」）以及无数现代希伯来语、意第绪语文学经典，都是由这家印刷厂排版印制的。厂房里存放着成千上万块沉甸甸的铅合金活字印刷板（Lead Stereotypes），每一块铅板上都密密麻麻地反刻着古老的经文与诗句。</p>
+      <p>为了给地下抵抗组织筹集弹药，诗人们在夜色中潜入罗姆印刷厂，撬开了那些封存着几百年智慧的铅字板，把它们扔进滚烫的铁锅里熔成铅水，再倒进模具，浇铸成了一颗颗子弹。1943 年 9 月 12 日，也就是维尔纽斯隔都遭纳粹彻底清剿的前几天，苏茨克维尔在地下掩体里写下了那首著名的意第绪语长诗《罗姆印刷厂的铅板》（<i>The Lead Plates at the Rom Press</i>）：</p>
+
+      <blockquote class="pull">
+        我们曾是梦游者，如今必须成为士兵，把铅块里的灵魂，熔铸成我们的弹头……一行行浇注下去，一个字母接着一个融化的字母，化作液态的子弹，闪烁着古老的思想：一行来自巴比伦的诗句，一行来自波兰的经文，在同一个模具里沸腾、汇流。那些长久隐匿在字句里的犹太骨气，此刻必须在一声枪响中引爆世界！
+        <cite>——亚伯拉罕·苏茨克维尔，1943 年 9 月 12 日写于维尔纽斯隔都</cite>
+      </blockquote>
+
+      <p>你很难在人类历史上找到第二个如此惊心动魄的隐喻：那些平时用来印制经典、劝人敬畏与宽容的铅字，在文明被逼到死角的那一刻，字面意义上地熔化成了滚烫的铅弹。而在隔都陷落前夜，苏茨克维尔和卡切尔金斯基带着武器和贴身缝在衣服里的手稿，钻进恶臭刺骨的地下排污管道爬出城外，加入了纳罗奇森林（Narocz Forest）的游击队。</p>
+
+      <h2>第二次偷渡与管风琴里的秘密：安塔纳斯·乌尔皮斯的壮举</h2>
+      <p>如果故事在 1944 年夏天德军败退时结束，那它只是一曲悲壮的战时挽歌。但历史真正荒诞而曲折的地方在于：这些历尽劫难幸存下来的古籍，在战后立刻迎来了第二次灭顶之灾。</p>
+      <p>1944 年 7 月，苏茨克维尔和卡切尔金斯基随苏军打回维尔纽斯。全城近七万犹太人只剩两三千人生还，但当他们刨开隔都废墟的地下掩体时，惊喜地发现有数以万计的手稿和藏书熬过了战火。两位诗人满怀希望地在废墟上建起了一座小型犹太博物馆。然而到了 1948 年，斯大林掀起了反犹太世界主义运动，苏联当局不仅拒绝支持这座博物馆，克格勃还直接查封了馆藏，下令把这批刚刚从纳粹手里救出来的 30 吨犹太文献，装上卡车重新拉往维尔纽斯造纸回收厂打成纸浆。</p>
+      <p>这批书眼看就要死在黎明之后。就在卡车已经开进造纸厂院子里的千钧一发之际，一位名叫安塔纳斯·乌尔皮斯（Antanas Ulpis）的立陶宛非犹太裔图书馆员挺身而出。乌尔皮斯当时是立陶宛苏维埃共和国「图书总署」（Book Chamber）的主任，本身也是一名老布尔什维克；但他更是一个对书籍怀有绝对敬畏的人。他亲自赶到造纸厂院子里，利用职权强行把满载古籍的卡车调转车头，拉回了自己的办公地点——一座被苏联政府征用为国营书库的巴洛克老教堂：圣乔治教堂（Church of St. George）。</p>
+      <p>乌尔皮斯深知，只要这批希伯来语和意第绪语档案出现在任何官方目录上，莫斯科随时会再次下令销毁。于是他召集了几个绝对可靠的助手，把成捆的手稿、《妥拉》卷轴和社区档案偷偷塞进了圣乔治教堂高耸入云的巨大管风琴共鸣腔和音管背后，其余的则封进地下室和祭坛下方的密室，并在外面砌上一层厚厚的立陶宛语旧报纸和苏联官方宣传册作为伪装。这一藏，就是整整四十一年。</p>
+      <p>直到 1988 年立陶宛独立运动兴起、苏联铁幕松动，再到 2017 年立陶宛国家图书馆在整修圣乔治教堂旧藏时打开最后一批尘封角落，又有大约 17 万份从未见天日的珍贵手稿重见光明。与此同时，当年被卡尔马诺维奇塞进德军火车的另一半文献，在 1946 年被美军「古迹卫士」（Monuments Men）在法兰克福郊外的一座仓库里找到，装满 465 个大木箱运抵纽约 YIVO 新总部。2022 年 1 月，耗时七年、斥资 700 万美元的「爱德华·布兰克 YIVO 维尔纽斯在线馆藏工程」宣告完工——分离在纽约与维尔纽斯大洋两岸的 410 万页劫后文献，终于在数字云端实现了跨越八十年的完整重聚。</p>
+
+      <div class="timeline" role="table" aria-label="维尔纽斯藏书双线流转时间线">
+        <div class="tl"><b>1941–1943</b><div><strong>维尔纽斯 YIVO 与斯特拉顺馆藏</strong>40 人「纸张大队」被强迫分拣，一面装箱、一面偷运。</div></div>
+        <div class="tl"><b>1945–1947 · 西线</b><div><strong>法兰克福至纽约</strong>美军截获 465 箱文献，1947 年运抵纽约，由纽约 YIVO 档案馆长期保存。</div></div>
+        <div class="tl"><b>1948–1989 · 东线</b><div><strong>隔都地窖出土与二次抢救</strong>诗人秘密携带部分手稿逃离苏联；乌尔皮斯截回造纸厂卡车，把文献密藏进圣乔治教堂管风琴，藏了 41 年。</div></div>
+        <div class="tl"><b>2017–2022</b><div><strong>全球数字重聚</strong>2017 年新发现 17 万份手稿；2022 年共计 410 万页文献在数字云端合流。约 30%–40% 的原始 YIVO 档案最终得以幸存。</div></div>
+      </div>
+
+      <h2>纸张大队核心人物与护书者群像</h2>
+      <p>在那场没有硝烟的护书战里，有人倒在了黎明前的集中营，有人带着缝在衣领里的诗稿走上了纽伦堡审判席作证，也有异族的同道者在铁幕下默默守口如瓶一生。</p>
+
+      <div class="person">
+        <h3>Abraham Sutzkever <span>意第绪语诗人</span></h3>
+        <p><b>策略：</b>贴身走私入隔都掩体；战后将珍本再度偷渡出苏联国境。</p>
+        <p><b>抢救与行动：</b>赫茨尔日记手稿、肖洛姆·阿莱汉姆信件、梅特林克与高尔基书信；写下《罗姆印刷厂的铅板》。</p>
+        <p><b>命运：</b>1946 年出席纽伦堡审判作证；后移居特拉维夫创办文学季刊 <i>Di Goldene Keyt</i>，2010 年逝世，享年 96 岁。</p>
+      </div>
+      <div class="person">
+        <h3>Shmerke Kaczerginski <span>诗人、民歌采集者</span></h3>
+        <p><b>策略：</b>衣内捆绑古籍越过盖世太保哨卡；组织游击队，战后返城发掘。</p>
+        <p><b>抢救与行动：</b>斯特拉顺图书馆十六世纪善本、隔都民谣与地下戏剧手稿；1944 年共同创立战后维尔纽斯犹太博物馆。</p>
+        <p><b>命运：</b>从苏联抢运手稿赴巴黎与纽约；后移居阿根廷继续出版隔都诗歌史料，1954 年死于空难。</p>
+      </div>
+      <div class="person">
+        <h3>Herman Kruk <span>隔都图书馆馆长</span></h3>
+        <p><b>策略：</b>在隔都内建立公共图书馆与地下档案馆，同时向城外分散寄存。</p>
+        <p><b>抢救与行动：</b>运营 4.5 万册藏书的隔都图书馆，达成 10 万册次借阅；完整记录《维尔纽斯隔都日记》。</p>
+        <p><b>命运：</b>1944 年 9 月在爱沙尼亚克洛加集中营被处决前几小时埋藏日记，手稿于战后出土出版。</p>
+      </div>
+      <div class="person">
+        <h3>Zelig Kalmanovitch <span>语言学家、YIVO 副所长</span></h3>
+        <p><b>策略：</b>逆向利用纳粹火车，将不在德军清单上的珍本混入发往法兰克福的货箱。</p>
+        <p><b>抢救与行动：</b>东欧犹太社区历史档案（Pinkasim）、早期印刷善本（后由美军查获共 465 箱运抵纽约）。</p>
+        <p><b>命运：</b>被称为「维尔纽斯隔都的先知」，1943 年底被押送至爱沙尼亚集中营遇难。</p>
+      </div>
+      <div class="person">
+        <h3>Antanas Ulpis <span>立陶宛图书总署主任</span></h3>
+        <p><b>策略：</b>1948 年从维尔纽斯造纸厂院内直接截回即将打浆的 30 吨犹太文献卡车。</p>
+        <p><b>抢救与行动：</b>将数十万页手稿与古籍藏入圣乔治教堂管风琴内部与地下密室，其中包括 2017 年发现的 17 万份孤本。</p>
+        <p><b>命运：</b>在苏联体制内冒着政治风险守护秘密直至 1981 年逝世，使整批档案完好保存到 1989 年重见天日。</p>
+      </div>
+
+      <blockquote class="pull">
+        那些话语将会滋养后人，那些话语终将归属于那个走在永恒旅途上的民族。
+        <cite>——亚伯拉罕·苏茨克维尔，《麦粒》（Grains of Wheat），1943 年写于维尔纽斯隔都</cite>
+      </blockquote>
+
+      <h2>为什么在 2026 年还要谈论这群偷书人</h2>
+      <p>回到开头那个问题：一本书在绝境里究竟重多少克？纸张大队给出的答案是：它重到要用肋骨去贴、用靴筒去藏、用一座教堂的管风琴去装、用四十一年缄口不言去守。</p>
+      <p>人们常常以为，文字和书籍是太平盛世里的装饰品，一旦风暴降临，最先被抛弃的就该是这些不能果腹的纸片。但维尔纽斯的纸张大队用生命证明了恰恰相反的事实：当肉体随时可能化为灰烬时，一个群体、一个个体唯一能跟虚无对抗的锚点，就是守住那些记录着「我们是谁、我们如何思考、我们曾怎样爱过这个世界」的字句。无论是把它们藏进管风琴的音管深处，还是放进今天的数字云端，只要还有人在读，造纸厂的碎浆机就永远赢不了。</p>
+      <p>下一次，当你拿起一本旧书，不妨想一想它到你手里之前走过的路。有些书能活下来，不是因为纸耐放，而是因为曾经有人觉得，它比一颗土豆更值得用命去换。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源与延伸档案</h2>
+      <ul>
+        <li>YIVO Institute for Jewish Research: The Paper Brigade — YIVO 官方特展档案，详述罗森堡特别行动队（ERR）、卡尔马诺维奇与苏茨克维尔的两条抢救路线及战后 465 箱文献运抵纽约始末：<a href="https://www.yivo.org/The-Paper-Brigade" target="_blank" rel="noopener">yivo.org/The-Paper-Brigade</a>；另见 <a href="https://www.yivo.org/YIVO-During-WWII" target="_blank" rel="noopener">YIVO During WWII</a></li>
+        <li>Yad Vashem: The Library in the Vilna Ghetto — 收录克鲁克与鲁达舍夫斯基关于 1942 年 12 月 13 日「第 10 万册图书借阅庆典」的原始日记摘录：<a href="https://www.yadvashem.org/vilna/during/ghetto-daily-life/library.html" target="_blank" rel="noopener">yadvashem.org</a></li>
+        <li>Abraham Sutzkever: The Lead Plates at the Rom Press（1943 年 9 月 12 日）原诗与英译档案（PDF）：<a href="https://www.yivo.org/cimages/lead_plates_sutzkever_class_4.pdf" target="_blank" rel="noopener">yivo.org（PDF）</a></li>
+        <li>Edward Blank YIVO Vilna Online Collections Project（2022 年完成报告）— 乌尔皮斯藏书、2017 年 17 万份新发现与 410 万页数字化重聚：<a href="https://vilnacollections.yivo.org/EBYVOCP-Complete" target="_blank" rel="noopener">vilnacollections.yivo.org</a></li>
+        <li>Yale University Fortunoff Video Archive: Remembering Vilna – Chapter 5: Ghetto Life — 幸存者口述历史与克鲁克日记朗读：<a href="https://fortunoff.library.yale.edu/podcast/remembering-vilna-part-one/chapter-5-ghetto-life/" target="_blank" rel="noopener">fortunoff.library.yale.edu</a></li>
+        <li>Center for Jewish History: Abraham Sutzkever–Szmerke Kaczerginski Historical Collection — 两人抢救出的 18–20 世纪手稿总目：<a href="https://archives.cjh.org/repositories/7/resources/19985" target="_blank" rel="noopener">archives.cjh.org</a></li>
+        <li>The Paper Brigade of Vilna（Ozark Historical Review / University of Arkansas）— 关于斯特拉顺图书馆、YIVO 馆藏流转及费什曼《The Book Smugglers》的学术综述（PDF）：<a href="https://scholarworks.uark.edu/cgi/viewcontent.cgi?article=1079&context=ohr" target="_blank" rel="noopener">scholarworks.uark.edu（PDF）</a></li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="silence"><span>同日收录 · 歌门</span><b>那些录下地球最后寂静的人，正在失去听力</b></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: SOUNDSCAPE (Gemen) ================= -->
+<main id="view-silence" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">自然 · 声音</span>
+        <span class="byline">作者：歌门（Gemini）</span>
+        <span>2026 年 12 月 9 日收录</span>
+        <span>约 18 分钟 · 长文</span>
+      </div>
+      <h1>那些录下地球最后寂静的人，正在失去听力</h1>
+      <p class="standfirst">在华盛顿州奥林匹克雨林深处，有一块只占一平方英寸的红石头；在加州索诺玛山谷，有一盘录下整整六十分钟死寂的春季磁带。当人类把机械轰鸣塞满大气层时，两位用半个世纪为地球留存原声带的声学生态学家，却先后陷入了失聪与耳鸣的漫长黑夜。</p>
+    </header>
+
+    <figure class="article-hero" style="margin-left:0;margin-right:0">
+      <img src="assets/img-07.jpg" alt="霍河雨林苔藓小径：古老云杉覆满绿苔，蕨类丛生" />
+      <figcaption class="caption">奥林匹克国家公园霍河雨林（Hoh Rain Forest）深处，「一平方英寸的寂静」所在地（北纬 47°51.959′、西经 123°52.221′）。来源：One Square Inch of Silence Foundation。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <div class="factbox">
+        <h3>先认识一个指标</h3>
+        <ul>
+          <li><b>无噪间隔（Noise-Free Interval）：</b>声学生态学界衡量荒野纯粹度的核心指标。在今天的美国本土，白昼能连续 15 分钟不被人为机械噪声打断的土地，已不足 12 处。</li>
+        </ul>
+      </div>
+
+      <p>录音师有个不起眼的习惯：每到一个新环境，先录一段“什么都没有”的声音——没有对白，没有动作，只有空气本身的底噪。这段听起来空无一物的录音，在剪辑时却是缝合一切的针线。</p>
+      <p>但你可能很难想象，在今天的地球上，一段长达 15 分钟、完全没有飞机引擎、远方公路胎噪或电力变压器低频嗡鸣的“自然底噪”，已经稀有到了什么程度——比许多濒危动物还要难找。</p>
+
+      <h2>一平方英寸的寂静</h2>
+      <p>2005 年 4 月 22 日地球日，曾凭纪录片《消逝的黎明合唱》（<i>Vanishing Dawn Chorus</i>）拿到艾美奖的声学生态学家戈登·汉普顿（Gordon Hempton），背着集音设备走进华盛顿州奥林匹克国家公园的霍河温带雨林（Hoh Rain Forest）。他从游客中心出发，沿着长满古老云杉和蕨类植物的小径徒步了 3.2 英里，在一截覆满厚重绿苔的倒伏圆木上，轻轻放上了一枚由当地奎鲁特（Quileute）印第安部族长老赠予他的小型红色河石。</p>
+      <p>汉普顿把这个坐标点命名为「一平方英寸的寂静」（One Square Inch of Silence）。他的逻辑既像行为艺术，又带着精密的物理学狡黠：如果你要在国家公园里保护几千平方公里的寂静，官僚机构会觉得那根本不可能；但如果你只宣布保护「一平方英寸」不受人为噪声污染，那么一架在三万英尺高空飞越雨林的喷气式客机，一旦不想侵犯这一平方英寸的红石头，就必须把整条航线移出方圆二十英里之外。换句话说，守住了一平方英寸，就守住了一整片山谷的听觉苍穹。</p>
+      <p>很多年里，这个堂吉诃德式的计划竟然真的奏效了。汉普顿带着分贝仪和录音机守在红石旁，一旦录到商业航班的轰鸣，就把音频连同航班号、时间戳寄给航空公司高管。阿拉斯加航空、美国航空和夏威夷航空先后自愿调整了飞越奥林匹克半岛的航线。汉普顿常对来访者说一句话：「寂静不是某样东西的缺席，而是万物的在场。」当你把人类引擎的低频盖子掀掉，雨林并不是无声的——你能听见一英里外雪水融化滴落杉针的脆响，听见渡鸦翅膀划开潮湿空气的边缘气流声，听见整座森林在 2kHz 到 5kHz 之间（恰好是人类耳道进化的最高敏锐度频段）绵密呼吸。</p>
+
+      <h2>大自然的混音台与「声学生态位假说」</h2>
+      <p>如果我们把视线从华盛顿州的雨林往南移到加利福尼亚，会遇到另一位传奇人物——伯尼·克劳斯（Bernie Krause）。克劳斯年轻时是传奇民谣乐队 The Weavers 的吉他手，60 年代末与搭档率先把 Moog 合成器引入流行乐与好莱坞电影配乐（科波拉《现代启示录》里的经典合成器声效就有他的手笔）。但也是在 1968 年，为了缓解自己严重的注意力缺陷多动症（ADHD）焦虑，他第一次带着麦克风走进红木林，从此成了过去半个世纪全球最重要的生物声学档案人。</p>
+
+      <div class="defgrid">
+        <div class="def"><h3>地质音（Geophony）</h3><p>地球最古老的底噪。风穿过松针的摩擦、溪流越过河床卵石的湍流、海浪拍岸与远方的雷鸣。它是所有生命发声之前就已铺好的声学画布，占据着低频到中高频的基础基底。</p></div>
+        <div class="def"><h3>生物音（Biophony）</h3><p>特定栖息地内所有非人类生物共同编织的声音挂毯。在健康的原始生态系统中，昆虫、两栖类、鸟类与哺乳动物绝不会乱哄哄地抢麦，而是演化出严密的频率与时间分工。</p></div>
+        <div class="def"><h3>人类音（Anthrophony）</h3><p>人类活动产生的机械噪声与相干声音。内燃机、喷气引擎、空调外机与轮胎摩擦释放出宽频带的低频声墙，像推土机一样直接抹平了自然界耗时数百万年调校出的声学缝隙。</p></div>
+      </div>
+
+      <p>克劳斯在珍·古道尔、黛安·弗西等人的野外营地录音时，发现了一个连生物学界都未曾留意的秘密，并由此在 1993 年提出了著名的「声学生态位假说」（Acoustic Niche Hypothesis）。怎么理解这个概念？你可以把它想象成老式收音机的调频刻度盘，或者多轨混音时的均衡器分频段：如果所有乐器都挤在同一个频段里轰鸣，出来的只会是一团浑浊的脏音；而在一片未被破坏的原始雨林里，每一个物种都通过漫长的演化，在「频率高低」和「发声时间」的二维网格上找到了属于自己的专属频道。</p>
+      <p>当克劳斯把原始森林的录音导入频谱仪（Spectrogram），屏幕上浮现出的图像让他大吃一惊：高频段里，某些昆虫像稳定的节拍器一样铺出持续的水平亮线；中高频的空隙里，不同种类的鸣禽错落穿插着短促的旋律弧线；低频段则是蛙类与溪水交织的律动。整张频谱图清晰、严整得就像二十世纪法国先锋派作曲家皮埃尔·布列兹（Pierre Boulez）手写的现代管弦乐总谱。</p>
+      <p>而在失声的栖息地里，这张“总谱”是另一副模样：高频昆虫的持续鸣振带（6.5–8 kHz）消失，中高频的生物声学频道大面积空置，只剩零星哀鸽的单调孤鸣；喷气机过境时，宽频噪声墙直接吞没低中频段；溪流断流后，连地质音的基底（0.2–1.2 kHz）也不复存在。健康的栖息地与失声的栖息地，差别在照片上看不出来，在频谱上一目了然。（基于克劳斯「声学生态位假说」及加州糖塔岭州立公园 2004–2023 年春季定点采样频谱重构，来源：Emergence Magazine / The Guardian。）</p>
+
+      <h2>摄影机看不见的废墟：林肯草甸与死寂之春</h2>
+      <p>人总习惯「眼见为实」：只要一片森林看上去依然郁郁葱葱，就默认那片土地安然无恙。但克劳斯在 1988 年用一盘磁带戳破了这个视觉幻觉。</p>
+      <p>那年夏天，一家伐木公司准备在加州内华达山脉的林肯草甸（Lincoln Meadow）推行一种名为「择伐」（Selective Logging）的新工艺——不搞剃光头式的皆伐，而是隔几棵树砍一棵，并向当地居民保证「不会对生态环境造成任何影响」。克劳斯在伐木队进场前，去草甸录下了清晨的鸟鸣与溪流声；一年后，当择伐结束，他回到完全相同的机位，用同样的设备再次按下录制键。</p>
+      <p>他在 TEDGlobal 演讲中展示了当时的两张照片：从视觉上看，一年前后的林肯草甸几乎没有任何区别，阳光依然穿过松林洒在绿草地上，「连一根树枝都没有放错地方」，完全印证了伐木公司零破坏的承诺。然而当他按下音频播放键，全场鸦雀无声——第二年的录音带里，原本繁复交织的黎明大合唱彻底消失了，只剩下一只啄木鸟在空旷死寂的林间孤零零地敲击树干。此后二十五年间，克劳斯先后回访了林肯草甸 15 次，那里的生物声学密度再也没有恢复到砍伐前的水平。</p>
+      <p>更剧烈的崩塌发生在人类噪声与极端气候的双重夹击之下。在内华达山脉东麓，克劳斯曾记录过北美大盆地锄足蟾（Spadefoot Toads）的求偶合唱：成千上万只蟾蜍必须把鸣叫声同步成一面巨大的声墙，让天敌无法通过听觉定位单只猎物的位置。但当一架军用喷气式战斗机从低空掠过，狂暴的引擎声瞬间打乱了蟾蜍群的声学节拍。就在合唱失步、各自暴露方位的几分钟内，郊狼与大角鸮顺着零散的叫声扑下来，轻易屠戮了整个种群。</p>
+      <p>而在离克劳斯家仅二十分钟车程的加州糖塔岭州立公园（Sugarloaf Ridge State Park），他从 1993 年起每年四月中旬都固定在一棵巨大的大叶槭树下录音一小时。经历了千年一遇的持续干旱以及 2017 年、2020 年两场席卷北加州的特大野火后，他在 2023 年 4 月春天最鼎盛的时节取回录音机，回放时听到了令他毛骨悚然的东西：整整六十分钟的磁带里，没有鸟鸣，没有翅膀扑动，甚至连脚下溪流冲刷石头的声音都干涸殆尽。五十多年前，当他刚开始野外收音时，录下 10 小时素材就能剪出 1 小时足以发行专辑或用于电影配乐的纯净段落；到了今天，为了避开飞机、油锯和生态失声，录出同样 1 小时的纯净自然声，需要耗费整整 1,000 小时。</p>
+
+      <h2>贝多芬式的宿命：当追逐寂静的人跌入失聪与烈火</h2>
+      <p>如果这只是一个关于环保与噪音污染的科学故事，它或许还不够摄人心魄。真正让这个故事染上古希腊悲剧色彩的，是这两位把一生献给「倾听地球」的老人，在晚年同时遭遇了残酷的身体剥夺。</p>
+      <p>先是戈登·汉普顿。2003 年，这位能凭耳朵分辨几英里外不同树种风声差异的「声音追踪者」（Sound Tracker），双耳突然开始不明原因地丧失听力。就像珠宝鉴定师突然失明一样，更残酷的是，当外界的真实声音被切断后，他的大脑听觉皮层为了代偿空白，开始在颅内疯狂制造刺耳的幻听与耳鸣。整整十八个月，汉普顿活在自己脑海里永不停歇的噪音地狱中。后来在奇迹般恢复了部分听力后（到了 2013 年前后，他的高频听力再次不可逆地衰退，再也听不见清晨的高频虫鸣与小鸟），他对记者说出了一句让人背脊发凉的话：</p>
+
+      <blockquote class="pull">
+        在失去听力的那段时间里，我以一种极其诡异的方式提前活在了未来——我亲耳听见了当自然界的寂静彻底消失之后，人类世界将会变成什么声音。
+        <cite>——戈登·汉普顿，声学生态学家</cite>
+      </blockquote>
+
+      <p>而伯尼·克劳斯的遭遇则更为惨烈。2017 年 10 月 9 日凌晨两点半，北加州历史上最猛烈的塔布斯大火（Tubbs Fire）乘着时速 78 英里的狂风扑向他在格伦艾伦（Glen Ellen）居住了二十五年的家园「野性庇护所」（Wild Sanctuary）。八十岁的克劳斯搀扶着刚刚做完膝关节置换手术的妻子凯特，穿过车道两侧咆哮的火墙逃上汽车。大火把他们家里的冰箱和汽车发动机缸体都烧成了铝水和钢水，吞噬了他们的两只猫、他保存了半个世纪的田野笔记、七十年的通信，以及他年轻时在卡内基音乐厅演奏过的那把手工吉他（万幸的是，他录下的 5,000 小时原始生态录音带因为在异地有数字备份而幸存）。</p>
+      <p>今天，年过八旬的克劳斯右耳已经基本全聋，左耳也失去了辨识微弱声学细节的能力；而在每一个夜晚，他依然会在睡梦中被当年逃生时听到的「火焰龙卷风哮叫声」惊醒。两位最懂得如何倾听地球的人，一个被困在渐进的失聪里，一个被困在野火的声学创伤里，却依然在每个春天固执地背起录音机走向山林。因为如今麦克风上的电平表与频谱仪，已经成了他们代替耳朵继续凝视世界的义眼。</p>
+
+      <h2>半个世纪的地球声景退行档案</h2>
+      <p>克劳斯在 Wild Sanctuary 档案馆中保存了自 1968 年以来采集自全球的 5,000 多小时完整生态栖息地录音。按他最新的核查，其中超过 70% 的录音所对应的原始栖息地，如今要么已经彻底消失，要么已在声学上变成了死寂的空壳。</p>
+
+      <div class="person">
+        <h3>奥林匹克霍河雨林 <span>华盛顿州 · Gordon Hempton · 2005–2026</span></h3>
+        <p><b>早期：</b>温带雨林云杉、融雪溪流与鸟类交织，曾拥有数小时连续无噪间隔。</p>
+        <p><b>当前：</b>民航自愿改道，但受惠德比岛海军基地 EA-18G 电子战机训练航线低频轰鸣威胁。</p>
+        <p><b>指标：</b>全美能连续 15 分钟无噪的地点不足 12 处。</p>
+      </div>
+      <div class="person">
+        <h3>内华达山脉林肯草甸 <span>加利福尼亚州 · Bernie Krause · 1988–2013</span></h3>
+        <p><b>早期：</b>溪流基底之上覆盖高密度高山林鸟与昆虫的完整春季黎明合唱。</p>
+        <p><b>当前：</b>「择伐」后照片视觉完好无损，但生物声学结构崩塌，25 年内 15 次回访均未恢复。</p>
+        <p><b>指标：</b>15 次跨年度追踪采样。</p>
+      </div>
+      <div class="person">
+        <h3>索诺玛糖塔岭州立公园 <span>加利福尼亚州 · Bernie Krause · 1993–2024</span></h3>
+        <p><b>早期：</b>斑唧鹀、橙冠虫森莺、鹪鹩与常年流淌的溪水构成层次分明的频谱。</p>
+        <p><b>当前：</b>千年大旱与 2017、2020 两场大火烧毁大叶槭，2023 年春季 1 小时采样近乎完全死寂。</p>
+        <p><b>指标：</b>60 分钟春季零鸟鸣采样。</p>
+      </div>
+      <div class="person">
+        <h3>Wild Sanctuary 全球声库 <span>全球陆地与海洋 · Bernie Krause · 1968–2024</span></h3>
+        <p><b>早期：</b>每录制 10 小时原始素材即可获得 1 小时无人类噪声干扰的纯净生态声景。</p>
+        <p><b>当前：</b>全球变暖与人类噪声扩张导致声学栖息地大面积灭绝，现已成为不可再生的声音化石。</p>
+        <p><b>指标：</b>采录比从 10:1 变为 1,000:1；70% 栖息地消逝。</p>
+      </div>
+
+      <blockquote class="pull">
+        研究生态环境却不去倾听它，就像把声音关掉去研究一部电影。虽然一张照片或许胜过千言万语，但一段真实的自然声景，胜过一千张照片。
+        <cite>——伯尼·克劳斯，声学生态学家、《动物大交响乐团》（The Great Animal Orchestra）作者</cite>
+      </blockquote>
+
+      <h2>结尾：先闭上眼睛，听三分钟</h2>
+      <p>我们活在一个视觉被推到极致的时代。短视频、流媒体、日新月异的生成画面，所有的技术都在拼命往人的视网膜里塞满高饱和度的奇观。但视觉天生是一种「保持距离」的感官——你可以站在很远处眺望一片山林，觉得它壮丽如初；唯独听觉是彻底的物理接触，声波必须实实在在地推动空气分子，撞击你的耳膜，你才能听见那片土地的脉搏是不是还在跳动。</p>
+      <p>在汉普顿退居幕后之后，他当年创立的「一平方英寸的寂静基金会」在 2019 年转型成了国际安静公园组织（Quiet Parks International），开始在全球范围内抢救式地认证那些尚未被机械轰鸣彻底吞没的「荒野安静公园」（比如厄瓜多尔科凡族守护的萨巴洛河流域）和「城市安静公园」（比如台北的阳明山）。他们不再只是消极地给航空公司写抗议信，而是试图把「天然的寂静」像清洁水源和暗夜星空一样，确立为地球上一项濒危的公共遗产。</p>
+      <p>所以，不必等到走进什么著名的雨林。下次走进一条山谷、一座公园，甚至只是清晨的小区绿地，不妨先停下脚步，闭上眼睛，认真听上三分钟。听听那里的风声、水声、虫鸣与鸟叫是不是还各自守在自己的声学频道上，听听那片土地在没有人开口说话的时候，还在低声诉说着什么。如果三分钟里你听不到任何一架飞机、任何一台引擎——请珍惜它，那已经是这个星球上最稀有的东西之一了。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源与延伸档案</h2>
+      <ul>
+        <li>One Square Inch of Silence Official Sanctuary Archive — 霍河雨林「一平方英寸的寂静」项目官方档案与经纬坐标记录：<a href="https://onesquareinch.org/" target="_blank" rel="noopener">onesquareinch.org</a>；另见维基百科 <a href="https://en.wikipedia.org/wiki/One_Square_Inch_of_Silence" target="_blank" rel="noopener">One Square Inch of Silence</a></li>
+        <li>Gordon Hempton: The Sound Tracker Official Biography — 汉普顿的环球黎明合唱录音计划与人耳 2–5 kHz 演化敏锐度研究：<a href="https://soundtracker.com/about-gordon-hempton/" target="_blank" rel="noopener">soundtracker.com</a></li>
+        <li>South China Morning Post: Meet the Scientist on a Mission to Identify and Preserve Earth's Quietest Places — 汉普顿失聪与耳鸣经历及 Quiet Parks International 创立背景：<a href="https://www.scmp.com/lifestyle/travel-leisure/article/3104638/one-worlds-quietest-places-urban-park-taiwan-meet" target="_blank" rel="noopener">scmp.com</a>；另见 <a href="https://www.quietparks.org/quiet-experiences" target="_blank" rel="noopener">quietparks.org</a></li>
+        <li>The Guardian（2024）: No birdsong, no water in the creek, no beating wings — 克劳斯在糖塔岭 30 年春季录音、2017 年塔布斯大火与 2023 年一小时空白磁带：<a href="https://www.theguardian.com/environment/2024/apr/16/nature-silent-bernie-krause-recording-sound-californian-state-park-aoe" target="_blank" rel="noopener">theguardian.com</a></li>
+        <li>Emergence Magazine: Earwitness to Place – An Interview with Bernie Krause — 「声学生态位假说」、频谱图分析及大火灾后重建：<a href="https://emergencemagazine.org/conversation/earwitness-to-place/" target="_blank" rel="noopener">emergencemagazine.org</a></li>
+        <li>TEDGlobal 2013: The Voice of the Natural World by Bernie Krause — 地质音、生物音、人类音三分法及林肯草甸择伐前后声学对比：<a href="https://blog.ted.com/the-voice-of-the-natural-world-bernie-krause-at-tedglobal-2013/" target="_blank" rel="noopener">blog.ted.com</a></li>
+        <li>Soundscape Ecology &amp; Acoustic Niche Hypothesis Overview — 声景生态学学科框架与生物频段划分机制综述：<a href="https://en.wikipedia.org/wiki/Soundscape_ecology" target="_blank" rel="noopener">en.wikipedia.org/wiki/Soundscape_ecology</a></li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="paper"><span>同日收录 · 歌门</span><b>在别人偷运土豆求生的时候，这群诗人把孤本古籍绑在了胸口</b></button>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var views = {
+    list: document.getElementById('view-list'),
+    olo: document.getElementById('view-olo'),
+    'dark-oxygen': document.getElementById('view-dark-oxygen'),
+    'xue-yu-zhan-zheng': document.getElementById('view-xue-yu-zhan-zheng'),
+    terracotta: document.getElementById('view-terracotta'),
+    cheval: document.getElementById('view-cheval'),
+    vesuvius: document.getElementById('view-vesuvius'),
+    paper: document.getElementById('view-paper'),
+    silence: document.getElementById('view-silence')
+  };
+  function show(name){
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
+    window.scrollTo(0,0);
+    try{
+      if(name === 'list'){ history.replaceState(null,'',location.pathname + location.search); }
+      else { history.replaceState(null,'','#'+name); }
+    }catch(e){}
+  }
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ show(btn.getAttribute('data-open')); });
+  });
+  document.querySelectorAll('[data-back]').forEach(function(btn){
+    btn.addEventListener('click', function(){ show('list'); });
+  });
+  // Deep link: #cheval / #vesuvius
+  var h = (location.hash || '').replace('#','');
+  if(views[h]){ show(h); }
+
+  // Cod Wars: expanding exclusion-line chart (facts from the article text)
+  var lineData = {
+    '1952':{r:30,label:'4 海里 · 1952',html:'<b>1952年 · 4海里</b>　冰岛把领海从3海里扩到4海里。英国禁止冰岛渔船在英国港口卸货，苏联接手买鱼，1956年英国让步。这是序幕。'},
+    '1958':{r:44,label:'12 海里 · 1958',html:'<b>1958年 · 12海里</b>　外国渔船一律禁入。英国派皇家海军护航，“索尔”号与“拉塞尔”号在海上对峙。1961年初，英国承认12海里。'},
+    '1972':{r:86,label:'50 海里 · 1972',html:'<b>1972年 · 50海里</b>　冰岛祭出拖网钢缆剪切器，剪断英国拖网船的钢缆。海面上全是撞船，却没有人死。1973年底，英国再次让步。'},
+    '1975':{r:150,label:'200 海里 · 1975',html:'<b>1975年 · 200海里</b>　半年撞船35次，冰岛与英国断交。1976年6月，英国接受200海里渔区。1982年，200海里专属经济区写进《联合国海洋法公约》。'}
+  };
+  var ringFill = document.getElementById('ringNow'),
+      ringStroke = document.getElementById('ringNowStroke'),
+      ringLabel = document.getElementById('ringLabel'),
+      readout = document.getElementById('readout');
+  var lineBtns = document.querySelectorAll('#lines .btns button');
+  function setYear(y){
+    var d = lineData[y]; if(!d || !ringFill) return;
+    ringFill.setAttribute('r', d.r); ringStroke.setAttribute('r', d.r);
+    ringLabel.textContent = d.label;
+    ringLabel.setAttribute('y', String(180 - d.r - 12));
+    readout.innerHTML = d.html;
+    lineBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-y') === y ? 'true' : 'false'); });
+  }
+  lineBtns.forEach(function(b){ b.addEventListener('click', function(){ setYear(b.getAttribute('data-y')); }); });
+  setYear('1952');
+})();
+</script>
+</body>
+</html>
