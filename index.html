@@ -110,6 +110,21 @@
     font-family:var(--mono); font-size:clamp(56px,8vw,92px); line-height:1;
     letter-spacing:.06em; color:rgba(5,59,48,.88); align-self:center; font-weight:500;
   }
+  .dc-cover{
+    display:flex; flex-direction:column; justify-content:space-between; gap:12px;
+    width:100%; aspect-ratio:16/10; padding:22px 24px; text-align:left;
+    border:1px solid rgba(20,70,90,.5);
+    background:linear-gradient(160deg,#123c4d 0%,#0d2c3a 58%,#08202b 100%);
+    color:#e8f2f0;
+  }
+  .dc-top,.dc-bottom{display:flex; justify-content:space-between; gap:14px; font-size:12px; width:100%}
+  .dc-top{letter-spacing:.14em; color:#a9c8c4}
+  .dc-bottom{color:#c4dcd8; line-height:1.6}
+  .dc-num{font-family:var(--mono); font-size:clamp(38px,6vw,64px); line-height:1.1; align-self:center; text-align:center; font-weight:500}
+  .dc-num small{display:block; font-size:13px; letter-spacing:.2em; color:#a9c8c4; margin-top:10px}
+  .olo-mini{display:flex; align-items:center; justify-content:center; width:100%; height:100%;
+    background:radial-gradient(circle at 50% 50%, #5CF2D8 0%, #00FFCC 45%, #00E6B8 100%);
+    font-family:var(--mono); font-size:64px; color:rgba(5,59,48,.85); letter-spacing:.06em}
   .meta{display:flex; flex-wrap:wrap; gap:5px 12px; font-size:12.5px; color:var(--ink-3)}
   .meta .cat{color:var(--accent-ink); font-weight:700}
   .meta .issue{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; padding-top:1px}
@@ -387,27 +402,27 @@
   </header>
 
   <div class="page">
-    <section class="cover" id="cover-story" data-article="olo" data-issue="NO.008" data-date="2026.12.13">
+    <section class="cover" id="cover-story" data-article="data-centre-water" data-issue="NO.009" data-date="2026.12.13">
       <div class="cover-head">
         <span class="cover-label">本期主打</span>
-        <span class="cover-issue">NO.008 · 2026.12.13</span>
+        <span class="cover-issue">NO.009 · 2026.12.13</span>
       </div>
       <div class="cover-grid">
-        <button class="olo-swatch" type="button" id="olo-swatch" data-open="olo" aria-label="阅读全文：只有五个人见过的颜色（色块为最接近 olo 的屏幕色 #00ffcc）">
-          <span class="olo-top"><span>最接近 olo 的屏幕色</span><span class="mono">#00FFCC</span></span>
-          <span class="olo-coord" aria-hidden="true">010</span>
-          <span class="olo-bottom"><span>L 关 · M 开 · S 关</span><span>真正的 olo，屏幕显示不出来</span></span>
+        <button class="dc-cover" type="button" data-open="data-centre-water" aria-label="阅读全文：数据不能当水喝，然后呢？">
+          <span class="dc-top"><span>算力 · 水 · 电</span><span>乌拉圭 · 2023</span></span>
+          <span class="dc-num">7,600,000 升/天<small>一座数据中心原方案的冷却用水</small></span>
+          <span class="dc-bottom"><span>相当于 5.5 万人一天的生活用水</span><span>后来，图纸改了</span></span>
         </button>
         <div class="cover-copy">
           <div class="meta">
-            <span class="cat">科学 · 视觉</span>
+            <span class="cat">社会 · 算力</span>
             <span class="mono">2026.12.13</span>
-            <span>约 5 分钟</span>
+            <span>约 6 分钟</span>
           </div>
-          <h1><button class="title-btn" type="button" data-open="olo">只有五个人见过的颜色</button></h1>
-          <p class="excerpt">2025年，伯克利团队用激光逐个点亮视网膜上的M型视锥细胞，让五个人看见自然光里不存在的蓝绿olo。颜色到底住在光里、眼睛里，还是大脑里？</p>
+          <h1><button class="title-btn" type="button" data-open="data-centre-water">数据不能当水喝，然后呢？</button></h1>
+          <p class="excerpt">墨西哥居民一周只有三天有水，肯尼亚总统说一座数据中心可能让半个国家断电。抗议能逼公司改图纸，可图纸背后的账——水从哪来、电费谁付、干旱时谁先停——要怎么改，才算破局？</p>
           <div class="cover-foot">
-            <button class="read-link" type="button" data-open="olo">阅读本期全文 <span class="arr">→</span></button>
+            <button class="read-link" type="button" data-open="data-centre-water">阅读本期全文 <span class="arr">→</span></button>
             <span class="cover-latest">最新刊出</span>
           </div>
         </div>
@@ -417,7 +432,7 @@
     <section class="control-bar">
       <div class="control-left">
         <h2>近期精选</h2>
-        <span>共 8 篇 · 按日期从新到旧</span>
+        <span>共 9 篇 · 按日期从新到旧</span>
       </div>
       <div class="view-toggle" role="group" aria-label="列表视图">
         <button type="button" id="mode-mag" aria-pressed="true">图文</button>
@@ -426,6 +441,20 @@
     </section>
 
     <section class="entry-grid" id="entry-grid">
+      <article class="entry" data-article="olo" data-issue="NO.008" data-date="2026.12.13">
+        <button class="entry-cover" type="button" data-open="olo" aria-label="阅读全文：只有五个人见过的颜色">
+          <span class="olo-mini" aria-hidden="true">010</span>
+        </button>
+        <div class="meta">
+            <span class="issue">NO.008</span>
+            <span class="cat">科学 · 视觉</span>
+            <span class="mono">2026.12.13</span>
+            <span>约 5 分钟</span>
+        </div>
+        <h3><button class="title-btn" type="button" data-open="olo">只有五个人见过的颜色</button></h3>
+        <p class="excerpt">2025年，伯克利团队用激光逐个点亮视网膜上的M型视锥细胞，让五个人看见自然光里不存在的蓝绿olo。颜色到底住在光里、眼睛里，还是大脑里？</p>
+        <button class="read-link" type="button" data-open="olo">阅读全文 <span class="arr">→</span></button>
+      </article>
       <article class="entry" data-article="dark-oxygen" data-issue="NO.007" data-date="2026.12.12">
         <button class="entry-cover" type="button" data-open="dark-oxygen" aria-label="阅读全文：四千米深的海底，石头会不会自己造氧气？">
           <img src="assets/img-01.webp" alt="插图：四千米深的太平洋底，底栖舱扣在遍布黑色多金属结核的海床上，细小气泡从结核间升起" />
@@ -536,7 +565,7 @@
       <span>见外 · 见天地，见众生，才能真正看见自己 · 自 2026 年 12 月起刊</span>
       <!-- 留言入口预留位置：代码到手后在此接入 -->
       <a class="guestbook-note" id="guestbook-slot" href="https://seeall.bbroot.com/#guestbook">留言</a>
-      <span class="site-meta">8 篇已收录 · 每日 09:30 更新</span>
+      <span class="site-meta">9 篇已收录 · 每日 09:30 更新</span>
     </div>
   </footer>
 </main>
@@ -553,12 +582,78 @@
     <p>每天一篇——一个冷门而动人的历史切片，一次跨学科的新发现，或一个换个角度看世界的具体概念。读完能多知道一点真实的东西。</p>
     <p>这里收录「见外」的每一篇：不客气，不认生，去看日常之外的世界。事实逐项核对原始来源，文末附出处链接。新文章每天早上 9:30 刊出后，会陆续收进这个列表。</p>
     <div class="about-stats">
-        <span><b>8</b>篇已收录</span>
+        <span><b>9</b>篇已收录</span>
         <span><b>2026.12.09</b>起刊</span>
         <span><b>5–20 分钟</b>每篇读完</span>
     </div>
   </div>
 </div>
+
+<!-- ================= ARTICLE: DATA CENTRE WATER ================= -->
+<main id="view-data-centre-water" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">社会 · 算力</span>
+        <span>2026 年 12 月 13 日</span>
+        <span>约 6 分钟</span>
+      </div>
+      <h1>数据不能当水喝，然后呢？</h1>
+      <p class="standfirst">抗议能逼一家公司改图纸。破局要改的，是图纸背后的账。</p>
+    </header>
+
+    <div class="prose">
+      <p>2023 年，乌拉圭遭遇 74 年来最严重的旱灾。首都蒙得维的亚的自来水咸得难以下咽，公共卫生部门建议孕妇和慢性病患者别喝，有条件的家庭拿矿泉水冲奶粉。就在这时，人们得知谷歌计划在该国南部建一座数据中心，原方案每天最多要用 760 万升水给服务器降温，取自公共饮用水系统，相当于 5.5 万人一天的生活用水。</p>
+      <p>这个数字不是谷歌主动公布的。当地学者和水资源团体打官司，才把文件从环境部手里要出来。后来谷歌修改了方案，缩小规模，改用空气冷却。</p>
+      <p>类似的故事这几年在很多地方重演。《南风窗》最近的一篇报道把它们串在了一起：墨西哥克雷塔罗州的居民一周只有三天有水，附近却立着微软、谷歌、亚马逊的数据中心；肯尼亚总统鲁托谈起微软和 G42 的项目时说，要让它运转，恐怕得让半个国家断电；印度维沙卡帕特南的农民举着标语抗议谷歌的人工智能中心，标语只有一句——“数据不能当水喝”。</p>
+      <p>故事讲到这里，通常就停在愤怒上。这篇想多问一句：然后呢？有没有哪条路，能让算力扩张不再先从穷人的水箱和电表里扣钱？</p>
+
+      <h2>先看清这笔账为什么难算</h2>
+      <p>服务器吃进去的每一度电，最后都变成热。热得排出去，办法无非几种：吹风，或者让水蒸发。蒸发带走热量的效率极高，所以用水冷却的数据中心往往更省电。换句话说，很多数据中心耗水，是为了省电；改成干式冷却省了水，电费和碳排放又往上走。国际能源署的分析显示，全球已摸清的 AI 数据中心容量里，近四成落在水资源压力高、甚至极高的地区——选址时先看地价、电价和税收，水往往排在后面。</p>
+      <p>这就是困局的形状：水和电互相顶替，账总要有人付。付账的人不在谈判桌上，账就会悄悄转到他们头上。</p>
+
+      <h2>技术上，路已经有了几条</h2>
+      <p>第一条是闭环。微软 2024 年宣布，自当年 8 月起所有新建数据中心改用芯片级液冷：冷却液在密封管道里循环，施工时注满，之后不再靠蒸发散热。微软称每个数据中心每年可因此少用 1.25 亿升以上的水，2026 年先在凤凰城和威斯康星州试点，2027 年底起陆续投运。它也承认，代价是能效指标变差、年用电量略有增加。智利的例子更直白：2024 年 2 月，环境法院部分撤销了谷歌圣地亚哥数据中心的许可，理由之一是评估没考虑气候变化对地下水层的影响；同年 9 月，谷歌宣布推倒重来，改空气冷却。</p>
+      <p>第二条是别用饮用水。冷却水不需要干净到能喝。谷歌在佐治亚州的数据中心早在十多年前就改用处理过的市政废水；孟菲斯 xAI 的超级计算机旁，市政府和公司正在把污水处理厂的水引过来替代饮用水。废水蒸发掉仍然是当地水循环的损失，可至少不再和居民抢同一口井。</p>
+      <p>第三条是把热卖回去。数据中心排出的热，在北欧已经是商品：丹麦欧登塞，Meta 数据中心的余热经热泵升温后进入城市供暖网，温暖约 1.1 万户家庭；芬兰埃斯波，微软数据中心全面运转后，余热预计覆盖当地约四成的区域供暖。邻居从忍受噪音和电价的人，变成分享热的人，关系就变了。限制也很实在：得有现成的供暖管网，得有人冬天要热、夏天也要热，不然热只能白白排掉。</p>
+      <p>三条路都不神秘。问题在于，它们都要花钱、要改设计、要提前规划。公司愿不愿意走，取决于规则逼不逼它走。</p>
+
+      <h2>规则上，账开始被摊开</h2>
+      <p>欧盟走得最靠前：装机 IT 功率 500 千瓦以上的数据中心，每年必须上报用电、用水、余热利用和可再生能源等一整套指标。先有数，才谈得上标准。美国那边，2026 年 12 月有议员提出《数据中心权利法案》，要求开发商公开预计用水用电、承担自己引发的电网和水务成本，并让社区在许可前有正式发言的位置；纽约州也有法案要求大型数据中心出资补贴周边居民电费或给住户装热泵、光伏。这些还只是提案，未必能通过，但方向一致：成本回到引发成本的人身上。</p>
+      <p>乌拉圭和智利的经验补了另一课：数字公开本身就是力量。760 万升这个数一见光，方案就改了。很多地方居民连这个数都拿不到，取水许可悄悄批了，社区代表甚至不知道数据中心也要用水。</p>
+
+      <h2>如果要说破局，我押这四条</h2>
+      <p>一，缺水的地方，饮用水冷却划红线。要么闭环干冷，要么用再生水，写进许可，不靠企业自觉。</p>
+      <p>二，干旱和用电高峰时，居民优先，算力让路。很多 AI 训练任务并不赶那几个小时，可以推迟、可以搬到水电宽裕的地方去算。把“可中断”写进用电协议，就像工厂错峰用电——机器等一等，人不能等水。</p>
+      <p>三，全成本入账。电网扩容、水源开发、土地补偿，由项目付，不摊进居民电价；税收优惠和真实的长期岗位挂钩，别拿建设期的临时工和“间接就业”的估算糊弄人。印度那个项目，州政府宣传的就业是 18.8 万个，规划文件里的长期岗位是 1725 个，这两个数应该同时印在同一页上。</p>
+      <p>四，社区先知情，再分享收益。开工前公开水、电、岗位的真实数字；余热、电费补贴、供水设施改善，让住在旁边的人先拿到一份，而不是等抗议之后再谈补偿。</p>
+      <p>这四条没有一条需要等新技术。它们缺的从来不是可行性，是谈判桌两边的分量。</p>
+
+      <h2>最后，检验标准其实很简单</h2>
+      <p>人工智能许诺的普遍富足也许会来，也许不会。判断它值不值得，不必等到那一天。下一次一座数据中心在干旱的地方开工，就看最热、最缺水的那一周：谁的水龙头先干，谁的电先停，账单寄到谁家。</p>
+      <p>如果答案还是“先紧着机器”，那再多的愿景也只是愿景。如果顺序能倒过来——人先喝水，机器用剩下的水和电，或者干脆不用水——这场革命才算开始对得起它许诺过的东西。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ul>
+        <li>林燕，《水被吸干，他们恨透了数据中心》，《南风窗》2026 年（本文的出发点，墨西哥、肯尼亚、印度案例出自该文）</li>
+        <li>国际能源署（IEA），<a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary" target="_blank" rel="noopener">Powering Artificial Intelligence 报告摘要</a>（近四成 AI 数据中心容量位于高水资源压力地区）</li>
+        <li>微软，<a href="https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling" target="_blank" rel="noopener">新一代数据中心零水蒸发冷却设计</a>（2024 年 12 月）</li>
+        <li>BNamericas，<a href="https://bnamericas.com/en/news/google-revives-us200mn-cerrillos-data-center-project-in-chile" target="_blank" rel="noopener">谷歌智利 Cerrillos 项目改空气冷却</a></li>
+        <li>Governing，<a href="https://www.governing.com/resilience/wastewater-will-cool-this-memphis-data-center" target="_blank" rel="noopener">孟菲斯 xAI 以处理后废水替代饮用水冷却</a></li>
+        <li><a href="https://greenai.guide/articles/data-centre-waste-heat/" target="_blank" rel="noopener">数据中心余热再利用案例</a>（欧登塞、埃斯波）</li>
+        <li>欧盟数据中心能效上报制度说明，<a href="https://dccomply.com/insights/eu-data-centre-reporting-eed" target="_blank" rel="noopener">500 千瓦以上须年报用水用电等指标</a></li>
+        <li>美国众议员 Dingell 办公室，<a href="https://debbiedingell.house.gov/news/documentsingle.aspx?documentid=7619" target="_blank" rel="noopener">《数据中心权利法案》提案</a>（2026 年 12 月 2 日）</li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+    </div>
+  </div>
+</main>
 
 <!-- ================= ARTICLE: OLO ================= -->
 <main id="view-olo" class="view" hidden>
