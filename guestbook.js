@@ -1,8 +1,13 @@
-/* 见外留言板前端（原生 JS 版，照木木 Guestbook.tsx 的功能与 API 契约重写）。
-   接口：GET/POST /api/guestbook，POST /api/guestbook-admin（同源 Vercel Functions）。
+/* 见外留言板前端 v2 双层（原生 JS 版，照木木 Guestbook.tsx 的功能与 API 契约重写）。
+   每篇文章底部“读后留言”只显示/发表该篇留言（articleId=文章 slug）；
+   页脚全站墙显示全部留言并标明来自哪篇，旧留言无 articleId 算全站留言。
+   接口：GET/POST /api/guestbook（?article=<slug> 只取该篇），
+   POST /api/guestbook-admin（同源 Vercel Functions）。
    由 build.mjs 注入独立站 seeall.bbroot.com；Muse 空间版不带此脚本，
    空间页脚的“留言”是链到 https://seeall.bbroot.com/#guestbook 的普通链接。
-   每日同步只换 index.html/assets，不要删本文件与 guestbook.css、api/、lib/。 */
+   每日同步只换 index.html/assets，不要删本文件与 guestbook.css、api/、lib/。
+   每日新文章：在下面 QUESTIONS 里按 slug 加一句主编提问即可，
+   文后留言区会自动挂到新文章底部（slug 取自 view-<slug>）。 */
 (function () {
   'use strict';
 
@@ -17,6 +22,19 @@
     if (isNaN(d)) return '';
     return withTime ? d.toLocaleString('zh-CN') : d.toLocaleDateString('zh-CN');
   }
+
+  /* 主编提问：每篇文末一句具体问题，引导读者开口。键为文章 slug。 */
+  var QUESTIONS = {
+    'data-centre-water': '你家那边，算力先喝水还是人先喝水？',
+    'olo': '如果有一种颜色只有你见过，你会怎么向别人形容它？',
+    'dark-oxygen': '深海采矿的船开到之前，我们该先弄清石头会不会造氧气吗？',
+    'xue-yu-zhan-zheng': '一个小国靠剪钢缆赢了大国，你觉得它赢的是胆量还是道理？',
+    'terracotta': '挖出兵马俑的人，名字该不该刻在博物馆的牌子上？',
+    'cheval': '你有没有一件明知没用、却坚持了很多年的事？',
+    'vesuvius': '一卷烧成炭的书被读出来了，你最想让哪本失传的书回来？',
+    'paper': '如果只能带走一本书逃命，你带哪本？',
+    'silence': '你上一次听见完全没有人造声音的安静，是在哪里？'
+  };
 
   /* ---------- 页脚入口：替换占位 ---------- */
   var slot = document.getElementById('guestbook-slot');
@@ -70,17 +88,17 @@
     sheet.appendChild(el('h2', null, title));
   }
 
-  /* ---------- 留言墙 + 表单 ---------- */
-  var token = '';
-  function renderGuestbook() {
-    sheetHead('留言');
-    sheet.appendChild(el('p', 'gb-lede', '读到这里，留句话吧。见外的人，在这里见一面。'));
-
+  /* ---------- 留言墙 + 表单（全站墙与文后留言共用） ---------- */
+  function mountPanel(container, opts) {
+    opts = opts || {};
+    var articleId = opts.articleId || '';
+    var articleTitle = opts.articleTitle || '';
+    var token = '';
     var formWrap = el('div');
     var listWrap = el('div', 'gb-list');
     listWrap.appendChild(el('p', 'gb-empty', '正在加载留言…'));
-    sheet.appendChild(formWrap);
-    sheet.appendChild(listWrap);
+    container.appendChild(formWrap);
+    container.appendChild(listWrap);
 
     function renderForm(state) {
       formWrap.innerHTML = '';
@@ -134,7 +152,8 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             name: name.value, email: email.value, content: content.value,
-            website: honey.value, token: token
+            website: honey.value, token: token,
+            articleId: articleId, articleTitle: articleTitle
           })
         }).then(function (r) { return r.json(); }).then(function (d) {
           if (!d.ok) {
@@ -168,6 +187,9 @@
         var head = el('p', 'gb-msg-head');
         head.appendChild(el('span', 'gb-msg-name', m.name));
         if (m.role) head.appendChild(el('span', 'gb-msg-role', m.role));
+        if (!articleId && m.articleTitle) {
+          head.appendChild(el('span', 'gb-msg-from', '来自《' + m.articleTitle + '》'));
+        }
         head.appendChild(el('span', 'gb-msg-date', fmtDate(m.createdAt)));
         item.appendChild(head);
         item.appendChild(el('p', 'gb-msg-body', m.content));
@@ -176,7 +198,8 @@
     }
 
     function load() {
-      fetch('/api/guestbook').then(function (r) { return r.json(); }).then(function (d) {
+      var url = '/api/guestbook' + (articleId ? '?article=' + encodeURIComponent(articleId) : '');
+      fetch(url).then(function (r) { return r.json(); }).then(function (d) {
         token = d.token || '';
         renderForm({ configured: d.configured !== false, enabled: d.enabled !== false });
         renderList(d.messages || []);
@@ -187,6 +210,39 @@
       });
     }
     load();
+  }
+
+  function renderGuestbook() {
+    sheetHead('留言');
+    sheet.appendChild(el('p', 'gb-lede', '读到这里，留句话吧。见外的人，在这里见一面。'));
+    mountPanel(sheet, {});
+  }
+
+  /* ---------- 文后留言：挂到每篇文章底部（来源之后、上下篇之前） ---------- */
+  var mountedArticles = {};
+  function mountArticle(slug) {
+    if (!slug || mountedArticles[slug]) return;
+    var view = document.getElementById('view-' + slug);
+    if (!view) return;
+    mountedArticles[slug] = true;
+    var h1 = view.querySelector('.article-head h1');
+    var title = h1 ? h1.textContent.trim() : slug;
+    var section = el('section', 'gb-article');
+    section.appendChild(el('h2', 'gb-article-title', '读后留言'));
+    var q = QUESTIONS[slug];
+    if (q) section.appendChild(el('p', 'gb-question', '主编问：' + q));
+    var nav = view.querySelector('.next-nav');
+    if (nav && nav.parentNode) nav.parentNode.insertBefore(section, nav);
+    else view.appendChild(section);
+    mountPanel(section, { articleId: slug, articleTitle: title });
+  }
+  document.addEventListener('click', function (e) {
+    var open = e.target.closest ? e.target.closest('[data-open]') : null;
+    if (open) mountArticle(open.getAttribute('data-open'));
+  });
+  var initialSlug = (location.hash || '').replace('#', '');
+  if (initialSlug && initialSlug !== 'guestbook' && initialSlug !== 'guestbook-admin') {
+    mountArticle(initialSlug);
   }
 
   /* ---------- 后台（#guestbook-admin） ---------- */
@@ -237,6 +293,7 @@
           'gb-status' + (m.status === 'held' ? ' gb-status-held' : ''),
           labels[m.status] || m.status));
         head.appendChild(el('span', 'gb-msg-date', fmtDate(m.createdAt, true)));
+        if (m.articleTitle) head.appendChild(el('span', 'gb-msg-from', '来自《' + m.articleTitle + '》'));
         item.appendChild(head);
         item.appendChild(el('p', 'gb-msg-body', m.content));
         if (m.hits && m.hits.length) {

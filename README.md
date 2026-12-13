@@ -24,3 +24,18 @@
 - **每日同步注意**：同步只覆盖 `index.html` 和 `assets/`，不要删 `api/`、`lib/`、
   `guestbook.js`、`guestbook.css`，也不要改 `build.mjs` 的注入逻辑，否则留言板
   和统计会一起消失。空间版没有后端，页脚“留言”链到独立站留言区。
+
+### 文后留言 v2 双层（2026-12-13）
+
+- 每篇文章底部有“读后留言”区，只显示/发表该篇留言（`articleId`=文章 slug，
+  即页面里 `view-<slug>` 的 slug；`articleTitle`=标题快照）。页脚全站墙保留，
+  显示全部留言并标明来自哪篇；旧留言无 `articleId`，算全站留言。
+- 接口：`GET /api/guestbook?article=<slug>` 只取该篇，不带参数取全部；
+  POST 多带 `articleId`/`articleTitle`。后台列表显示留言来自哪篇。
+- **每日新文章**：在 `guestbook.js` 的 `QUESTIONS` 里按新文章 slug 加一句
+  主编提问（具体问题，不要“你怎么看”），文后留言区会自动挂到文章底部
+  （来源之后、上下篇之前），不用改 index.html 结构。注意哈希路由：
+  文章 `#slug`、全站墙 `#guestbook`、后台 `#guestbook-admin`，
+  文后留言区不要用 `#comments` 等锚点，滚动定位用 scrollIntoView。
+- 空间版无后端，页脚“留言”链到独立站全站墙（`#guestbook`）；
+  文后留言只在独立站，空间每日导出同步不冲掉上述文件即可。

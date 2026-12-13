@@ -1,17 +1,21 @@
 import crypto from 'node:crypto';
 import {
   SEED_MESSAGES, enabled, configured, ipHash, issueToken, tokenAge,
-  loadAll, saveMessage, loadBans, scoreMessage, disposition, notifyHeld, publicView,
+  loadAll, saveMessage, loadBans, scoreMessage, disposition, notifyHeld, publicView, cleanArticleId,
 } from '../lib/guestbook-core.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') {
-    let messages = [...SEED_MESSAGES];
+    const articleId = cleanArticleId(req.query?.article
+      || new URL(req.url || '/', 'http://x').searchParams.get('article'));
+    let messages = articleId ? [] : [...SEED_MESSAGES];
     if (configured()) {
       try {
         const all = await loadAll();
-        messages = [...all.filter((m) => m.status === 'published'), ...SEED_MESSAGES];
+        const published = all.filter((m) => m.status === 'published'
+          && (!articleId || (m.articleId || '') === articleId));
+        messages = articleId ? published : [...published, ...SEED_MESSAGES];
       } catch { /* fall back to seeds */ }
     }
     return res.status(200).json({
@@ -30,6 +34,8 @@ export default async function handler(req, res) {
   const name = String(body.name || '').trim().slice(0, 30);
   const content = String(body.content || '').trim().slice(0, 500);
   const email = String(body.email || '').trim().slice(0, 80);
+  const articleId = cleanArticleId(body.articleId);
+  const articleTitle = articleId ? String(body.articleTitle || '').trim().slice(0, 80) : '';
   if (!name || !content) return res.status(400).json({ ok: false, error: '昵称和留言都要填哦。' });
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return res.status(400).json({ ok: false, error: '邮箱格式好像不对，可以不填。' });
@@ -58,7 +64,7 @@ export default async function handler(req, res) {
 
   const m = {
     id: `${now.toString(36)}-${crypto.randomBytes(4).toString('hex')}`,
-    name, content, email, status, score: finalScore, hits, contentHash,
+    name, content, email, articleId, articleTitle, status, score: finalScore, hits, contentHash,
     ipHash: hash, createdAt: new Date(now).toISOString(),
   };
   await saveMessage(m);

@@ -79,3 +79,9 @@
   .gb-sheet{max-width:none; min-height:100dvh; border:none; padding:22px 22px 40px}
   .gb-row{grid-template-columns:1fr}
 }
+/* 文后留言（v2 双层） */
+.gb-msg-from{font-size:11.5px; color:var(--accent-ink); letter-spacing:.02em}
+.gb-article{border-top:1px solid var(--line-strong); margin-top:44px; padding-top:26px}
+.gb-article-title{font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.4; margin:0 0 6px}
+.gb-question{font-family:var(--serif); font-size:15.5px; line-height:1.9; color:var(--accent-ink); margin:0 0 18px}
+.gb-article .gb-form{border-top:none; padding-top:4px}
