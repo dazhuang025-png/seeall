@@ -1,8 +1,1 @@
-{
-  "name": "seeall",
-  "private": true,
-  "version": "1.0.0",
-  "scripts": {
-    "build": "node build.mjs"
-  }
-}
+{"dependencies":{"@vercel/blob":"^2.9.0"},"name":"seeall","private":true,"scripts":{"build":"node build.mjs"},"version":"1.0.0"}

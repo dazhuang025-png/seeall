@@ -1,0 +1,81 @@
+/* 见外留言板 —— 与站内版面同源：暖纸、细线、宋体、朱红点缀。
+   由 build.mjs 注入独立站；空间版不带此文件。 */
+.gb-entry{
+  border:none; background:none; padding:0; font:inherit; cursor:pointer;
+  color:var(--ink-2); letter-spacing:.04em; white-space:nowrap;
+  text-decoration:underline; text-decoration-color:var(--line-strong);
+  text-decoration-thickness:1px; text-underline-offset:4px;
+}
+.gb-entry:hover{color:var(--accent-ink); text-decoration-color:var(--accent)}
+.gb-overlay{
+  position:fixed; inset:0; z-index:70; display:flex; align-items:flex-start; justify-content:center;
+  padding:28px 20px 40px; overflow-y:auto; background:rgba(24,25,23,.46);
+}
+.gb-overlay[hidden]{display:none}
+.gb-sheet{
+  width:100%; max-width:680px; margin:auto 0;
+  background:var(--sheet); color:var(--ink); border:1px solid var(--line);
+  padding:26px 34px 36px; box-shadow:0 24px 64px rgba(0,0,0,.28);
+}
+.gb-head{display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:16px}
+.gb-close{min-width:40px; min-height:40px; border:none; background:none; font-size:15px; color:var(--ink-2); cursor:pointer}
+.gb-close:hover{color:var(--accent-ink)}
+.gb-sheet h2{font-family:var(--serif); font-weight:900; font-size:27px; line-height:1.4; margin:24px 0 8px}
+.gb-lede{font-size:14.5px; line-height:1.9; color:var(--ink-2); margin:0 0 22px}
+.gb-form{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:20px 0 22px; margin-bottom:8px}
+.gb-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.gb-form input[type="text"], .gb-form input[type="email"], .gb-form input[type="password"],
+.gb-form textarea, .gb-admin-bar input[type="password"]{
+  width:100%; box-sizing:border-box; font:inherit; font-size:14.5px; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line-strong); border-radius:0;
+  padding:10px 12px; outline:none;
+}
+.gb-form textarea{margin-top:12px; line-height:1.8; resize:vertical}
+.gb-form input:focus, .gb-form textarea:focus, .gb-admin-bar input:focus{border-color:var(--accent)}
+.gb-honeypot{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+.gb-actions{display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:14px}
+.gb-submit{
+  border:1px solid var(--accent); background:var(--accent); color:#F9F7F2;
+  font:inherit; font-size:14px; font-weight:700; letter-spacing:.08em;
+  padding:9px 26px; cursor:pointer;
+}
+.gb-submit:hover{background:var(--accent-ink)}
+.gb-submit:disabled{opacity:.55; cursor:default}
+.gb-count{font-family:var(--mono); font-size:11.5px; color:var(--ink-3)}
+.gb-notice{font-size:13.5px; color:var(--accent-ink); margin:0}
+.gb-note{font-size:12.5px; line-height:1.8; color:var(--ink-3); margin:14px 0 0}
+.gb-closed{font-size:14.5px; line-height:1.9; color:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:20px 0; margin-bottom:8px}
+.gb-list{margin-top:6px}
+.gb-empty{font-size:14px; color:var(--ink-3); padding:22px 0 6px}
+.gb-msg{border-bottom:1px solid var(--line); padding:18px 0 16px}
+.gb-msg:last-child{border-bottom:none}
+.gb-msg-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px}
+.gb-msg-name{font-family:var(--serif); font-weight:700; font-size:15.5px}
+.gb-msg-role{
+  font-size:11px; font-weight:700; color:var(--accent-ink);
+  border:1px solid var(--accent); padding:1px 7px; letter-spacing:.06em;
+}
+.gb-msg-date{font-family:var(--mono); font-size:11.5px; color:var(--ink-3)}
+.gb-msg-body{
+  font-family:var(--serif); font-size:15.5px; line-height:1.95; color:var(--ink);
+  white-space:pre-line; margin:8px 0 0; overflow-wrap:anywhere;
+}
+.gb-admin-bar{display:flex; gap:12px; margin:20px 0 6px}
+.gb-admin-bar input[type="password"]{flex:1}
+.gb-item{border:1px solid var(--line); padding:16px 18px; margin-top:14px}
+.gb-item .gb-msg-body{font-size:14.5px}
+.gb-status{font-size:11px; font-weight:700; letter-spacing:.06em; padding:1px 7px; border:1px solid var(--line-strong); color:var(--ink-2)}
+.gb-status-held{color:var(--accent-ink); border-color:var(--accent)}
+.gb-item-meta{font-size:12px; color:var(--ink-3); margin:8px 0 0; overflow-wrap:anywhere}
+.gb-item-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+.gb-btn{
+  border:1px solid var(--line-strong); background:none; color:var(--ink-2);
+  font:inherit; font-size:12.5px; font-weight:700; padding:6px 16px; cursor:pointer;
+}
+.gb-btn:hover{border-color:var(--accent); color:var(--accent-ink)}
+.gb-btn-danger:hover{border-color:var(--accent); background:var(--accent); color:#F9F7F2}
+@media (max-width:640px){
+  .gb-overlay{padding:0}
+  .gb-sheet{max-width:none; min-height:100dvh; border:none; padding:22px 22px 40px}
+  .gb-row{grid-template-columns:1fr}
+}

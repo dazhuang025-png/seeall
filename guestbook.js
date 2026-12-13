@@ -1,0 +1,293 @@
+/* 见外留言板前端（原生 JS 版，照木木 Guestbook.tsx 的功能与 API 契约重写）。
+   接口：GET/POST /api/guestbook，POST /api/guestbook-admin（同源 Vercel Functions）。
+   由 build.mjs 注入独立站 seeall.bbroot.com；Muse 空间版不带此脚本，
+   空间页脚的“留言”是链到 https://seeall.bbroot.com/#guestbook 的普通链接。
+   每日同步只换 index.html/assets，不要删本文件与 guestbook.css、api/、lib/。 */
+(function () {
+  'use strict';
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function fmtDate(iso, withTime) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return withTime ? d.toLocaleString('zh-CN') : d.toLocaleDateString('zh-CN');
+  }
+
+  /* ---------- 页脚入口：替换占位 ---------- */
+  var slot = document.getElementById('guestbook-slot');
+  var entry = el('button', 'gb-entry', '留言');
+  entry.type = 'button';
+  entry.id = 'guestbook-entry';
+  if (slot && slot.parentNode) slot.parentNode.replaceChild(entry, slot);
+
+  /* ---------- 浮层骨架 ---------- */
+  var overlay = el('div', 'gb-overlay');
+  overlay.hidden = true;
+  var sheet = el('div', 'gb-sheet');
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  overlay.appendChild(sheet);
+  document.body.appendChild(overlay);
+
+  var lastFocus = null;
+  function openSheet() {
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var c = sheet.querySelector('.gb-close');
+    if (c) c.focus();
+  }
+  function closeSheet() {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    if (location.hash === '#guestbook' || location.hash === '#guestbook-admin') {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) closeSheet();
+  });
+
+  function sheetHead(title) {
+    sheet.innerHTML = '';
+    var head = el('div', 'gb-head');
+    var mark = el('span', 'wordmark');
+    mark.innerHTML = '见<em>外</em>';
+    var close = el('button', 'gb-close', '✕');
+    close.type = 'button';
+    close.setAttribute('aria-label', '关闭');
+    close.addEventListener('click', closeSheet);
+    head.appendChild(mark);
+    head.appendChild(close);
+    sheet.appendChild(head);
+    sheet.appendChild(el('h2', null, title));
+  }
+
+  /* ---------- 留言墙 + 表单 ---------- */
+  var token = '';
+  function renderGuestbook() {
+    sheetHead('留言');
+    sheet.appendChild(el('p', 'gb-lede', '读到这里，留句话吧。见外的人，在这里见一面。'));
+
+    var formWrap = el('div');
+    var listWrap = el('div', 'gb-list');
+    listWrap.appendChild(el('p', 'gb-empty', '正在加载留言…'));
+    sheet.appendChild(formWrap);
+    sheet.appendChild(listWrap);
+
+    function renderForm(state) {
+      formWrap.innerHTML = '';
+      if (!state.configured) {
+        formWrap.appendChild(el('p', 'gb-closed', '留言板正在开通中，稍后再来。'));
+        return;
+      }
+      if (!state.enabled) {
+        formWrap.appendChild(el('p', 'gb-closed', '留言板暂时只读展示，站长休息中。'));
+        return;
+      }
+      var form = el('form', 'gb-form');
+      form.setAttribute('novalidate', '');
+      var row = el('div', 'gb-row');
+      var name = el('input'); name.type = 'text'; name.maxLength = 30;
+      name.placeholder = '你的昵称（必填）'; name.autocomplete = 'nickname';
+      var email = el('input'); email.type = 'email'; email.maxLength = 80;
+      email.placeholder = '邮箱（可选，不公开）'; email.autocomplete = 'email';
+      row.appendChild(name); row.appendChild(email);
+      var content = el('textarea'); content.maxLength = 500; content.rows = 4;
+      content.placeholder = '写点什么……（500 字以内）';
+      var honey = el('input', 'gb-honeypot'); honey.type = 'text'; honey.name = 'website';
+      honey.tabIndex = -1; honey.autocomplete = 'off'; honey.setAttribute('aria-hidden', 'true');
+      var actions = el('div', 'gb-actions');
+      var submit = el('button', 'gb-submit', '留言'); submit.type = 'submit';
+      var count = el('span', 'gb-count', '0 / 500');
+      var notice = el('p', 'gb-notice');
+      actions.appendChild(submit); actions.appendChild(count); actions.appendChild(notice);
+      content.addEventListener('input', function () {
+        count.textContent = content.value.length + ' / 500';
+      });
+      form.appendChild(row);
+      form.appendChild(content);
+      form.appendChild(honey);
+      form.appendChild(actions);
+      form.appendChild(el('p', 'gb-note',
+        '无需注册。干净的留言会直接显示；带链接、联系方式或广告词的会被自动扣下待站长查看。邮箱不公开，IP 仅以加密形式保存用于防刷。'));
+      formWrap.appendChild(form);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!name.value.trim() || !content.value.trim()) {
+          notice.textContent = '昵称和留言都要填哦。';
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = '正在发送…';
+        notice.textContent = '';
+        fetch('/api/guestbook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.value, email: email.value, content: content.value,
+            website: honey.value, token: token
+          })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d.ok) {
+            notice.textContent = d.error || '发送失败，稍后再试。';
+          } else if (d.status === 'published') {
+            notice.textContent = '留言上墙啦，谢谢你来。';
+            content.value = ''; count.textContent = '0 / 500';
+            load();
+          } else {
+            /* 被扣或被拒，前台一律只说这一句，不教人摸规则 */
+            notice.textContent = '留言已收到，稍后显示。';
+            content.value = ''; count.textContent = '0 / 500';
+          }
+        }).catch(function () {
+          notice.textContent = '网络好像不太顺，稍后再试。';
+        }).then(function () {
+          submit.disabled = false;
+          submit.textContent = '留言';
+        });
+      });
+    }
+
+    function renderList(messages) {
+      listWrap.innerHTML = '';
+      if (!messages.length) {
+        listWrap.appendChild(el('p', 'gb-empty', '还没有留言。第一句，留给你。'));
+        return;
+      }
+      messages.forEach(function (m) {
+        var item = el('div', 'gb-msg');
+        var head = el('p', 'gb-msg-head');
+        head.appendChild(el('span', 'gb-msg-name', m.name));
+        if (m.role) head.appendChild(el('span', 'gb-msg-role', m.role));
+        head.appendChild(el('span', 'gb-msg-date', fmtDate(m.createdAt)));
+        item.appendChild(head);
+        item.appendChild(el('p', 'gb-msg-body', m.content));
+        listWrap.appendChild(item);
+      });
+    }
+
+    function load() {
+      fetch('/api/guestbook').then(function (r) { return r.json(); }).then(function (d) {
+        token = d.token || '';
+        renderForm({ configured: d.configured !== false, enabled: d.enabled !== false });
+        renderList(d.messages || []);
+      }).catch(function () {
+        renderForm({ configured: false, enabled: true });
+        listWrap.innerHTML = '';
+        listWrap.appendChild(el('p', 'gb-empty', '留言板加载失败，刷新试试。'));
+      });
+    }
+    load();
+  }
+
+  /* ---------- 后台（#guestbook-admin） ---------- */
+  function renderAdmin() {
+    sheetHead('留言板后台');
+    sheet.appendChild(el('p', 'gb-lede',
+      '站长专用。待审留言点“通过上墙”即可，广告点“删除”，刷屏的点“删除并封禁”。'));
+
+    var bar = el('div', 'gb-admin-bar');
+    var password = el('input'); password.type = 'password';
+    password.placeholder = '后台密码'; password.autocomplete = 'current-password';
+    var viewBtn = el('button', 'gb-submit', '查看留言'); viewBtn.type = 'button';
+    var exportBtn = el('button', 'gb-btn', '导出 JSON'); exportBtn.type = 'button';
+    bar.appendChild(password); bar.appendChild(viewBtn); bar.appendChild(exportBtn);
+    sheet.appendChild(bar);
+    var notice = el('p', 'gb-notice');
+    sheet.appendChild(notice);
+    var listWrap = el('div');
+    sheet.appendChild(listWrap);
+
+    function call(action, id) {
+      return fetch('/api/guestbook-admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: password.value, action: action, id: id })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.ok) { notice.textContent = d.error || '操作失败'; return null; }
+        notice.textContent = '';
+        return d;
+      }).catch(function () {
+        notice.textContent = '网络好像不太顺，稍后再试。';
+        return null;
+      });
+    }
+
+    var labels = { held: '待审', published: '已上墙', rejected: '已自动拒绝', deleted: '已删除' };
+    function renderItems(items) {
+      listWrap.innerHTML = '';
+      if (!items.length) {
+        listWrap.appendChild(el('p', 'gb-empty', '还没有留言。'));
+        return;
+      }
+      items.forEach(function (m) {
+        var item = el('div', 'gb-item');
+        var head = el('p', 'gb-msg-head');
+        head.appendChild(el('span', 'gb-msg-name', m.name));
+        head.appendChild(el('span',
+          'gb-status' + (m.status === 'held' ? ' gb-status-held' : ''),
+          labels[m.status] || m.status));
+        head.appendChild(el('span', 'gb-msg-date', fmtDate(m.createdAt, true)));
+        item.appendChild(head);
+        item.appendChild(el('p', 'gb-msg-body', m.content));
+        if (m.hits && m.hits.length) {
+          item.appendChild(el('p', 'gb-item-meta', '被拦原因：' + m.hits.join('、') +
+            (m.score != null ? '（评分 ' + m.score + '）' : '')));
+        }
+        if (m.email) item.appendChild(el('p', 'gb-item-meta', '邮箱：' + m.email));
+        var actions = el('div', 'gb-item-actions');
+        function addBtn(text, action, danger) {
+          var b = el('button', 'gb-btn' + (danger ? ' gb-btn-danger' : ''), text);
+          b.type = 'button';
+          b.addEventListener('click', function () {
+            call(action, m.id).then(function (d) { if (d) load(); });
+          });
+          actions.appendChild(b);
+        }
+        if (m.status !== 'published') addBtn('通过上墙', 'approve');
+        if (m.status !== 'deleted') addBtn('删除', 'delete');
+        addBtn('删除并封禁', 'ban', true);
+        item.appendChild(actions);
+        listWrap.appendChild(item);
+      });
+    }
+    function load() {
+      call('list').then(function (d) { if (d) renderItems(d.items || []); });
+    }
+    viewBtn.addEventListener('click', load);
+    password.addEventListener('keydown', function (e) { if (e.key === 'Enter') load(); });
+    exportBtn.addEventListener('click', function () {
+      call('export').then(function (d) {
+        if (!d) return;
+        var blob = new Blob([JSON.stringify(d.items || [], null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'guestbook-export.json';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    });
+  }
+
+  /* ---------- 入口与哈希路由 ---------- */
+  entry.addEventListener('click', function () {
+    renderGuestbook();
+    openSheet();
+    try { history.replaceState(null, '', '#guestbook'); } catch (e) {}
+  });
+  function route() {
+    if (location.hash === '#guestbook') { renderGuestbook(); openSheet(); }
+    else if (location.hash === '#guestbook-admin') { renderAdmin(); openSheet(); }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
