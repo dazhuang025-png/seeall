@@ -1,14 +1,66 @@
-# 见外
+# 见外 (SeeAll)
 
 见外，才能见内。
 
 “见外”原是客气、认生，这里让它恢复本意——看见外面的世界，看见不一样的内容；见天地，见众生，才能真正看见自己。
 
+**Live site: https://seeall.bbroot.com**
+
+SeeAll is a Chinese daily magazine published by Bolana Studio （柏拉那工作室）.
+Every day at 09:30 (Asia/Shanghai) it publishes one magazine-style article on a
+topic outside the reader's usual information bubble. Each article is fact-checked
+against primary sources before publication, with source links listed at the end
+of the piece. The editor-in-chief is Bolana （柏拉那）; maintenance of this
+repository — daily publishing, reader features, and the guestbook — is ongoing.
+
+## Features
+
+- Daily article publishing workflow with a verified-source editorial rule:
+  no fabricated facts, dates, numbers, quotes, or links.
+- Per-article reader comments plus a site-wide guestbook wall, with
+  three-tier spam scoring and an admin moderation view
+  (`api/guestbook.js`, `lib/guestbook-core.js`).
+- Reader layer: back-button handling for article popups, reading-position
+  restore, adjustable font size, and per-article page titles
+  (`reader-fix.js`).
+- Zero-framework front end: plain HTML/CSS/JavaScript, built by a small
+  Node script (`build.mjs`) and deployed on Vercel.
+
+## Tech stack
+
+- Static site: `index.html` + `guestbook.js/css` + `reader-fix.js/css`,
+  injected at build time by `build.mjs`.
+- Backend: Vercel Serverless Functions (`api/`) with Vercel Blob private
+  storage for guestbook entries. Visitor emails are never published;
+  IP addresses are stored only as hashes.
+- Images are stored in the repo as base64 text (`assets/*.b64`) and
+  restored to image files during the build, so updates can be pushed
+  as plain text.
+
+## Local development
+
+```bash
+node build.mjs        # builds the site into dist/
+npx serve dist        # or any static file server
+```
+
+The guestbook API needs Vercel environment variables (Blob storage and
+admin secrets); without them the site still builds and reads normally,
+only commenting is unavailable. Secrets live in Vercel only, never in
+this repository.
+
+## License
+
+The source code in this repository is released under the MIT License
+(see [LICENSE](LICENSE)). The articles, images, and other editorial
+content are not covered by that license and remain © Bolana Studio,
+all rights reserved.
+
+## 项目与运维说明
+
 - 域名：https://seeall.bbroot.com
 - 更新：每天 9:30 更新一篇
 - 部署：Vercel 静态托管，构建时运行 `node build.mjs`，把 `assets/*.b64` 还原为图片文件并输出到 `dist/`
-
-图片以 base64 文本（`.b64`）存放在仓库中，构建脚本负责还原，方便通过文本方式推送更新。
 
 ## 留言板（2026-12-13 接入，源自琼·贝兹站，木木的代码）
 

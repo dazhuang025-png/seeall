@@ -1,1 +1,1 @@
-{"dependencies":{"@vercel/blob":"^2.9.0"},"name":"seeall","private":true,"scripts":{"build":"node build.mjs"},"version":"1.0.0"}
+{"dependencies":{"@vercel/blob":"^2.9.0"},"description":"SeeAll （见外） — a Chinese daily magazine site with per-article comments and a guestbook, built with plain HTML/CSS/JS and Vercel Serverless Functions.","homepage":"https://seeall.bbroot.com","license":"MIT","name":"seeall","repository":{"type":"git","url":"https://github.com/dazhuang025-png/seeall.git"},"scripts":{"build":"node build.mjs"},"version":"1.0.0"}
