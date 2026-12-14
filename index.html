@@ -110,21 +110,6 @@
     font-family:var(--mono); font-size:clamp(56px,8vw,92px); line-height:1;
     letter-spacing:.06em; color:rgba(5,59,48,.88); align-self:center; font-weight:500;
   }
-  .dc-cover{
-    display:flex; flex-direction:column; justify-content:space-between; gap:12px;
-    width:100%; aspect-ratio:16/10; padding:22px 24px; text-align:left;
-    border:1px solid rgba(20,70,90,.5);
-    background:linear-gradient(160deg,#123c4d 0%,#0d2c3a 58%,#08202b 100%);
-    color:#e8f2f0;
-  }
-  .dc-top,.dc-bottom{display:flex; justify-content:space-between; gap:14px; font-size:12px; width:100%}
-  .dc-top{letter-spacing:.14em; color:#a9c8c4}
-  .dc-bottom{color:#c4dcd8; line-height:1.6}
-  .dc-num{font-family:var(--mono); font-size:clamp(38px,6vw,64px); line-height:1.1; align-self:center; text-align:center; font-weight:500}
-  .dc-num small{display:block; font-size:13px; letter-spacing:.2em; color:#a9c8c4; margin-top:10px}
-  .olo-mini{display:flex; align-items:center; justify-content:center; width:100%; height:100%;
-    background:radial-gradient(circle at 50% 50%, #5CF2D8 0%, #00FFCC 45%, #00E6B8 100%);
-    font-family:var(--mono); font-size:64px; color:rgba(5,59,48,.85); letter-spacing:.06em}
   .meta{display:flex; flex-wrap:wrap; gap:5px 12px; font-size:12.5px; color:var(--ink-3)}
   .meta .cat{color:var(--accent-ink); font-weight:700}
   .meta .issue{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; padding-top:1px}
@@ -146,6 +131,58 @@
   }
   .read-link .arr{color:var(--accent); font-family:var(--serif)}
   .read-link:hover{color:var(--accent-ink)}
+
+
+  .data-cover{
+    display:flex; flex-direction:column; justify-content:space-between; gap:16px;
+    width:100%; aspect-ratio:16/10; padding:22px 24px; text-align:left;
+    border:1px solid #0E3B35; background:#0E3B35; color:#E6EFEA;
+  }
+  .data-cover-top,.data-cover-bottom{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px;
+    width:100%; font-size:12.5px; line-height:1.6; color:#A9C6BC;
+  }
+  .data-cover-top{letter-spacing:.08em}
+  .data-cover-center{text-align:center; padding:6px 0}
+  .data-cover-number{
+    display:block; font-family:var(--mono); font-size:clamp(31px,5vw,54px);
+    line-height:1.12; letter-spacing:-.02em; font-weight:500; white-space:nowrap;
+  }
+  .data-cover-note{display:block; margin-top:12px; font-size:13.5px; color:#A9C6BC}
+  .entry-cover.olo-entry-cover{
+    display:flex; align-items:center; justify-content:center;
+    background:#00FFCC; color:rgba(5,59,48,.88);
+  }
+  .olo-entry-cover span{
+    font-family:var(--mono); font-size:clamp(56px,8vw,84px);
+    line-height:1; letter-spacing:.06em; font-weight:500;
+  }
+  .wall-cover{
+    display:flex; flex-direction:column; justify-content:space-between; gap:16px;
+    width:100%; aspect-ratio:16/10; padding:22px 24px; text-align:left;
+    border:1px solid #33291F; color:#F0E6D8;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 34px, rgba(240,230,216,.14) 34px 35px),
+      repeating-linear-gradient(90deg, transparent 0 86px, rgba(240,230,216,.07) 86px 87px),
+      #45362B;
+  }
+  .wall-cover-top,.wall-cover-bottom{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px;
+    width:100%; font-size:12.5px; line-height:1.6; color:#CDB9A3;
+  }
+  .wall-cover-top{letter-spacing:.08em}
+  .wall-cover-center{text-align:center; padding:6px 0}
+  .wall-cover-number{
+    display:block; font-family:var(--serif); font-weight:900;
+    font-size:clamp(58px,8vw,92px); line-height:1.1; letter-spacing:.04em; white-space:nowrap;
+  }
+  .wall-cover-note{display:block; margin-top:12px; font-size:13.5px; color:#CDB9A3}
+  .entry-cover.data-entry-cover{
+    display:flex; flex-direction:column; justify-content:space-between; gap:12px;
+    padding:18px 20px; text-align:left;
+    border:1px solid #0E3B35; background:#0E3B35; color:#E6EFEA;
+  }
+  .data-entry-cover .data-cover-number{font-size:clamp(23px,3.2vw,32px)}
 
   /* ---------- Control bar / view toggle ---------- */
   .control-bar{
@@ -259,6 +296,8 @@
   }
   body.fs-small{--prose-size:15px}
   body.fs-large{--prose-size:22px}
+  body.fs-small .article-head h1{font-size:clamp(25px,4.8vw,36px)}
+  body.fs-large .article-head h1{font-size:clamp(32px,6.2vw,46px)}
   .reader-bar{
     position:sticky; top:0; z-index:5; max-width:780px; margin:0 auto;
     display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -278,7 +317,19 @@
     font-size:12.5px; color:var(--ink-2); white-space:nowrap;
   }
   .reader-tools button:hover{color:var(--accent-ink); border-color:var(--accent)}
+  .reader-tools .reader-close{min-width:38px; padding:6px 10px; font-size:14px; line-height:1}
   .reader-progress{position:absolute; left:0; bottom:-1px; height:2px; width:0; background:var(--accent)}
+  /* Back to top: inside the reader layer, so it inherits the night/paper variables */
+  .view-article .reader-top{
+    position:fixed; right:22px; z-index:6;
+    bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    min-height:40px; padding:8px 16px;
+    font-size:13px; font-weight:700; letter-spacing:.04em;
+    color:var(--ink); background:var(--sheet);
+    border:1px solid var(--line-strong); border-radius:999px;
+    box-shadow:0 6px 20px rgba(24,25,23,.16);
+  }
+  .view-article .reader-top:hover{color:var(--accent-ink); border-color:var(--accent)}
   .view-article .wrap{
     max-width:780px; margin:0 auto; background:var(--sheet); color:var(--ink);
     border:1px solid var(--line); border-top:none; padding:26px 58px 56px;
@@ -299,12 +350,12 @@
     margin:1.7em 0; padding:22px 6px; border-top:1px solid var(--ink); border-bottom:1px solid var(--line);
     font-family:var(--serif); font-size:1.12em; line-height:1.85; font-weight:700;
   }
-  blockquote.pull cite{display:block; margin-top:10px; font-size:13.5px; font-weight:400; color:var(--ink-2); font-style:normal; font-family:var(--sans)}
+  blockquote.pull cite{display:block; margin-top:10px; font-size:calc(var(--prose-size) * .77); font-weight:400; color:var(--ink-2); font-style:normal; font-family:var(--sans)}
   .factbox{
     font-family:var(--sans); font-size:calc(var(--prose-size) * .83); line-height:1.8; background:var(--surface);
     border:1px solid var(--line); padding:18px 20px; margin:1.5em 0;
   }
-  .factbox h3{font-size:14px; margin:0 0 8px; color:var(--accent-ink)}
+  .factbox h3{font-size:calc(var(--prose-size) * .8); margin:0 0 8px; color:var(--accent-ink)}
   .factbox ul{margin:0; padding-left:1.2em}
   .sources{border-top:1px solid var(--line); margin-top:36px; padding:20px 0 8px}
   .sources h2{font-family:var(--serif); font-size:calc(var(--prose-size) * 1.03); margin:0 0 10px}
@@ -323,16 +374,16 @@
   /* ---------- Long-form components ---------- */
   .defgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:1.4em 0; font-family:var(--sans)}
   .defgrid .def{background:var(--surface); padding:16px 18px}
-  .defgrid .def h3{font-size:15px; margin:0 0 6px; color:var(--accent-ink)}
+  .defgrid .def h3{font-size:calc(var(--prose-size) * .86); margin:0 0 6px; color:var(--accent-ink)}
   .defgrid .def p{font-size:calc(var(--prose-size) * .8); line-height:1.75; color:var(--ink-2); margin:0}
   .timeline{font-family:var(--sans); margin:1.4em 0; border-top:1px solid var(--line); padding:2px 0}
   .timeline .tl{display:flex; gap:18px; padding:13px 2px; border-bottom:1px solid var(--line)}
-  .timeline .tl b{flex:0 0 108px; font-size:13.5px; color:var(--accent-ink); padding-top:2px}
+  .timeline .tl b{flex:0 0 108px; font-size:calc(var(--prose-size) * .77); color:var(--accent-ink); padding-top:2px}
   .timeline .tl div{font-size:calc(var(--prose-size) * .83); line-height:1.7; color:var(--ink-2)}
-  .timeline .tl div strong{color:var(--ink); display:block; font-size:15px}
+  .timeline .tl div strong{color:var(--ink); display:block; font-size:calc(var(--prose-size) * .86)}
   .person{font-family:var(--sans); border-top:1px solid var(--line); padding:16px 2px 6px; margin:6px 0}
-  .person h3{font-size:16px; margin:0 0 4px}
-  .person h3 span{font-size:13px; color:var(--ink-3); font-weight:400; margin-left:6px}
+  .person h3{font-size:calc(var(--prose-size) * .91); margin:0 0 4px}
+  .person h3 span{font-size:calc(var(--prose-size) * .74); color:var(--ink-3); font-weight:400; margin-left:6px}
   .person p{font-size:calc(var(--prose-size) * .83); line-height:1.8; color:var(--ink-2); margin:0 0 6px}
   .person p:last-child{margin-bottom:0}
   .person p b{color:var(--ink)}
@@ -346,14 +397,14 @@
   .prose figure.inline-fig img{width:100%; height:auto; border:1px solid var(--line)}
   .prose figure.inline-fig figcaption{font-family:var(--sans); font-size:12.5px; color:var(--ink-3); padding:8px 2px 0; line-height:1.6}
   .lines{font-family:var(--sans); background:var(--surface); border:1px solid var(--line); padding:20px 20px 16px; margin:1.6em 0}
-  .lines h3{font-size:15px; font-weight:700; margin:0 0 4px; color:var(--ink)}
-  .lines .sub{font-size:13px; color:var(--ink-3); margin:0 0 14px; line-height:1.7}
+  .lines h3{font-size:calc(var(--prose-size) * .86); font-weight:700; margin:0 0 4px; color:var(--ink)}
+  .lines .sub{font-size:calc(var(--prose-size) * .74); color:var(--ink-3); margin:0 0 14px; line-height:1.7}
   .lines svg{width:100%; height:auto; display:block}
   .lines .btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
   .lines .btns button{font-size:14px; font-weight:700; padding:9px 16px; min-height:44px; border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink)}
   .lines .btns button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
-  .lines .readout{font-size:14px; line-height:1.8; color:var(--ink-2); margin:12px 0 0; min-height:3.4em}
-  .lines .readout b{color:var(--ink); font-size:15.5px}
+  .lines .readout{font-size:calc(var(--prose-size) * .8); line-height:1.8; color:var(--ink-2); margin:12px 0 0; min-height:3.4em}
+  .lines .readout b{color:var(--ink); font-size:calc(var(--prose-size) * .89)}
   .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:1.6em 0; font-family:var(--sans)}
   .stats div{background:var(--surface); padding:16px 12px; text-align:center}
   .stats .n{font-family:var(--serif); font-size:25px; font-weight:900; line-height:1.2; color:var(--ink)}
@@ -381,6 +432,10 @@
     .view-article{padding:0; background:var(--sheet)}
     .reader-bar{top:0; max-width:none; border-left:none; border-right:none; border-top:none; padding:8px 12px 8px 16px}
     .reader-issue{display:none}
+    .view-article .reader-top{
+      right:16px;
+      bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    }
     .view-article .wrap{
       max-width:none; border:none; box-shadow:none;
       padding:10px 20px calc(44px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
@@ -394,7 +449,7 @@
     .olo-bottom span:last-child{display:none}
   }
   @media print{
-    .masthead,.reader-bar,.control-bar,.next-nav{display:none !important}
+    .masthead,.reader-bar,.reader-top,.control-bar,.next-nav{display:none !important}
     .view-article{position:static; overflow:visible; background:none; padding:0}
     .view-article .wrap{border:none; box-shadow:none; max-width:none; padding:0}
   }
@@ -419,27 +474,30 @@
   </header>
 
   <div class="page">
-    <section class="cover" id="cover-story" data-article="data-centre-water" data-issue="NO.009" data-date="2026.12.13">
+    <section class="cover" id="cover-story" data-article="wall-history-future" data-issue="NO.010" data-date="2026.12.14">
       <div class="cover-head">
         <span class="cover-label">本期主打</span>
-        <span class="cover-issue">NO.009 · 2026.12.13</span>
+        <span class="cover-issue">NO.010 · 2026.12.14</span>
       </div>
       <div class="cover-grid">
-        <button class="dc-cover" type="button" data-open="data-centre-water" aria-label="阅读全文：数据不能当水喝，然后呢？">
-          <span class="dc-top"><span>算力 · 水 · 电</span><span>乌拉圭 · 2023</span></span>
-          <span class="dc-num">7,600,000 升/天<small>一座数据中心原方案的冷却用水</small></span>
-          <span class="dc-bottom"><span>相当于 5.5 万人一天的生活用水</span><span>后来，图纸改了</span></span>
+        <button class="wall-cover" type="button" data-open="wall-history-future" aria-label="阅读全文：墙的历史和未来：它真正的工作，是开门">
+          <span class="wall-cover-top"><span>墙 · 门 · 钥匙</span><span>耶利哥 · 公元前8000年</span></span>
+          <span class="wall-cover-center">
+            <span class="wall-cover-number">74 道</span>
+            <span class="wall-cover-note">2022 年全球边境墙</span>
+          </span>
+          <span class="wall-cover-bottom"><span>柏林墙倒下后，墙反而更多了</span><span>先找找门</span></span>
         </button>
         <div class="cover-copy">
           <div class="meta">
-            <span class="cat">社会 · 算力</span>
-            <span class="mono">2026.12.13</span>
-            <span>约 6 分钟</span>
+            <span class="cat">历史 · 音乐 · 思想</span>
+            <span class="mono">2026.12.14</span>
+            <span>约 12 分钟 · 深度长文</span>
           </div>
-          <h1><button class="title-btn" type="button" data-open="data-centre-water">数据不能当水喝，然后呢？</button></h1>
-          <p class="excerpt">墨西哥一些居民一周只有三天有水，肯尼亚总统说一座数据中心可能让半个国家断电。抗议能逼公司改图纸，可图纸背后的账——水从哪来、电费谁付、干旱时谁先停——要怎么改，才算破局？</p>
+          <h1><button class="title-btn" type="button" data-open="wall-history-future">墙的历史和未来：它真正的工作，是开门</button></h1>
+          <p class="excerpt">第一堵墙可能挡的是水，不是人。长城的关口开过市，哈德良长城每英里一座门，柏林墙防的是里面的人出去，平克·弗洛伊德把心里的墙砌上舞台。墙的真正工作，从来是开门——问题是钥匙在谁手里。</p>
           <div class="cover-foot">
-            <button class="read-link" type="button" data-open="data-centre-water">阅读本期全文 <span class="arr">→</span></button>
+            <button class="read-link" type="button" data-open="wall-history-future">阅读本期全文 <span class="arr">→</span></button>
             <span class="cover-latest">最新刊出</span>
           </div>
         </div>
@@ -449,7 +507,7 @@
     <section class="control-bar">
       <div class="control-left">
         <h2>近期精选</h2>
-        <span>共 9 篇 · 按日期从新到旧</span>
+        <span>共 10 篇 · 按日期从新到旧</span>
       </div>
       <div class="view-toggle" role="group" aria-label="列表视图">
         <button type="button" id="mode-mag" aria-pressed="true">图文</button>
@@ -458,9 +516,28 @@
     </section>
 
     <section class="entry-grid" id="entry-grid">
+      <article class="entry" data-article="data-centre-water" data-issue="NO.009" data-date="2026.12.13">
+        <button class="entry-cover data-entry-cover" type="button" data-open="data-centre-water" aria-label="阅读全文：数据不能当水喝，然后呢？">
+          <span class="data-cover-top"><span>算力 · 水 · 电</span><span>乌拉圭 · 2023</span></span>
+          <span class="data-cover-center">
+            <span class="data-cover-number">7,600,000 升/天</span>
+            <span class="data-cover-note">一座数据中心原方案的冷却用水</span>
+          </span>
+          <span class="data-cover-bottom"><span>相当于 5.5 万人一天的生活用水</span><span>后来，图纸改了</span></span>
+        </button>
+        <div class="meta">
+            <span class="issue">NO.009</span>
+            <span class="cat">社会 · 算力</span>
+            <span class="mono">2026.12.13</span>
+            <span>约 6 分钟</span>
+        </div>
+        <h3><button class="title-btn" type="button" data-open="data-centre-water">数据不能当水喝，然后呢？</button></h3>
+        <p class="excerpt">墨西哥一些居民一周只有三天有水，肯尼亚总统说一座数据中心可能让半个国家断电。抗议能逼公司改图纸，可图纸背后的账——水从哪来、电费谁付、干旱时谁先停——要怎么改，才算破局？</p>
+        <button class="read-link" type="button" data-open="data-centre-water">阅读全文 <span class="arr">→</span></button>
+      </article>
       <article class="entry" data-article="olo" data-issue="NO.008" data-date="2026.12.13">
-        <button class="entry-cover" type="button" data-open="olo" aria-label="阅读全文：论文里五个人见过的颜色">
-          <span class="olo-mini" aria-hidden="true">010</span>
+        <button class="entry-cover olo-entry-cover" type="button" data-open="olo" aria-label="阅读全文：论文里五个人见过的颜色（色块为最接近 olo 的屏幕色 #00ffcc）">
+          <span aria-hidden="true">010</span>
         </button>
         <div class="meta">
             <span class="issue">NO.008</span>
@@ -582,7 +659,7 @@
       <span>见外 · 见天地，见众生，才能真正看见自己 · 自 2026 年 12 月起刊</span>
       <!-- 留言入口预留位置：代码到手后在此接入 -->
       <a class="guestbook-note" id="guestbook-slot" href="https://seeall.bbroot.com/#guestbook">留言</a>
-      <span class="site-meta">9 篇已收录 · 每日 09:30 更新</span>
+      <span class="site-meta">10 篇已收录 · 每日 09:30 更新</span>
       <p class="colophon">柏拉那工作室出品 · 主编：柏拉那 · 耕牛：木芽 · 商务合作：<a href="mailto:admin@gezhe.ccwu.cc">admin@gezhe.ccwu.cc</a></p>
     </div>
   </footer>
@@ -600,7 +677,7 @@
     <p>每天一篇——一个冷门而动人的历史切片，一次跨学科的新发现，或一个换个角度看世界的具体概念。读完能多知道一点真实的东西。</p>
     <p>这里收录「见外」的每一篇：不客气，不认生，去看日常之外的世界。事实逐项核对原始来源，文末附出处链接。新文章每天早上 9:30 刊出后，会陆续收进这个列表。</p>
     <div class="about-stats">
-        <span><b>9</b>篇已收录</span>
+        <span><b>10</b>篇已收录</span>
         <span><b>2026.12.09</b>起刊</span>
         <span><b>5–20 分钟</b>每篇读完</span>
     </div>
@@ -608,7 +685,99 @@
   </div>
 </div>
 
-<!-- ================= ARTICLE: DATA CENTRE WATER ================= -->
+<!-- ================= ARTICLE: WALL HISTORY FUTURE ================= -->
+<main id="view-wall-history-future" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">历史 · 音乐 · 思想</span>
+        <span>2026 年 12 月 14 日</span>
+        <span>约 12 分钟 · 深度长文</span>
+      </div>
+      <h1>墙的历史和未来：它真正的工作，是开门</h1>
+      <p class="standfirst">一堵墙最诚实的地方不在砖上，在门上。谁能过、谁要等、谁拿钥匙——从一万年前的耶利哥到手机里的信息流，墙一直在回答这三个问题。</p>
+    </header>
+
+    <div class="prose">
+      <h2>第一堵墙，可能不是用来防人的</h2>
+      <p>公元前8000年左右，今天约旦河谷的耶利哥已经有一道石墙：高约3.6米，基部宽约1.8米，墙内还有一座8.5米高的石塔，塔里有22级台阶。它常被称作已知最古老的防护墙。</p>
+      <p>可它防的是谁？考古学家至今没有定论。一种解释是，它挡的不是敌人，而是洪水和泥石流——聚落挨着泉水，雨季的水从坡上冲下来，墙先替房子挨一下。塔也未必是瞭望台，可能有仪式或凝聚共同体的用途。</p>
+      <p>这件事有点扫兴，也有点重要。我们一听见“墙”，脑子里立刻出现敌人。但最早的墙，也许先是对付水的。后来的人把每堵墙都讲成忠诚与背叛、文明与野蛮，墙本身倒没那么会说话。它只是把一边和另一边分开，然后逼所有人决定：门开在哪里。</p>
+      <p>门，才是墙的真正工作。</p>
+
+      <h2>长城不是一条线，是一套分拣系统</h2>
+      <p>中国读者对长城太熟了，熟到容易把它想成一条完整的线：这边是农耕，那边是草原，中间一道砖墙，故事结束。</p>
+      <p>实际数字先把这个画面拆开。历代长城遗存总长约21,196公里；明长城约8,850公里，其中约四分之一其实是河流、山脊等天然屏障，真正砌起来的墙约占七成，其余是壕沟。最早的防御工事可追溯到公元前7世纪至公元前4世纪，明代（1368—1644）留下了最完整、也最出名的部分。</p>
+      <p>换句话说，长城从来不是一堵墙，是许多墙、关口、烽火台、驻军和道路叠在一起的系统。它的本事也不只是“挡住”。骑兵跑得快，墙能让他们慢下来、绕远路、被迫从关口过；烽火能把消息先于军队送出去；关口能查人、查货、收税，也能决定马匹和铁器能不能交易。</p>
+      <p>《国家地理》梳理明代边防时有个细节很能说明问题：边军和草原人并不总是隔墙相望。1550年，大同守将报告说，明军常去蒙古地界贸易、交朋友，双方甚至互换位置——蒙古人替明军守瞭望塔，明军替对方放牧。上面听了自然恼火。可从墙脚看，这不奇怪：墙把人逼到同一批关口见面，见面久了，买卖、消息和人情都会从门缝里长出来。</p>
+      <p>明朝和蒙古的冲突里，贸易一直是根子。草原需要粮食和布匹，袭扰有时是为了抢，有时是为了逼对方开市。1571年，明朝改变政策，在边境设贸易站，蒙古袭扰随之减少，昂贵的军事行动也能收一收。砖没有变，门开了，局面就变了。</p>
+      <p>这不是说墙没用。没有墙和驻军，袭扰的成本会低得多。只是墙的效果从来取决于墙后有没有粮、有没有纪律、有没有一条能让对方活下去的路。守军吃不饱、领不到衣物，甚至怕打不过而不敢点烽火，再厚的砖也只是一道风景。1644年明朝在内乱中倒下，山海关的门最终是被自己人打开的——这句常被讲成道德故事，其实更像系统提醒：钥匙永远在人手里。</p>
+
+      <h2>哈德良长城：每英里都有一扇门</h2>
+      <p>罗马人把这件事做得更直白。</p>
+      <p>公元122年，哈德良皇帝到不列颠后下令修墙。哈德良长城长73英里（80罗马英里，约117公里），从东边的泰恩河畔沃尔森德到西边的鲍内斯，横切整个岛。修了至少六年，守了近300年。</p>
+      <p>它最有意思的不是长，是密密麻麻的门。最初设计里，每一罗马英里有一座带守卫的门楼，两座门楼之间还有两座瞭望塔。后来计划改了，14座堡垒直接压到墙线上，堡垒有多个出入口，方便部队向北机动。墙南边又挖了一道叫 Vallum 的土壕沟，保护边防区的后方。</p>
+      <p>所以这堵墙同时管两边：北边的人不能随便进来，南边的人也不能随便靠近、穿越、做买卖。帝国要的不是把世界切成两半就完事，它要的是所有穿越都发生在它看得见的地方。墙是分拣机，门是分拣口。</p>
+      <p>今天很多边境墙也是这样。研究边境墙的政治地理学者伊丽莎白·瓦莱指出，现代边境墙通常不只是砌体，还包括传感器、巡逻路、照明、摄像头、检查站和无人机。砖越来越少，眼睛越来越多。墙从“你过不去”变成“你一靠近，我就知道”。</p>
+
+      <h2>柏林墙把方向掉转了</h2>
+      <p>如果说长城和哈德良长城主要防外面进来，柏林墙最刺人的地方，是它主要防里面的人出去。</p>
+      <p>1961年6月15日，东德领导人乌布利希还说“没有人打算修一堵墙”。8月12日夜里到13日凌晨，铁丝网拉了起来，街区和家庭一夜之间被切开。后来它变成两道混凝土墙，中间夹着布满地雷的“死亡地带”，全长约155公里，高约4米；到1989年，沿线有302座瞭望塔。28年里，至少140人在试图翻越时死亡。</p>
+      <p>数字之外，最难受的是日常：上班的路断了，亲戚成了外国人，同一座城市的人站在墙两边，听得见对面的声音，过不去。墙在这里不再是边防设施，它是一台把人留在原地的机器。</p>
+      <p>1989年11月9日晚，东德发言人沙博夫斯基在记者会上宣布公民可以自由前往西德，并说立即生效——他没有说清仍有限制。消息传开，人群涌向检查站，护照检查最终被放弃，墙在那一夜失去了作用。1990年10月3日，德国统一。</p>
+      <p>柏林墙倒下时，很多人以为墙的时代结束了。数据却往反方向走。二战结束时，全球边境墙不到5道；柏林墙倒下时，按瓦莱2022年的统计口径，不到12道；到2022年，全球已有74道边境墙，另有至少15道在规划中。不同研究对“什么算墙”的定义不同，数字会有出入，但方向一致：墙没有退场，它换了理由。冷战时多是冻结战线，今天更多是拦移民、防走私、防恐怖袭击——瓦莱的分类里，约32%主要为阻止不受欢迎的移民，24%为防走私，23%为反恐。</p>
+      <p>一堵墙倒下的照片太好看了，容易让人误以为历史会顺着照片走。其实人们庆祝的从来不是“从此没有墙”，而是“这堵墙的钥匙，不该在那些人手里”。</p>
+
+      <h2>一支乐队把心里的墙搬上舞台</h2>
+      <p>1977年7月6日，蒙特利尔奥林匹克体育场，平克·弗洛伊德演出。贝斯手罗杰·沃特斯被台下吵闹的观众惹恼，朝一名歌迷吐了口水。那天夜里，他跟人谈起自己的疏离感，脑子里出现一个画面：在舞台和观众之间，砌一堵墙。</p>
+      <p>这个画面后来长成1979年11月30日发行的双张专辑《The Wall》。主角叫 Pink，是个摇滚明星，身上叠着沃特斯自己和乐队前成员西德·巴雷特的影子。Pink的父亲死于二战——沃特斯的父亲1944年死在意大利安齐奥。专辑里，丧父、母亲的过度保护、学校里的羞辱、失败的婚姻、成名后的空转，一件一件变成砖。墙砌完，人也把自己关完了。关到最后，Pink在幻觉里把演唱会开成法西斯集会：一个被伤害的人躲进墙里，墙里长出来的不是安全，是想支配别人的欲望。</p>
+      <p>这是《The Wall》比一般“孤独”叙事狠的地方。它不只说墙让人孤单，它说墙会改变墙里的人。你为了不再受伤而关门，关久了，你开始把门外的人都看成敌人，再往后，你想让他们排队、听话、消失。防御和攻击之间，只隔着几块砖的距离。</p>
+      <p>1980年2月7日，洛杉矶，乐队真的在舞台上砌墙。演出前半段，几百块纸板砖一块块升起，把乐队和观众隔开；沃特斯站在最后一个砖洞里唱《Goodbye Cruel World》，最后一块砖翻上去，人被封住，中场休息。观众买票来看一场演唱会，看见的是一堵墙的施工现场。</p>
+      <p>十年后，画面和历史撞在了一起。1990年7月21日，柏林墙倒下八个月后，沃特斯在波茨坦广场与勃兰登堡门之间——原柏林墙“无人地带”的空地上——重演《The Wall》。舞台墙长约170米、高约25米，演出中继续砌，最后当众推倒。台上还有一支东德交响乐团和合唱团。心里的墙、舞台上的墙、刚刚倒下的真墙，在同一块地上叠了三层。</p>
+      <p>那一夜很动人，也很容易被误读。推倒一堵道具墙只需要设计好机关；推倒心里的墙，机关在哪？专辑的结尾给了一个审判：Pink被自己内心的法庭判处拆墙。可拆完之后呢？唱片最后的声音又绕回开头。墙拆了，人还在，砖还在手边。下一次受伤，他会不会再砌？专辑没有保证。</p>
+
+      <h2>无形的墙：算法砌的，和我们自己砌的</h2>
+      <p>今天最常被提到的无形之墙，是信息茧房。这个说法用得太顺了，顺到需要拆开看。</p>
+      <p>研究者通常区分两个概念。过滤气泡是算法做的：平台根据你的点击、停留、分享，推测你喜欢什么，再把更多同类的东西推到你面前，不同的观点被悄悄降权。回音室则更多是人自己做的：你只跟想法相近的人来往，把外面的声音先判定为不可信，于是外面的话还没进来，就已经失效了。</p>
+      <p>2025年一项系统综述分析了2015至2025年间30项关于青少年、过滤气泡和回音室的研究，结论是算法确实会放大观点同质化，青少年也并非毫无察觉，他们会想办法绕开推荐，但办法受制于不透明的系统和各自的信息素养。综述同时提醒，现有证据偏向西方语境，定义也常有含糊之处。也就是说，“算法把我们关起来了”这句话，有根据，但没那么简单：门有一半是平台砌的，另一半是我们自己递的砖——每一次只点让自己舒服的标题，每一次把不同意见的人拉黑，都是在给墙添砖。</p>
+      <p>这和长城脚下的贸易有个奇怪的对照。古代的墙把陌生人逼到关口见面，见面可能生出买卖和人情；今天的推荐系统把陌生人挡在信息流之外，我们连在关口吵一架的机会都少了。墙越无形，越难知道门在哪。柏林墙至少看得见，知道该去哪推。信息流里的墙没有地址，你甚至会觉得墙里就是整个世界。</p>
+      <p>还有一种墙更安静：付费墙、会员墙、学历和圈子的门槛、语言的门槛。它们不一定是坏事。报纸收钱才能活，专业共同体需要门槛保护讨论质量，一个人也需要关门休息、不被所有人打扰。问题从来不是“要不要墙”，而是三件事：这堵墙挡的是什么，钥匙在谁手里，墙里的人能不能自己决定开门。</p>
+
+      <h2>墙的未来，不在砖上</h2>
+      <p>回头看这一万年，墙的形态一直在变：石墙挡水，砖墙分拣骑兵，混凝土墙留住自己人，纸板墙演一个人的崩溃，算法墙决定你今天看见什么。材料越来越轻，作用却没有变轻。</p>
+      <p>未来大概还会更轻。边境墙已经在变成传感器和无人机的网络；城市里，门禁、人脸识别、信用评分把墙拆散到每个入口；网络上，账号、地区、付费和推荐共同决定谁能看见什么。墙不再是一条线，而是一套权限。最值得警惕的也在这里：线形的墙至少公开承认自己在拦人，权限式的墙可以一边拦，一边说“没有墙，只是系统设置”。</p>
+      <p>所以判断一堵墙，不必先问它高不高、长不长。问三个更具体的问题就够了。</p>
+      <p>第一，它挡的到底是什么——洪水、骑兵、移民，还是墙里人自己的离开？第二，门开在哪里，谁拿钥匙，钥匙能不能被质疑、被更换？第三，墙里的人付什么代价：是交一笔过路费，是等一个许可，还是连知道墙外有什么的权利都没有？</p>
+      <p>耶利哥的墙可能挡过水。长城的关口开过市。哈德良的门楼每英里一座，罗马人很清楚，统治就是管理穿越。柏林墙最坏的地方，是它把钥匙攥在一个不许被质疑的政权手里。Pink的墙最可怕的地方，是砌墙的人和被关的人是同一个。</p>
+      <p>墙还会继续被建，这是大概率的事。人在害怕的时候，第一反应就是找砖。真正决定生活质量的，不是砖的数量，而是门的设计：有没有门，门朝哪开，普通人能不能推得动。</p>
+      <p>下次你站在一堵墙前——小区的门禁、边境的铁丝网、手机里刷不完的同类信息，或者心里那堵说不清的——先别急着问怎么推倒它。先找找门。门在哪，钥匙在谁手里，你能不能自己开。这三个答案，比墙的高度诚实得多。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ul>
+        <li>World History Encyclopedia，<a href="https://www.worldhistory.org/article/951/early-jericho/" target="_blank" rel="noopener">Early Jericho</a>（耶利哥石墙3.6米/塔8.5米/22级台阶/防洪解释）</li>
+        <li>Britannica，<a href="https://www.britannica.com/place/Shanhaiguan" target="_blank" rel="noopener">Great Wall of China</a>（历代总长约21,196公里、明长城约8,850公里、天然屏障约四分之一）</li>
+        <li>National Geographic，<a href="https://www.nationalgeographic.com/history/history-magazine/article/the-great-wall-of-china" target="_blank" rel="noopener">Did the Great Wall of China work?</a>（1550年边军与蒙古互换守塔放牧、1571年设贸易站后袭扰减少、守军困境）</li>
+        <li>English Heritage，<a href="https://integration.english-heritage.org.uk/visit/places/hadrians-wall/hadrians-wall-history-and-stories/history/" target="_blank" rel="noopener">History of Hadrian's Wall</a>（公元122年、73英里、每英里门楼、14座堡垒、Vallum）</li>
+        <li>Imperial War Museums，<a href="https://www.iwm.org.uk/history/the-berlin-wall" target="_blank" rel="noopener">What Was The Berlin Wall And How Did It Fall?</a>（1961.8.13、155公里、302座瞭望塔、140人死亡、1989.11.9、1990.10.3统一）</li>
+        <li>Élisabeth Vallet / Migration Policy Institute，<a href="https://www.migrationpolicy.org/journal/feature/world-witnessing-rapid-proliferation-border-walls" target="_blank" rel="noopener">The World Is Witnessing a Rapid Proliferation of Border Walls</a>（2022年74道、至少15道规划中、32%/24%/23%分类、传感器等配套）</li>
+        <li>Louder，<a href="https://www.loudersound.com/features/50-years-of-pink-floyd-the-wall-then-and-now" target="_blank" rel="noopener">Pink Floyd: The history of The Wall</a>（1977年蒙特利尔吐口水、父亲1944年安齐奥、1980.2.7洛杉矶砌墙演出）</li>
+        <li><a href="https://en.wikipedia.org/wiki/The_Wall" target="_blank" rel="noopener">The Wall 专辑条目</a>（1979.11.30发行、Pink人物原型、结尾审判与循环）</li>
+        <li><a href="https://en.wikipedia.org/wiki/The_Wall_%E2%80%93_Live_in_Berlin" target="_blank" rel="noopener">The Wall – Live in Berlin 条目</a>（1990.7.21波茨坦广场与勃兰登堡门之间、舞台墙约170米×25米）</li>
+        <li><a href="https://www.mdpi.com/2075-4698/15/11/301" target="_blank" rel="noopener">Societies 2025 系统综述</a>（2015–2025年30项研究、过滤气泡与回音室之分）</li>
+      </ul>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-open="data-centre-water"><span>← 上一篇 · NO.009</span><b>数据不能当水喝，然后呢？</b></button>
+      <button type="button" class="nav-next" data-back><span>全部文章</span><b>返回列表</b></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE: DATA WATER ================= -->
 <main id="view-data-centre-water" class="view" hidden>
   <div class="wrap">
     <button class="back-btn" type="button" data-back>← 返回列表</button>
@@ -672,7 +841,8 @@
     </section>
 
     <div class="next-nav">
-      <button type="button" data-back><span>← 全部文章</span><b>返回精选列表</b></button>
+      <button type="button" data-open="olo"><span>← 上一篇 · NO.008</span><b>论文里五个人见过的颜色</b></button>
+      <button type="button" class="nav-next" data-open="wall-history-future"><span>下一篇 · NO.010 →</span><b>墙的历史和未来：它真正的工作，是开门</b></button>
     </div>
   </div>
 </main>
@@ -1388,6 +1558,12 @@
 
 <script>
 (function(){
+  // This page carries the reader fix inline (back button, back-to-top,
+  // reading position, tab title, ✕). The standalone site's reader-fix.js
+  // checks this marker and skips itself, so history is never handled twice.
+  window.__SEEALL_READER_FIX__ = true;
+  var SITE_TITLE = document.title;
+
   // Article order and issue numbers come from the list itself,
   // so they always match the actual number of articles.
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-article]'));
@@ -1409,7 +1585,40 @@
   });
   var current = null;
 
-  /* ---------- Reader toolbar: back, issue, font size, night, progress ---------- */
+  /* ---------- Reader history / reading-position state ----------
+     History entries we own look like {seeall: slug, idx: n} for an article
+     and {seeall: null, idx: 0, scrollY: y} for the list underneath them.
+     idx counts how many article entries sit above that list entry, so an
+     explicit close can jump straight back to the list in one go. */
+  var historyIdx = 0;
+  var listScrollY = 0;
+  var scrollTimers = {};
+  function isGuestbookHash(){
+    return location.hash === '#guestbook' || location.hash === '#guestbook-admin';
+  }
+  function saveReaderScroll(slug){
+    if(!slug || !views[slug]) return;
+    if(scrollTimers[slug]){ clearTimeout(scrollTimers[slug]); delete scrollTimers[slug]; }
+    try{ sessionStorage.setItem('seeall-reader-scroll:' + slug, String(views[slug].scrollTop)); }catch(e){}
+  }
+  function savedReaderScroll(slug){
+    try{ return parseInt(sessionStorage.getItem('seeall-reader-scroll:' + slug) || '0', 10) || 0; }
+    catch(e){ return 0; }
+  }
+  function resetReaderScroll(slug){
+    if(scrollTimers[slug]){ clearTimeout(scrollTimers[slug]); delete scrollTimers[slug]; }
+    try{ sessionStorage.setItem('seeall-reader-scroll:' + slug, '0'); }catch(e){}
+  }
+  function updateReaderChrome(id){
+    var v = views[id]; if(!v) return;
+    var max = v.scrollHeight - v.clientHeight;
+    var prog = v.querySelector('.reader-progress');
+    if(prog) prog.style.width = (max > 0 ? Math.min(100, v.scrollTop / max * 100) : 0) + '%';
+    var top = v.querySelector('.reader-top');
+    if(top) top.hidden = v.scrollTop <= 600;
+  }
+
+  /* ---------- Reader toolbar: back, issue, font size, night, ✕, progress ---------- */
   var fontBtns = [], themeBtns = [];
   order.forEach(function(id){
     var v = views[id]; if(!v) return;
@@ -1429,19 +1638,38 @@
     var theme = document.createElement('button');
     theme.type = 'button'; theme.textContent = '夜读';
     theme.setAttribute('aria-label','切换夜读');
-    tools.appendChild(font); tools.appendChild(theme);
+    var close = document.createElement('button');
+    close.type = 'button'; close.className = 'reader-close';
+    close.setAttribute('data-back',''); close.textContent = '✕';
+    close.setAttribute('aria-label','关闭文章');
+    tools.appendChild(font); tools.appendChild(theme); tools.appendChild(close);
     var prog = document.createElement('div');
     prog.className = 'reader-progress';
     bar.appendChild(back); bar.appendChild(issue); bar.appendChild(tools); bar.appendChild(prog);
     v.insertBefore(bar, v.firstChild);
+    var top = document.createElement('button');
+    top.type = 'button'; top.className = 'reader-top';
+    top.setAttribute('aria-label','回顶部');
+    top.textContent = '↑ 回顶部';
+    top.hidden = true;
+    top.addEventListener('click', function(){
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      v.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+    });
+    v.appendChild(top);
     fontBtns.push(font); themeBtns.push(theme);
     font.addEventListener('click', cycleFont);
     theme.addEventListener('click', toggleTheme);
     v.addEventListener('scroll', function(){
-      var max = v.scrollHeight - v.clientHeight;
-      prog.style.width = (max > 0 ? Math.min(100, v.scrollTop / max * 100) : 0) + '%';
+      updateReaderChrome(id);
+      if(current !== id) return;
+      if(scrollTimers[id]) clearTimeout(scrollTimers[id]);
+      scrollTimers[id] = setTimeout(function(){
+        // A hidden layer reports scrollTop 0, so only ever save the open one.
+        if(current === id) saveReaderScroll(id);
+      }, 150);
     }, {passive:true});
-    v.addEventListener('click', function(e){ if(e.target === v){ show('list'); } });
+    v.addEventListener('click', function(e){ if(e.target === v){ closeReader(); } });
 
     /* End-of-article previous / next, by issue order */
     var nav = v.querySelector('.next-nav');
@@ -1499,29 +1727,147 @@
   }
   syncThemeLabels();
 
-  /* ---------- Open / close ---------- */
-  function show(name){
-    order.forEach(function(id){ if(views[id]) views[id].hidden = (id !== name); });
-    current = views[name] ? name : null;
-    document.body.classList.toggle('reading', !!current);
-    if(current){
-      views[current].scrollTop = 0;
-      var prog = views[current].querySelector('.reader-progress');
-      if(prog) prog.style.width = '0';
+  /* ---------- Open / close, with real history entries ----------
+     Opening an article (from the list or via 上一篇/下一篇) pushes a new
+     entry, so the browser back button steps B → A → list instead of
+     leaving the site. Rendering is kept separate from history so
+     popstate can replay entries without pushing new ones. */
+  function renderArticle(slug, y){
+    order.forEach(function(id){ if(views[id]) views[id].hidden = (id !== slug); });
+    current = slug;
+    document.body.classList.add('reading');
+    document.title = '《' + (info[slug].title || '').trim() + '》 · 见外';
+    views[slug].scrollTop = y || 0;
+    updateReaderChrome(slug);
+    if(y > 0){
+      // Once more after layout, in case images were still settling.
+      requestAnimationFrame(function(){
+        if(current === slug){ views[slug].scrollTop = y; updateReaderChrome(slug); }
+      });
     }
+  }
+  function renderList(restoreScroll){
+    order.forEach(function(id){ if(views[id]) views[id].hidden = true; });
+    current = null;
+    document.body.classList.remove('reading');
+    document.title = SITE_TITLE;
+    if(restoreScroll){
+      window.scrollTo({left: 0, top: listScrollY, behavior: 'instant'});
+    }
+  }
+  function openArticle(slug){
+    if(!views[slug] || current === slug) return;
+    if(current){
+      saveReaderScroll(current);
+    } else {
+      // Remember where the list was, on the list entry itself.
+      listScrollY = window.scrollY || 0;
+      historyIdx = 0;
+      if(!isGuestbookHash()){
+        try{
+          history.replaceState({seeall: null, idx: 0, scrollY: listScrollY}, '',
+            location.pathname + location.search);
+        }catch(e){}
+      }
+    }
+    var nextIdx = historyIdx + 1;
+    resetReaderScroll(slug); // a fresh open starts at the top
     try{
-      if(!current){ history.replaceState(null,'',location.pathname + location.search); }
-      else { history.replaceState(null,'','#'+current); }
+      history.pushState({seeall: slug, idx: nextIdx}, '', '#' + slug);
+      historyIdx = nextIdx;
+    }catch(e){ historyIdx = 0; }
+    renderArticle(slug, 0);
+  }
+  function closeReader(){
+    if(!current) return;
+    saveReaderScroll(current);
+    if(historyIdx > 0){
+      // One jump over every article entry; popstate renders the list.
+      history.go(-historyIdx);
+      return;
+    }
+    renderList(true);
+    try{
+      history.replaceState({seeall: null, idx: 0, scrollY: listScrollY}, '',
+        location.pathname + location.search);
     }catch(e){}
   }
+  window.addEventListener('popstate', function(e){
+    if(isGuestbookHash()){
+      // #guestbook / #guestbook-admin belong to the guestbook router.
+      if(current){ saveReaderScroll(current); renderList(false); }
+      historyIdx = 0;
+      return;
+    }
+    var st = e.state;
+    if(st && 'seeall' in st && typeof st.idx === 'number'){
+      if(st.seeall && views[st.seeall]){
+        if(current) saveReaderScroll(current);
+        historyIdx = st.idx;
+        renderArticle(st.seeall, savedReaderScroll(st.seeall));
+        return;
+      }
+      if(!st.seeall){
+        if(current) saveReaderScroll(current);
+        historyIdx = 0;
+        if(typeof st.scrollY === 'number') listScrollY = st.scrollY;
+        renderList(true);
+        return;
+      }
+    }
+    // An entry we did not create: follow the hash, claim no stack depth.
+    var slug = (location.hash || '').replace('#','');
+    if(views[slug]){
+      if(current) saveReaderScroll(current);
+      historyIdx = 0;
+      renderArticle(slug, savedReaderScroll(slug));
+    } else if(!location.hash || location.hash === '#'){
+      if(current) saveReaderScroll(current);
+      historyIdx = 0;
+      renderList(true);
+    }
+  });
   document.addEventListener('click', function(e){
     var open = e.target.closest ? e.target.closest('[data-open]') : null;
-    if(open){ show(open.getAttribute('data-open')); return; }
+    if(open){ openArticle(open.getAttribute('data-open')); return; }
     var back = e.target.closest ? e.target.closest('[data-back]') : null;
-    if(back){ show('list'); }
+    if(back){ closeReader(); }
   });
-  var h = (location.hash || '').replace('#','');
-  if(views[h]){ show(h); }
+
+  /* ---------- First load ----------
+     A shared #slug link gets a list entry padded underneath it, so back
+     goes to the list first and only then off site — nobody is trapped.
+     A refresh keeps our state on the entry, so it is adopted as-is and
+     the reading position comes back with it. */
+  (function initReader(){
+    if(isGuestbookHash()) return;
+    var slug = (location.hash || '').replace('#','');
+    var st = null;
+    try{ st = history.state; }catch(e){}
+    if(views[slug]){
+      if(st && st.seeall === slug && typeof st.idx === 'number' && st.idx > 0){
+        historyIdx = st.idx;
+      } else {
+        listScrollY = 0;
+        try{
+          history.replaceState({seeall: null, idx: 0, scrollY: 0}, '',
+            location.pathname + location.search);
+          history.pushState({seeall: slug, idx: 1}, '', '#' + slug);
+          historyIdx = 1;
+        }catch(e){ historyIdx = 0; }
+      }
+      renderArticle(slug, savedReaderScroll(slug));
+    } else if(!location.hash || location.hash === '#'){
+      if(st && st.seeall === null && typeof st.scrollY === 'number'){
+        listScrollY = st.scrollY;
+      } else {
+        try{
+          history.replaceState({seeall: null, idx: 0, scrollY: window.scrollY || 0}, '',
+            location.pathname + location.search);
+        }catch(e){}
+      }
+    }
+  })();
 
   /* ---------- Directory (index) view, built from the same list items ---------- */
   var indexList = document.getElementById('index-list');
@@ -1569,7 +1915,7 @@
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
     if(!about.hidden){ closeAbout(); }
-    else if(current){ show('list'); }
+    else if(current){ closeReader(); }
   });
 
   /* ---------- Olo swatch: light follows the pointer ---------- */
