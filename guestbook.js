@@ -245,6 +245,10 @@
   if (initialSlug && initialSlug !== 'guestbook' && initialSlug !== 'guestbook-admin') {
     mountArticle(initialSlug);
   }
+  // Standalone article pages (/articles/<slug>/, build-generated) carry
+  // the slug on <body data-article>; mount that article's panel directly.
+  var pageSlug = document.body && document.body.getAttribute('data-article');
+  if (pageSlug) mountArticle(pageSlug);
 
   /* ---------- 后台（#guestbook-admin） ---------- */
   function renderAdmin() {

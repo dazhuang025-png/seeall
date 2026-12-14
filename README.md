@@ -103,3 +103,22 @@ all rights reserved.
   本文件自动跳过，避免双重处理历史记录。
 - **每日同步注意**：不要删 `reader-fix.js`、`reader-fix.css`，
   也不要改 `build.mjs` 的注入逻辑。
+
+## 每期独立 URL 与 SEO（2026-12-14，吸收坏坏审读建议）
+
+- `build.mjs` 构建时从 `index.html` 的列表卡片（`data-article` /
+  `data-issue` / `data-date`）与全文（`view-<slug>`）生成每篇独立页
+  `dist/articles/<slug>/index.html`，即 `https://seeall.bbroot.com/articles/<slug>/`，
+  带 canonical、description、Open Graph、Twitter Card 与 Article JSON-LD；
+  首页同样注入 canonical/OG/WebSite JSON-LD。另生成 `sitemap.xml` 与
+  `robots.txt`。每日同步照旧只覆盖 `index.html`/`assets/`，新文章自动
+  获得独立页，无需手工维护第二份内容。旧的 `/#<slug>` 链接继续可用。
+- 独立页自带字号/夜读/回顶部与文内互动（鳕鱼战争图表、olo 色块）；
+  文后留言由 `guestbook.js` 识别 `<body data-article>` 自动挂载，
+  与首页同一套接口与数据。
+- CSS 封面文章（无配图）不输出 og:image，不拿别的文章的图凑数。
+- 编辑规范见 [EDITORIAL.md](EDITORIAL.md)。
+- **留言备份**：后台 `#guestbook-admin` 已有“导出 JSON”按钮
+  （`api/guestbook-admin.js` 的 `export` 动作，密码保护）。建议每月
+  导出一次存到本地/私有仓库——留言本体只在 Vercel Blob 里，
+  导出文件才是自己手里的备份。
