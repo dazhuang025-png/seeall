@@ -9,6 +9,15 @@ await mkdir('dist/assets', { recursive: true });
 // (which overwrite index.html) never drop it. The Muse space
 // version does not carry this script; only the Vercel site does.
 let html = await readFile('index.html', 'utf8');
+// Source-attribution correction (2026-12-14, 坏坏 audit Issue #2):
+// 21,196 km is the National Cultural Heritage Administration's 2012
+// survey figure, not Britannica's. Daily sync overwrites index.html
+// from the space export, so re-apply the correction at build time
+// until the space version carries it too; no-op once it does.
+html = html.replace(
+  '<li>Britannica，<a href="https://www.britannica.com/place/Shanhaiguan" target="_blank" rel="noopener">Great Wall of China</a>（历代总长约21,196公里、明长城约8,850公里、天然屏障约四分之一）</li>',
+  '<li>国家文物局2012年长城资源调查成果（《光明日报》报道，国家文物局网站转载），<a href="http://www.ncha.gov.cn/art/2012/6/6/art_722_107225.html" target="_blank" rel="noopener">我国首次公布历代长城数据</a>（历代长城总长度21,196.18公里）</li>\n        <li>Britannica，<a href="https://www.britannica.com/place/Shanhaiguan" target="_blank" rel="noopener">Great Wall of China</a>（明长城约8,850公里、天然屏障约四分之一）</li>'
+);
 const sourceHtml = html;
 const analytics = '<script defer src="/_vercel/insights/script.js"></script>';
 if (!html.includes('/_vercel/insights/script.js')) {
