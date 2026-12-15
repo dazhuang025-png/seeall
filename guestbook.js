@@ -232,7 +232,7 @@
     var section = el('section', 'gb-article');
     section.appendChild(el('h2', 'gb-article-title', '读后留言'));
     var q = QUESTIONS[slug];
-    if (q) section.appendChild(el('p', 'gb-question', '主编问：' + q));
+    if (q) section.appendChild(el('p', 'gb-question', '主编提问：' + q));
     var nav = view.querySelector('.next-nav');
     if (nav && nav.parentNode) nav.parentNode.insertBefore(section, nav);
     else view.appendChild(section);
