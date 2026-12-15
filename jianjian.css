@@ -1,0 +1,31 @@
+/* 见见：主页右下角陪读者的小家伙（2026-12-15，木芽素材、木木接入）。
+   由 build.mjs 注入，与 jianjian.js 成对；素材在仓库 jianjian/ 目录
+   （.b64 文本存放、build 时解码到 dist/jianjian/，同 assets 的老办法），
+   每日同步只覆盖 index.html/assets，冲不掉它。
+   视频是方形实底（无透明通道），所以裁成圆形徽章，底色与站底接近。 */
+
+.jianjian{
+  position:fixed; right:22px; bottom:22px; z-index:55;
+  width:116px; height:116px; padding:0; border-radius:50%;
+  border:2px solid var(--line-strong, #C9C5B8);
+  background:#EFE9DD; overflow:hidden; cursor:pointer;
+  box-shadow:0 10px 28px rgba(24,25,23,.20);
+  transition:transform .25s ease, border-color .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.jianjian:hover{border-color:var(--accent, #9E3B24); transform:translateY(-3px)}
+.jianjian:focus-visible{outline:2px solid var(--accent, #9E3B24); outline-offset:3px}
+.jianjian video, .jianjian img{
+  display:block; width:100%; height:100%; object-fit:cover; pointer-events:none;
+}
+
+/* 进阅读层就退场：右下角让给回顶部按钮，也不打扰读长文 */
+body.reading .jianjian{display:none}
+
+@media (max-width:640px){
+  .jianjian{width:84px; height:84px; right:16px; bottom:max(16px, env(safe-area-inset-bottom, 0px))}
+}
+@media (prefers-reduced-motion: reduce){
+  .jianjian{transition:none}
+  .jianjian:hover{transform:none}
+}

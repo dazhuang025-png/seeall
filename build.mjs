@@ -50,6 +50,20 @@ if (!html.includes('reader-fix.js')) {
   const js = '<script defer src="reader-fix.js"></script>';
   html = html.includes('</body>') ? html.replace('</body>', `${js}\n</body>`) : html + js;
 }
+// Jianjian （见见）: homepage companion in the bottom-right corner
+// (2026-12-15, 木芽素材、木木接入、主编拍板 A 版）. Injected the same
+// way as guestbook/reader-fix so the daily sync (index.html/assets
+// only) can never drop it. Media lives in jianjian/ as .b64 text
+// (same trick as assets/) and is decoded into dist/jianjian/ below.
+// Homepage only: standalone article pages never carry it.
+if (!html.includes('jianjian.css')) {
+  const css = '<link rel="stylesheet" href="jianjian.css" />';
+  html = html.includes('</head>') ? html.replace('</head>', `${css}\n</head>`) : css + html;
+}
+if (!html.includes('jianjian.js')) {
+  const js = '<script defer src="jianjian.js"></script>';
+  html = html.includes('</body>') ? html.replace('</body>', `${js}\n</body>`) : html + js;
+}
 
 /* ------------------------------------------------------------------ */
 /* Per-article standalone pages + SEO meta (2026-12-14, absorbing     */
@@ -121,6 +135,15 @@ await copyFile('guestbook.js', 'dist/guestbook.js');
 await copyFile('guestbook.css', 'dist/guestbook.css');
 await copyFile('reader-fix.js', 'dist/reader-fix.js');
 await copyFile('reader-fix.css', 'dist/reader-fix.css');
+await copyFile('jianjian.js', 'dist/jianjian.js');
+await copyFile('jianjian.css', 'dist/jianjian.css');
+await mkdir('dist/jianjian', { recursive: true });
+for (const name of await readdir('jianjian')) {
+  if (!name.endsWith('.b64')) continue;
+  const text = await readFile(path.join('jianjian', name), 'utf8');
+  const data = Buffer.from(text.replace(/\s+/g, ''), 'base64');
+  await writeFile(path.join('dist/jianjian', name.slice(0, -4)), data);
+}
 
 for (const name of await readdir('assets')) {
   if (!name.endsWith('.b64')) continue;
