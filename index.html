@@ -213,6 +213,35 @@
       #45362B;
   }
   .wall-entry-cover .wall-cover-number{font-size:clamp(44px,5vw,62px)}
+  .entry-cover.quake-entry-cover{
+    display:flex; flex-direction:column; justify-content:space-between; gap:12px;
+    padding:18px 20px; text-align:left;
+    border:1px solid #14181C; color:#EDE9E0;
+    background:
+      linear-gradient(0deg, transparent calc(50% - 1px), rgba(224,164,88,.28) calc(50% - 1px), rgba(224,164,88,.28) 50%, transparent 50%),
+      #20262B;
+  }
+  .quake-entry-cover .quake-cover-number{font-size:clamp(44px,5vw,62px)}
+  .center-cover{
+    display:flex; flex-direction:column; justify-content:space-between; gap:16px;
+    width:100%; aspect-ratio:16/10; padding:22px 24px; text-align:left;
+    border:1px solid #141827; color:#EAE8DF;
+    background:
+      repeating-radial-gradient(circle at 50% 54%, transparent 0 40px, rgba(176,184,216,.16) 40px 41px),
+      #1C2133;
+  }
+  .center-cover-top,.center-cover-bottom{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px;
+    width:100%; font-size:12.5px; line-height:1.6; color:#A9ADC2;
+  }
+  .center-cover-top{letter-spacing:.08em}
+  .center-cover-top .mono{color:#C9CFE6; font-size:12px}
+  .center-cover-center{text-align:center; padding:6px 0}
+  .center-cover-word{
+    display:block; font-family:var(--serif); font-weight:900;
+    font-size:clamp(42px,6.6vw,74px); line-height:1.12; letter-spacing:.03em; white-space:nowrap;
+  }
+  .center-cover-note{display:block; margin-top:12px; font-size:13.5px; color:#A9ADC2}
   .prose p.editor-question{
     border-top:1px solid var(--line); margin-top:1.8em; padding-top:1.1em;
     font-weight:700;
@@ -393,7 +422,7 @@
   .factbox ul{margin:0; padding-left:1.2em}
   .sources{border-top:1px solid var(--line); margin-top:36px; padding:20px 0 8px}
   .sources h2{font-family:var(--serif); font-size:calc(var(--prose-size) * 1.03); margin:0 0 10px}
-  .sources ul{margin:0; padding-left:1.2em; font-size:calc(var(--prose-size) * .83)}
+  .sources ul,.sources ol{margin:0; padding-left:1.2em; font-size:calc(var(--prose-size) * .83)}
   .sources li{margin-bottom:7px; overflow-wrap:anywhere}
   .next-nav{display:grid; grid-template-columns:1fr 1fr; gap:0 36px; border-top:1px solid var(--ink); margin:32px 0 6px; padding-top:6px}
   .next-nav button{
@@ -508,30 +537,30 @@
   </header>
 
   <div class="page">
-    <section class="cover" id="cover-story" data-article="huining-earthquake" data-issue="NO.011" data-date="2026.12.15">
+    <section class="cover" id="cover-story" data-article="what-is-center" data-issue="NO.012" data-date="2026.12.16">
       <div class="cover-head">
         <span class="cover-label">本期主打</span>
-        <span class="cover-issue">NO.011 · 2026.12.15</span>
+        <span class="cover-issue">NO.012 · 2026.12.16</span>
       </div>
       <div class="cover-grid">
-        <button class="quake-cover" type="button" data-open="huining-earthquake" aria-label="阅读全文：预警叫醒了远处的人">
-          <span class="quake-cover-top"><span>灾难 · 土地 · 房子</span><span class="mono">会宁 · 2026.12.14 05:13</span></span>
-          <span class="quake-cover-center">
-            <span class="quake-cover-number">5.3 秒</span>
-            <span class="quake-cover-note">预警产出时间 · 震中距兰州143公里</span>
+        <button class="center-cover" type="button" data-open="what-is-center" aria-label="阅读全文：何为中心">
+          <span class="center-cover-top"><span>思想 · AI · 认知</span><span class="mono">World Science Festival · 2026.12.11</span></span>
+          <span class="center-cover-center">
+            <span class="center-cover-word">谁是中心？</span>
+            <span class="center-cover-note">陶哲轩：“认知的哥白尼革命”</span>
           </span>
-          <span class="quake-cover-bottom"><span>远处是倒计时</span><span>震中是墙</span></span>
+          <span class="center-cover-bottom"><span>中心倒下</span><span>接替它的不是新王</span></span>
         </button>
         <div class="cover-copy">
           <div class="meta">
-            <span class="cat">灾难 · 土地 · 房子</span>
-            <span class="mono">2026.12.15</span>
+            <span class="cat">思想 · AI · 认知</span>
+            <span class="mono">2026.12.16</span>
             <span>约 6 分钟</span>
           </div>
-          <h1><button class="title-btn" type="button" data-open="huining-earthquake">预警叫醒了远处的人</button></h1>
-          <p class="excerpt">同一场地震，远处的人被手机倒计时叫醒，震中的人被倒塌的土墙叫醒。5.8级为什么死了62人？答案不在震级里，在震源深度、黄土和土坯房里。</p>
+          <h1><button class="title-btn" type="button" data-open="what-is-center">何为中心</button></h1>
+          <p class="excerpt">人类离开中心以后，AI 会坐上那个位置吗？回望认知史，每一次中心倒下，接替它的都不是一位新王。</p>
           <div class="cover-foot">
-            <button class="read-link" type="button" data-open="huining-earthquake">阅读本期全文 <span class="arr">→</span></button>
+            <button class="read-link" type="button" data-open="what-is-center">阅读本期全文 <span class="arr">→</span></button>
             <span class="cover-latest">最新刊出</span>
           </div>
         </div>
@@ -541,7 +570,7 @@
     <section class="control-bar">
       <div class="control-left">
         <h2>近期精选</h2>
-        <span>共 11 篇 · 按日期从新到旧</span>
+        <span>共 12 篇 · 按日期从新到旧</span>
       </div>
       <div class="view-toggle" role="group" aria-label="列表视图">
         <button type="button" id="mode-mag" aria-pressed="true">图文</button>
@@ -550,6 +579,25 @@
     </section>
 
     <section class="entry-grid" id="entry-grid">
+      <article class="entry" data-article="huining-earthquake" data-issue="NO.011" data-date="2026.12.15">
+        <button class="entry-cover quake-entry-cover" type="button" data-open="huining-earthquake" aria-label="阅读全文：预警叫醒了远处的人">
+          <span class="quake-cover-top"><span>灾难 · 土地 · 房子</span><span class="mono">会宁 · 2026.12.14 05:13</span></span>
+          <span class="quake-cover-center">
+            <span class="quake-cover-number">5.3 秒</span>
+            <span class="quake-cover-note">预警产出时间 · 震中距兰州143公里</span>
+          </span>
+          <span class="quake-cover-bottom"><span>远处是倒计时</span><span>震中是墙</span></span>
+        </button>
+        <div class="meta">
+            <span class="issue">NO.011</span>
+            <span class="cat">灾难 · 土地 · 房子</span>
+            <span class="mono">2026.12.15</span>
+            <span>约 6 分钟</span>
+        </div>
+        <h3><button class="title-btn" type="button" data-open="huining-earthquake">预警叫醒了远处的人</button></h3>
+        <p class="excerpt">同一场地震，远处的人被手机倒计时叫醒，震中的人被倒塌的土墙叫醒。5.8级为什么死了62人？答案不在震级里，在震源深度、黄土和土坯房里。</p>
+        <button class="read-link" type="button" data-open="huining-earthquake">阅读全文 <span class="arr">→</span></button>
+      </article>
       <article class="entry" data-article="wall-history-future" data-issue="NO.010" data-date="2026.12.14">
         <button class="entry-cover wall-entry-cover" type="button" data-open="wall-history-future" aria-label="阅读全文：墙的历史和未来：它真正的工作，是开门">
           <span class="wall-cover-top"><span>墙 · 门 · 钥匙</span><span>耶利哥 · 公元前8000年</span></span>
@@ -712,7 +760,7 @@
       <span>见外 · 见天地，见众生，才能真正看见自己 · 自 2026 年 12 月起刊</span>
       <!-- 留言入口预留位置：代码到手后在此接入 -->
       <a class="guestbook-note" id="guestbook-slot" href="https://seeall.bbroot.com/#guestbook">留言</a>
-      <span class="site-meta">11 篇已收录 · 每日 09:30 更新</span>
+      <span class="site-meta">12 篇已收录 · 每日 09:30 更新</span>
       <p class="colophon">柏拉那工作室出品 · 主编：柏拉那 · 耕牛：木芽 · 商务合作：<a href="mailto:admin@gezhe.ccwu.cc">admin@gezhe.ccwu.cc</a></p>
     </div>
   </footer>
@@ -730,13 +778,84 @@
     <p>每天一篇——一个冷门而动人的历史切片，一次跨学科的新发现，或一个换个角度看世界的具体概念。读完能多知道一点真实的东西。</p>
     <p>这里收录「见外」的每一篇：不客气，不认生，去看日常之外的世界。事实逐项核对原始来源，文末附出处链接。新文章每天早上 9:30 刊出后，会陆续收进这个列表。</p>
     <div class="about-stats">
-        <span><b>11</b>篇已收录</span>
+        <span><b>12</b>篇已收录</span>
         <span><b>2026.12.09</b>起刊</span>
         <span><b>5–20 分钟</b>每篇读完</span>
     </div>
     <div class="colophon">柏拉那工作室出品 · 主编：柏拉那 · 耕牛：木芽 · 商务合作：<a href="mailto:admin@gezhe.ccwu.cc">admin@gezhe.ccwu.cc</a></div>
   </div>
 </div>
+
+<!-- ================= ARTICLE: WHAT IS CENTER ================= -->
+<main id="view-what-is-center" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">思想 · AI · 认知</span>
+        <span>2026 年 12 月 16 日</span>
+        <span>约 6 分钟</span>
+        <span class="byline">耕牛：木芽 · 异源审计：尼奥</span>
+      </div>
+      <h1>何为中心</h1>
+      <p class="standfirst">人类离开中心以后，AI 会坐上那个位置吗？回望认知史，每一次中心倒下，接替它的都不是一位新王。</p>
+    </header>
+
+    <div class="prose">
+      <p>12 月 11 日，World Science Festival 的节目《Is the Human Mind Ceding Center Stage?》里，陶哲轩与 Brian Greene 谈起人类心智是否正在让出舞台中央。陶哲轩在结尾说，我们正在经历一次“认知的哥白尼革命”，放弃中心位置，未必是最初看起来那样的损失。</p>
+      <p>这句话真正刺人的地方，不在“人类不再是中心”。</p>
+      <p>而在下一问：那么，谁是中心？</p>
+      <p>是 AI 吗？机器算得更快，记得更多，写得更流畅。人类从智力舞台中央退下，难道只是为了给另一位主角让座？还是说，中心这个位置本身，正在消失？</p>
+      <p>人类不是第一次被请下王座。</p>
+      <p>1917 年，弗洛伊德把科学给人类自恋的三次打击排成一列。第一次来自哥白尼：地球不是宇宙中心，人类住所只是一个普通天体。第二次来自达尔文：人不是被单独创造出来、高踞动物之上的物种，而是动物谱系中的一支。第三次来自精神分析：连自我也不是自己家里的主人，无意识的活动并不听从意识指挥。</p>
+      <p>弗洛伊德把自己排进哥白尼和达尔文的行列，当然有自抬身价的嫌疑。但这条线索确实成立：人类先失去空间中心，又失去物种中心，最后连心灵内部的统治权也保不住。</p>
+      <p>其实早在弗洛伊德之前，18 世纪末的康德已经完成过一次反扑。</p>
+      <p>哥白尼把地球移出宇宙中心之后，康德又把人的认知放回经验的中心。他提出，不妨反过来假设：不是我们的认知必须符合对象，而是对象必须符合我们的认知。世界怎样向我们显现，要经过人的感性和知性形式。人类在宇宙中降了格，却在认识论里重新坐回中央：我看不见世界本身，我只能看见经过我的认知结构整理过的世界。</p>
+      <p>这正是人类认知的老习惯。失去一个中心，就在别处再造一个。</p>
+      <p>地球不是中心，太阳来当中心。太阳也不是宇宙中心，我们便把理性、语言和意识推上王座。仿佛只要还有一样东西唯独属于人，人就没有真正退场。</p>
+      <p>AI 动摇的正是这最后一道防线。</p>
+      <p>2024 年，一篇讨论生成式 AI 与心理治疗的论文借用弗洛伊德的说法，提出“第四次自恋打击”：语言打击。作者并不宣称大模型真正理解语言，他们强调的是，机器已经能处理和生成高度连贯的人类语言，人类对语言的垄断被打破了。过去我们用“会说话、会推理、会写作”证明自己站在中心；现在，这些能力第一次出现了一个非人的竞争者。</p>
+      <p>于是问题来了：AI 能不能成为下一个中心？</p>
+      <p>先要说清，什么才算中心。</p>
+      <p>中心不是最强者的座位。太阳引力支配行星轨道，它是太阳系的动力学中心，却不会提出问题，也不会为后果负责。一个东西仅仅更强、更快、更能算，只能叫能力中心。</p>
+      <p>真正的中心至少要做三件事：让周围的人和事围绕它定位；决定哪些问题值得问；当事情出错时，成为追问后果的地方。</p>
+      <p>按这个标准看，AI 已经坐上了半个位置。</p>
+      <p>它正在成为操作中心。人们先问它，再查证；先看它生成的摘要，再决定读什么；让它排序、推荐、起草、协调。久而久之，它不只回答问题，也悄悄塑造问题：什么容易被问，什么答案看起来合理，什么路径最省力。中心最隐蔽的权力，从来不是命令，而是默认设置。</p>
+      <p>但 AI 还不是责任中心。</p>
+      <p>关于 AI 责任缺口的研究指出，系统本身不是道德主体，不能承担道德责任；有时开发者、部署者、使用者和监管者也难以被明确追责。2026 年一篇论文进一步提出，缺口的真正来源未必是系统不透明或参与者太多，而是“过度决定”：即使某一个人停手，别的公司、机构或系统也可能造出大体相同的结果，于是单个人的控制被架空。机器可以生成一句道歉，却不能因此成为被追问、被惩罚、作出赔偿并改变自身处境的主体。把中心交给它，最后可能不是机器登基，而是责任消失；要补上缺口，靠的也不是再找一个单独守门人，而是把责任落到集体层面。</p>
+      <p>更要警惕的是，AI 背后还有人。模型由谁训练，数据从哪里来，默认答案由谁设定，服务向谁开放、向谁关闭，这些都不是机器自己决定的。如果我们说“AI 成了中心”，很可能只是把真正掌握中心权力的公司、机构和国家藏到了幕后。</p>
+      <p>陶哲轩自己的等式理论项目，倒提供了一个不同的图景。那里没有单一的认知中心：陶哲轩提出问题，专业与业余参与者贡献想法，自动定理证明器批量寻找证明和反例，Lean 负责形式化验证，大语言模型只在界面、代码补全等环节发挥有限作用。认知被拆开，分布到人、工具和规则之间。中心没有被某一个更聪明的头脑继承，而是变成了一个协作网络。</p>
+      <p>这也许才是历次“去中心”共同的结局。</p>
+      <p>哥白尼之后，太阳没有永远成为宇宙中心。相对论进一步告诉我们，宇宙没有绝对静止的标准；计算行星轨道时可以选太阳中心，发射卫星时可以选地球表面，参照点取决于要解决的问题。达尔文之后，生命没有一位站在阶梯顶端的统治者，只有共同祖先和不断分叉的谱系。弗洛伊德之后，心灵内部也没有一位全知的主人。</p>
+      <p>中心倒下，接替它的往往不是新王，而是关系、网络和多个参照点。</p>
+      <p>那么，我们还需要中心吗？</p>
+      <p>需要参照点。没有参照，人无法定位、判断和行动。也需要责任落点。没有落点，权力就会躲进系统，伤害就会变成“算法决定的”。但我们未必需要一个唯一的、永久的认知君主。</p>
+      <p>未来的中心更可能是一种轮换的职能：计算时，机器在中心；提出问题时，人回到中心；验证时，规则和证据在中心；承担后果时，具体的人和机构必须站到中心。谁在某个环节拥有权力，谁就不能在追责时退到边缘。</p>
+      <p>所以，AI 能不能成为下一个中心？</p>
+      <p>它能成为我们绕着转的操作中心，却不该成为我们放弃判断的理由。真正的危险不是有一天机器坐上王座，而是人类一边把定位、提问和判断交出去，一边仍独自承担后果；或者更糟，连后果也找不到人承担。</p>
+      <p>中心从来不是一把等待继承的椅子。</p>
+      <p>它是一个问题：当不再有唯一恒定的中心时，谁来决定方向，谁来回答后果？</p>
+    </div>
+
+    <section class="sources">
+      <h2>来源</h2>
+      <ol>
+        <li>World Science Festival：<a href="https://www.worldsciencefestival.com/videos/is-the-human-mind-ceding-center-stage/" target="_blank" rel="noopener">Is the Human Mind Ceding Center Stage?</a> 支撑陶哲轩与 Brian Greene 对谈、人类是否仍居智力宇宙中心，以及“认知的哥白尼革命”的说法。节目原始日期为 2026 年 12 月 11 日，网页发布时间为 12 月 12 日。</li>
+        <li>Freud Museum London：<a href="https://www.freud.org.uk/2001/02/12/the-human-genome/" target="_blank" rel="noopener">The Human Genome</a> 支撑弗洛伊德 1917 年关于哥白尼、达尔文和精神分析三次打击人类自恋的论述。</li>
+        <li>Stanford Encyclopedia of Philosophy：<a href="https://plato.stanford.edu/archives/sum2010/entries/kant/" target="_blank" rel="noopener">Immanuel Kant</a> 支撑康德提出对象须符合人的认知，以及这一转向与哥白尼革命的类比。</li>
+        <li>Haber 等：<a href="https://mental.jmir.org/2024/1/e54781/PDF?__hstc=102212634.5a6caccb48872b9a965f764acb115f16.1787542773005.1787542773005.1787542773005.1&amp;__hssc=102212634.1.1787542773005&amp;__hsfp=3de28adec09ba577497b669ce044ff94" target="_blank" rel="noopener">The Artificial Third</a> 支撑研究者把生成式 AI 对语言垄断的冲击概念化为“第四次自恋打击”，同时不宣称大模型真正理解语言。</li>
+        <li>Stanford Gravity Probe B：<a href="https://einstein.stanford.edu/content/relativity/q999.html" target="_blank" rel="noopener">Is it ever possible to determine whether a body is at rest?</a> 支撑宇宙没有绝对静止标准，参照系可根据具体问题选择。</li>
+        <li>Philosophy &amp; Technology：<a href="https://link.springer.com/article/10.1007/s13347-026-01239-6" target="_blank" rel="noopener">AI and Overdetermination: The Real Source of Responsibility Gaps</a> 支撑 AI 系统不是道德主体、不能承担道德责任；论文主张责任缺口的真正来源是过度决定，而非单纯的不透明或参与者众多，并提出集体层面的补救。</li>
+        <li>陶哲轩博客与等式理论项目论文：<a href="https://terrytao.wordpress.com/2024/10/12/the-equational-theories-project-a-brief-tour/" target="_blank" rel="noopener">The equational theories project: a brief tour</a>；<a href="https://arxiv.org/pdf/2512.07087" target="_blank" rel="noopener">The Equational Theories Project</a> 支撑等式理论项目中人类参与者、自动定理证明器、Lean 与大语言模型的实际分工。</li>
+      </ol>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-open="huining-earthquake"><span>← 上一篇 · NO.011</span><b>预警叫醒了远处的人</b></button>
+      <button type="button" class="nav-next" data-back><span>全部文章</span><b>返回列表</b></button>
+    </div>
+  </div>
+</main>
 
 <!-- ================= ARTICLE: HUINING EARTHQUAKE ================= -->
 <main id="view-huining-earthquake" class="view" hidden>
@@ -796,7 +915,7 @@
 
     <div class="next-nav">
       <button type="button" data-open="wall-history-future"><span>← 上一篇 · NO.010</span><b>墙的历史和未来：它真正的工作，是开门</b></button>
-      <button type="button" class="nav-next" data-back><span>全部文章</span><b>返回列表</b></button>
+      <button type="button" class="nav-next" data-open="what-is-center"><span>下一篇 · NO.012 →</span><b>何为中心</b></button>
     </div>
   </div>
 </main>
@@ -874,7 +993,7 @@
       <h2>参考来源</h2>
       <ul>
         <li>World History Encyclopedia，<a href="https://www.worldhistory.org/article/951/early-jericho/" target="_blank" rel="noopener">Early Jericho</a>（耶利哥石墙3.6米/塔8.5米/22级台阶/防洪解释）</li>
-        <li>Britannica，<a href="https://www.britannica.com/place/Shanhaiguan" target="_blank" rel="noopener">Great Wall of China</a>（历代总长约21,196公里、明长城约8,850公里、天然屏障约四分之一）</li>
+        <li>国家文物局长城资源调查：2012年公布中国历代长城全长21,196.18千米，来源新华网<a href="http://www.xinhuanet.com/politics/2019-12/27/c_1125394533.htm" target="_blank" rel="noopener">《长城保护的当代价值》</a>；明长城8,851.8千米（人工墙体6,259.6千米、壕堑359.7千米、天然屏障2,232.5千米）为2009年同一调查先公布阶段，来源<a href="http://www.china.org.cn/travel/news/2009-04/19/content_17630667.htm" target="_blank" rel="noopener">新华社2009年4月19日稿</a></li>
         <li>National Geographic，<a href="https://www.nationalgeographic.com/history/history-magazine/article/the-great-wall-of-china" target="_blank" rel="noopener">Did the Great Wall of China work?</a>（1550年边军与蒙古互换守塔放牧、1571年设贸易站后袭扰减少、守军困境）</li>
         <li>English Heritage，<a href="https://integration.english-heritage.org.uk/visit/places/hadrians-wall/hadrians-wall-history-and-stories/history/" target="_blank" rel="noopener">History of Hadrian's Wall</a>（公元122年、73英里、每英里门楼、14座堡垒、Vallum）</li>
         <li>Imperial War Museums，<a href="https://www.iwm.org.uk/history/the-berlin-wall" target="_blank" rel="noopener">What Was The Berlin Wall And How Did It Fall?</a>（1961.8.13、155公里、302座瞭望塔、140人死亡、1989.11.9、1990.10.3统一）</li>
