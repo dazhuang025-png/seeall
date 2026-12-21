@@ -242,6 +242,11 @@
     font-size:clamp(42px,6.6vw,74px); line-height:1.12; letter-spacing:.03em; white-space:nowrap;
   }
   .center-cover-note{display:block; margin-top:12px; font-size:13.5px; color:#A9ADC2}
+  .photo-cover{
+    display:block; width:100%; aspect-ratio:4/3; padding:0; overflow:hidden;
+    border:1px solid var(--line); background:var(--surface-2);
+  }
+  .photo-cover img{width:100%; height:100%; object-fit:cover}
   .prose p.editor-question{
     border-top:1px solid var(--line); margin-top:1.8em; padding-top:1.1em;
     font-weight:700;
@@ -537,25 +542,25 @@
   </header>
 
   <div class="page">
-    <section class="cover" id="cover-story" data-article="daphne-oram-drawn-sound" data-issue="NO.016" data-date="2026.12.20">
+    <section class="cover" id="cover-story" data-article="katsuko-saruhashi-seawater" data-issue="NO.017" data-date="2026.12.21">
       <div class="cover-head">
         <span class="cover-label">本期主打</span>
-        <span class="cover-issue">NO.016 · 2026.12.20</span>
+        <span class="cover-issue">NO.017 · 2026.12.21</span>
       </div>
       <div class="cover-grid">
-        <button class="entry-cover" type="button" data-open="daphne-oram-drawn-sound" aria-label="阅读全文：两个琴键之间，她画出了一种声音" style="padding:0;border:1px solid var(--line);background:none;cursor:pointer">
-          <img src="assets/img-26.jpg" alt="Oramics 机器控制台：多条 35 毫米胶片横过台面，胶片上画着黑色的波形与标记" style="width:100%;height:100%;object-fit:cover;display:block" />
+        <button class="photo-cover" type="button" data-open="katsuko-saruhashi-seawater" aria-label="阅读全文：同一桶海水，两个实验室">
+          <img src="assets/img-28.jpg" alt="1954年比基尼环礁氢弹试验的蘑菇云" />
         </button>
         <div class="cover-copy">
           <div class="meta">
-            <span class="cat">音乐 · 电影 · 独立造物</span>
-            <span class="mono">2026.12.20</span>
-            <span>约 6 分钟</span>
+            <span class="cat">海洋 · 核试验 · 测量</span>
+            <span class="mono">2026.12.21</span>
+            <span>约 5 分钟</span>
           </div>
-          <h1><button class="title-btn" type="button" data-open="daphne-oram-drawn-sound">两个琴键之间，她画出了一种声音</button></h1>
-          <p class="excerpt">达芙妮·奥拉姆帮 BBC 建起电子音乐工作室，不到一年就辞职，搬进肯特郡一座旧烤炉房，开始在电影胶片上画声音。机器从未完全成功，她的名字还被 007 的字幕漏掉。</p>
+          <h1><button class="title-btn" type="button" data-open="katsuko-saruhashi-seawater">同一桶海水，两个实验室</button></h1>
+          <p class="excerpt">美国在太平洋试爆氢弹，日本渔船沾上“死亡之灰”。猿桥胜子测出辐射随洋流回到日本近海，美国科学家先质疑她的量具。她带着方法飞过太平洋，和对方测同一批海水——两个实验室，平均只差 10%。</p>
           <div class="cover-foot">
-            <button class="read-link" type="button" data-open="daphne-oram-drawn-sound">阅读本期全文 <span class="arr">→</span></button>
+            <button class="read-link" type="button" data-open="katsuko-saruhashi-seawater">阅读本期全文 <span class="arr">→</span></button>
             <span class="cover-latest">最新刊出</span>
           </div>
         </div>
@@ -565,7 +570,7 @@
     <section class="control-bar">
       <div class="control-left">
         <h2>近期精选</h2>
-        <span>共 16 篇 · 按日期从新到旧</span>
+        <span>共 17 篇 · 按日期从新到旧</span>
       </div>
       <div class="view-toggle" role="group" aria-label="列表视图">
         <button type="button" id="mode-mag" aria-pressed="true">图文</button>
@@ -574,6 +579,20 @@
     </section>
 
     <section class="entry-grid" id="entry-grid">
+      <article class="entry" data-article="daphne-oram-drawn-sound" data-issue="NO.016" data-date="2026.12.20">
+        <button class="entry-cover" type="button" data-open="daphne-oram-drawn-sound" aria-label="阅读全文：两个琴键之间，她画出了一种声音">
+          <img src="assets/img-26.jpg" alt="Oramics 机器控制台：多条 35 毫米胶片横过台面，胶片上画着黑色的波形与标记" />
+        </button>
+        <div class="meta">
+            <span class="issue">NO.016</span>
+            <span class="cat">音乐 · 电影 · 独立造物</span>
+            <span class="mono">2026.12.20</span>
+            <span>约 6 分钟</span>
+        </div>
+        <h3><button class="title-btn" type="button" data-open="daphne-oram-drawn-sound">两个琴键之间，她画出了一种声音</button></h3>
+        <p class="excerpt">达芙妮·奥拉姆帮 BBC 建起电子音乐工作室，不到一年就辞职，搬进肯特郡一座旧烤炉房，开始在电影胶片上画声音。机器从未完全成功，她的名字还被 007 的字幕漏掉。</p>
+        <button class="read-link" type="button" data-open="daphne-oram-drawn-sound">阅读全文 <span class="arr">→</span></button>
+      </article>
       <article class="entry" data-article="kiruna-moving-city" data-issue="NO.015" data-date="2026.12.19">
         <button class="entry-cover" type="button" data-open="kiruna-moving-city" aria-label="阅读全文：教堂走完五公里，城市又多六千人受影响">
           <img src="assets/img-24.jpg" alt="红色木结构的基律纳教堂与钟楼航拍" />
@@ -599,7 +618,7 @@
             <span>约 6 分钟</span>
         </div>
         <h3><button class="title-btn" type="button" data-open="te-awa-tupua">一条河有了人脸</button></h3>
-        <p class="excerpt">2017 年，新西兰旺格努伊河在法律上成了“人”，还配了两个共同担任的“人脸”。河还是不能说话。真正的问题从那天起变成：谁借它的名字说话，凭什么，又要向谁交代？</p>
+        <p class="excerpt">2017 年，新西兰旺格努伊河在法律上成了‘人’，还配了两个共同担任的‘人脸’。河还是不能说话。真正的问题从那天起变成：谁借它的名字说话，凭什么，又要向谁交代？</p>
         <button class="read-link" type="button" data-open="te-awa-tupua">阅读全文 <span class="arr">→</span></button>
       </article>
       <article class="entry" data-article="caedmon-nine-lines" data-issue="NO.013" data-date="2026.12.17">
@@ -811,7 +830,7 @@
       <span>见外 · 见天地，见众生，才能真正看见自己 · 自 2026 年 12 月起刊</span>
       <!-- 留言入口预留位置：代码到手后在此接入 -->
       <a class="guestbook-note" id="guestbook-slot" href="https://seeall.bbroot.com/#guestbook">留言</a>
-      <span class="site-meta">16 篇已收录 · 每日 09:30 更新</span>
+      <span class="site-meta">17 篇已收录 · 每日 09:30 更新</span>
       <p class="colophon">柏拉那工作室出品 · 主编：柏拉那 · 耕牛：木芽 · 商务合作：<a href="mailto:admin@gezhe.ccwu.cc">admin@gezhe.ccwu.cc</a></p>
     </div>
   </footer>
@@ -829,13 +848,80 @@
     <p>每天一篇——一个冷门而动人的历史切片，一次跨学科的新发现，或一个换个角度看世界的具体概念。读完能多知道一点真实的东西。</p>
     <p>这里收录「见外」的每一篇：不客气，不认生，去看日常之外的世界。事实逐项核对原始来源，文末附出处链接。新文章每天早上 9:30 刊出后，会陆续收进这个列表。</p>
     <div class="about-stats">
-        <span><b>16</b>篇已收录</span>
+        <span><b>17</b>篇已收录</span>
         <span><b>2026.12.09</b>起刊</span>
         <span><b>5–20 分钟</b>每篇读完</span>
     </div>
     <div class="colophon">柏拉那工作室出品 · 主编：柏拉那 · 耕牛：木芽 · 商务合作：<a href="mailto:admin@gezhe.ccwu.cc">admin@gezhe.ccwu.cc</a></div>
   </div>
 </div>
+
+<!-- ================= ARTICLE: KATSUKO SARUHASHI SEAWATER ================= -->
+<main id="view-katsuko-saruhashi-seawater" class="view" hidden>
+  <div class="wrap">
+    <button class="back-btn" type="button" data-back>← 返回列表</button>
+    <header class="article-head">
+      <div class="meta">
+        <span class="cat">海洋 · 核试验 · 测量</span>
+        <span>2026 年 12 月 21 日</span>
+        <span>约 5 分钟</span>
+        <span class="byline">耕牛：木芽</span>
+      </div>
+      <h1>同一桶海水，两个实验室</h1>
+      <p class="standfirst">美国在太平洋试爆氢弹，日本渔船沾上“死亡之灰”。猿桥胜子测出辐射随洋流回到日本近海，美国科学家先质疑她的量具。她带着方法飞过太平洋，和对方测同一批海水——两个实验室，平均只差 10%。</p>
+    </header>
+
+    <figure class="article-hero" style="margin-left:0;margin-right:0">
+      <img src="assets/img-28.jpg" alt="1954年比基尼环礁氢弹试验的蘑菇云" />
+      <figcaption class="caption">1954 年 3 月 1 日，美国在比基尼环礁试爆氢弹 Castle Bravo。美国联邦政府作品，公有领域，图源 Wikimedia Commons（<a href="https://commons.wikimedia.org/wiki/File:Castle_Bravo_007.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Castle_Bravo_007.jpg</a>）。</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>1962 年，日本地球化学家猿桥胜子（1920–2007）去了加州的斯克里普斯海洋研究所，在那里工作了约一年。她去做的事，听起来不像什么大事：和美国同行测同一批海水，看看两边测出的放射性铯-137，到底差多少。</p>
+      <p>差多少，关系很大。如果她的测法站不住，她此前关于太平洋核辐射的结论就跟着倒。1963 年，两人联名发表了对比结果：两个实验室用完全不同的技术、不同的一级标准，独立测同一批样本，平均差异只有 10%。</p>
+      <p>故事要从八年前说起。</p>
+
+      <h2>“死亡之灰”</h2>
+      <p>1954 年 3 月，日本渔船“第五福龙丸”的船员在太平洋上遭到放射性尘埃照射——那是美国在比基尼环礁试爆氢弹落下的灰，猿桥后来称它“死亡之灰”。气象研究所受命分析，猿桥的导师、海洋化学家三宅泰雄带着团队接了这个活儿。</p>
+      <p>猿桥不是半路出家。1920 年生于东京的她，原本想当医生，考上了东京女子医学专门学校，面试之后自己决定不去。1939 年，她作为首批学生进入新办的帝国女子理学专门学校，主修物理。暑期实习，她被派到三宅泰雄手下做钋的物理化学研究——钋是居里夫人发现的放射性元素，她们那批女学生把居里夫人当守护圣人。三宅对她说，科学家要做哲学家，不只是技术员。1943 年毕业，她进了中央气象台，没有去军方的研究所；她在自述里说，她不愿直接参与战争，相信科学技术应该为了人的幸福。</p>
+      <p>她先测的是海水里的二氧化碳。1955 年发表的“猿桥表”，用温度、pH 和盐度（氯度），算出海水中三种碳酸物质各占多少。她和三宅还指出，太平洋释放的二氧化碳多于它吸收的——这在当时不好听，因为不少人指望海洋替人类把多余的二氧化碳默默收走。</p>
+      <p>然后，核试验把问题换成了更急的：海水里到底有多少人工放射性物质？她和团队做出了测铯-137 和锶-90 的方法。1961 年发表的论文里，西北太平洋海水的这两种同位素浓度，远高于大西洋和东北太平洋，作者把原因直说为热带太平洋试验场裂变产物的直接流出。按 Massive Science 的转述，他们的追踪显示，带辐射的海水随洋流顺时针走，约 18 个月就抵达日本近海；若试验继续，到 1969 年，整个太平洋都会带上这个信号。</p>
+
+      <figure class="inline-fig">
+        <img src="assets/img-29.jpg" alt="黑潮沿日本列岛北上的洋流可视化图" loading="lazy" />
+        <figcaption>黑潮沿日本列岛北上。现代洋流可视化（2005 年 6 月至 2007 年 12 月海表洋流），不是 1950 年代的实测图。NASA Goddard Space Flight Center，CC BY，图源 Wikimedia Commons（<a href="https://commons.wikimedia.org/wiki/File:Western_Boundary_Currents_-_The_Kuroshio_Current.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Western_Boundary_Currents_-_The_Kuroshio_Current.jpg</a>）。</figcaption>
+      </figure>
+
+      <h2>先质疑量具</h2>
+      <p>三宅公布结论，说尘埃正随黑潮往日本近海来。猿桥自述里写得很直白：美国科学家拒绝相信。</p>
+      <p>质疑的落点在方法上。日本团队用的铯-137 绝对标准，和美国科学界接受的那套不一样。数字不合心意的时候，先问量具准不准，这在科学里本来是正当的——问题是，问的人手里还握着继续试验的决定。冷战正酣，禁掉大气层核试验，意味着美国要放弃一种发展核武器的路子。</p>
+      <p>据日本传记与历史学者的研究记载，猿桥到了斯克里普斯之后，对方负责人、海洋学家西奥多·福尔松没有让她每天进主研究所，而是把她安排在一间独立的小木屋里工作。这个细节只见于传记转述，没有一手文件摆在台面上；但它和整件事的气氛是合的：人请来了，方法要验，位置先放低一格。</p>
+      <p>验的结果，就是开头那个 10%。1963 年福尔松与猿桥的联名论文写得克制：技术完全不同，标准也不同，结果却对得上。猿桥晚年的自述要硬得多，她说联合研究证明，日本方法比美国方法准确得多。两个说法摆在一起看很有意思：论文要的是“对得上”，这样争议才能停；她记住的是“谁更准”，那是她一个人在小木屋里挣回来的东西。这一年，1963 年，美国和苏联签了禁止在大气层试验核武器的条约。她的海水数据，后来常被算作促成这一步的科学依据之一——依据之一，不是唯一，这话要说准。</p>
+
+      <h2>她后来怎么样</h2>
+      <p>1957 年，猿桥在东京大学拿到理学博士，论文写的是天然水中碳酸物质的行为，是东大第一位获理学博士的女性。1958 年，她创立日本女性科学家协会。1979 年，她出任地球化学实验室执行主任；1980 年，她成为第一位当选日本学术会议成员的女性。退休前后，她设立了以自己名字命名的猿桥奖，每年奖给 50 岁以下、在自然科学里做出突出贡献的日本女性科学家，奖金不大，她自己贴钱，也向朋友筹。2007 年 9 月 29 日，她在东京去世，87 岁。</p>
+      <p>我觉得这篇故事真正值得记的，不是“她赢了”。是她处理不被相信的方式：没有先去争立场，也没有把数字喊得更响。她把同一批海水递过去，说，你们测。</p>
+      <p>政治不想听一个数字时，最省事的办法是质疑量具。这话放到今天也不过时——气候、水质、空气，凡是测出来不好看的，先被问的都是测的人。猿桥的回答方式笨拙，也因此管用：同一桶海水，两个实验室，谁也别想只报自己那一份。</p>
+    </div>
+
+    <section class="sources">
+      <h2>参考来源</h2>
+      <ol>
+        <li>猿桥胜子自述《In the Footsteps of Madame Curie》（马里兰大学档案）：<a href="https://archive.mith.umd.edu/gcr/text/text_1855668034.html" target="_blank" rel="noopener">https://archive.mith.umd.edu/gcr/text/text_1855668034.html</a> ——1939 年首批入学主修物理、放弃医学院、钋课题、三宅原话、1943 年入中央气象台、第五福龙丸与“死亡之灰”、美方拒绝相信、1962 年起斯克里普斯约一年、自述日本方法更准确、1957 年东大理学博士、1958 年协会、退休设立猿桥奖。</li>
+        <li>Massive Science 人物特稿：<a href="https://massivesci.com/articles/katsuko-saruhashi-geochemistry-seawater-japan/" target="_blank" rel="noopener">https://massivesci.com/articles/katsuko-saruhashi-geochemistry-seawater-japan/</a> ——太平洋释放二氧化碳多于吸收、18 个月抵日与 1969 年推算、小木屋（转引传记与历史学者研究）、1963 年禁试依据说法。</li>
+        <li>Miyake、Saruhashi 等《Cesium 137 and Strontium 90 in Sea Water》摘要（1961）：<a href="https://www.jstage.jst.go.jp/article/mripapers1950/12/1/12_85/_article/-char/en" target="_blank" rel="noopener">https://www.jstage.jst.go.jp/article/mripapers1950/12/1/12_85/_article/-char/en</a> ——西北太平洋浓度远高于大西洋与东北太平洋，源头为热带试验场裂变产物直接流出。</li>
+        <li>Folsom 与 Saruhashi 对比论文摘要（1963）：<a href="https://www.jstage.jst.go.jp/article/jrr1960/4/1/4_1_39/_article/-char/en" target="_blank" rel="noopener">https://www.jstage.jst.go.jp/article/jrr1960/4/1/4_1_39/_article/-char/en</a> ——不同技术、不同一级标准，平均差异仅 10%。</li>
+        <li>Asia Research News：<a href="https://www.asiaresearchnews.com/content/katsuko-saruhashi" target="_blank" rel="noopener">https://www.asiaresearchnews.com/content/katsuko-saruhashi</a> ——猿桥表与铯、锶测法交叉核对。</li>
+        <li>Wikipedia — Katsuko Saruhashi：<a href="https://en.wikipedia.org/wiki/Katsuko_Saruhashi" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Katsuko_Saruhashi</a> ——生卒、1955 年猿桥表构成、1979 年执行主任、1980 年首位当选日本学术会议女性。</li>
+      </ol>
+    </section>
+
+    <div class="next-nav">
+      <button type="button" data-open="daphne-oram-drawn-sound"><span>← 上一篇 · NO.016</span><b>两个琴键之间，她画出了一种声音</b></button>
+      <button type="button" class="nav-next" data-back><span>全部文章</span><b>返回列表</b></button>
+    </div>
+  </div>
+</main>
 
 <!-- ================= ARTICLE: DAPHNE ORAM DRAWN SOUND ================= -->
 <main id="view-daphne-oram-drawn-sound" class="view" hidden>
@@ -851,45 +937,57 @@
       <h1>两个琴键之间，她画出了一种声音</h1>
       <p class="standfirst">达芙妮·奥拉姆帮 BBC 建起电子音乐工作室，不到一年就辞职，搬进肯特郡一座旧烤炉房，开始在电影胶片上画声音。机器从未完全成功，她的名字还被 007 的字幕漏掉。</p>
     </header>
+
     <figure class="article-hero" style="margin-left:0;margin-right:0">
       <img src="assets/img-26.jpg" alt="Oramics 机器控制台：多条 35 毫米胶片横过台面，胶片上画着黑色的波形与标记" />
-      <figcaption class="caption">Oramics 机器在伦敦科学博物馆展出（2012 年 2 月摄）：胶片条横过控制台，画在上面的形状被光读成声音。照片：linearclassifier，CC BY-SA 2.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Oramics_Machine_-_details_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩</figcaption>
+      <figcaption class="caption">Oramics 机器在伦敦科学博物馆展出（2012 年 2 月摄）：胶片条横过控制台，画在上面的形状被光读成声音。照片：linearclassifier，CC BY-SA 2.0，来源 Wikimedia Commons（<a href="https://commons.wikimedia.org/wiki/File:Oramics_Machine_-_details_2.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Oramics_Machine_-_details_2.jpg</a>），本站缩放压缩</figcaption>
     </figure>
+
     <div class="prose">
       <p>达芙妮·奥拉姆（Daphne Oram，1925–2003）小时候想弹两个琴键之间的音。钢琴上没有那个位置。几十年后，她的办法是干脆不用琴键：拿笔在 35 毫米电影胶片上画线，让光读过去，线条变成声音。</p>
       <p>这听起来像个怪发明家的故事。其实她先是在大机构里把事情做成了，然后才走的。</p>
+
+      <h2>先在 BBC 把门推开</h2>
       <p>奥拉姆生于英格兰威尔特郡，学过钢琴、管风琴和作曲。1942 年，她放弃皇家音乐学院的录取，进了 BBC，做初级录音工程师和“音乐平衡师”。战时她的一项工作，是在直播音乐会旁边放一台唱机，同步播预录版本——万一现场被敌军行动打断，广播不至于断线。她是在声音的后台长大的：先学会怎样让声音不断，再去想声音还能怎样。</p>
       <p>1940 年代中期，她写了《Still Point》（《静点》），为双管弦乐团、现场电子处理和唱机而作。BBC 拒绝了它。这部作品在她生前从未上演。</p>
       <p>她没有停。1956 年，她向 BBC 管理层提交报告，建议建一个专门的电子音乐工作室。报告里有一句话，后来成了她一生的纲领：作曲家一旦能不受演奏的限制来写作，他的调色板就大大扩展了；节奏可以是任何能想象出来的样子，不必先问能不能演奏。</p>
       <p>1958 年 4 月 1 日，BBC 无线电音工作室（BBC Radiophonic Workshop）成立，她是首任工作室经理。这个工作室的活儿，是给全台节目做音效和主题音乐。同年 10 月，她被派去布鲁塞尔世博会的实验音乐活动，听了同行们的东西。回来以后，她对 BBC 音乐部门始终不肯把电子作曲推到台前感到不满。工作室开张不到一年，她辞职了。</p>
       <p>自己推开的门，自己又走了出去。理由不复杂：她要的是作曲，机构要的是音效部门。</p>
+
+      <h2>烤啤酒花的旧屋里，画声音</h2>
       <p>1959 年，她搬进肯特郡 Fairseat 的 Tower Folly，一座由旧烤炉房（oast house，原本用来烘干啤酒花）改成的房子，在那里建了自己的 Oramics 电子作曲工作室。伦敦科学博物馆说，她是第一位拥有自己独立电子音乐工作室的女性。</p>
       <p>在这里，她和工程师格雷厄姆·伦奇（Graham Wrench）一起开发 Oramics：一套“画出来的声音”系统。做法说穿了不玄——在 35 毫米胶片条和玻璃片上直接画出波形与各种参数的形状，光电管读过这些图形，把它们转成声音。音高、音量、音色的细微变化，都由笔下的线条决定。她自己的说法是：乐句的每一个细微差别、音调的每一次滑动，都应该只靠改变书写的形式就能实现。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-27.jpg" alt="Tower Folly 外观：石砌的旧烤炉房，屋顶有尖塔状的烘干塔，临着乡间道路" loading="lazy" />
-        <figcaption>Tower Folly，肯特郡 Fairseat（2008 年摄）：奥拉姆 1959 年在此建起 Oramics 工作室。照片：Oast House Archive，CC BY-SA 2.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Tower_Folly,_Gravesend_Road,_Wrotham,_Kent_-_geograph.org.uk_-_778149.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩</figcaption>
+        <figcaption>Tower Folly，肯特郡 Fairseat（2008 年摄）：奥拉姆 1959 年在此建起 Oramics 工作室。照片：Oast House Archive，CC BY-SA 2.0，来源 Wikimedia Commons（<a href="https://commons.wikimedia.org/wiki/File:Tower_Folly,_Gravesend_Road,_Wrotham,_Kent_-_geograph.org.uk_-_778149.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Tower_Folly,_Gravesend_Road,_Wrotham,_Kent_-_geograph.org.uk_-_778149.jpg</a>），本站缩放压缩</figcaption>
       </figure>
+
       <p>今天用电脑做音乐的人，对这个动作并不陌生：在软件里拖动一条自动化曲线，让音量或效果随时间起伏。奥拉姆不是在预言软件，她是在胶片上先把这件事做了出来——作曲不再先经过手指，再经过乐器，而是直接写下声音的形状。</p>
       <p>但独立是要付账的。Oramics 的研究靠商业委托养着：广播、电视、戏剧、商业短片、展览，什么都接。1961 年杰克·克莱顿的恐怖片《无辜的人》（The Innocents）和 1962 年第一部 007 电影《诺博士》（Dr. No）里，都有她的电子声音；《诺博士》没有给她署名，那些声音后来还用到了《金手指》（1964）。1962 年 2 月和 1965 年，古尔本基安基金会先后给了她 3,550 英镑和 1,000 英镑，支持 Oramics 的开发；1963 年，她录下第一部完全用画出来的声音作曲的作品《Contrasts Essonic》。</p>
       <p>冷水也要泼：科学博物馆的馆藏记录写得很直白——尽管投了这些钱，这套系统“从未完全成功”。它没有变成产品，没有走进千家万户。她后来的研究越走越远，把 Oramics 分成“商业的”和“神秘的”两部分；在她笔记里，她把 Oramics 定义为“研究声音及其与生命的关系”。1971 年她出版《An Individual Note of Music, Sound and Electronics》，谈声音的物理和电子音乐的来历。1980 年代，她拿到拉尔夫·沃恩·威廉斯信托的资助，想把 Oramics 做成 Acorn Archimedes 电脑上的软件，资金不够，没有做完。</p>
       <p>这不是一个凯旋的故事。机器没成功，钱一直紧，名字还被字幕漏掉。她坚持的那个问题倒是留了下来：为什么作曲必须先服从一双手和一件现成的乐器？</p>
+
+      <h2>后来怎么样</h2>
       <p>1990 年代中期，奥拉姆接连中风，被迫停下工作，住进疗养院。2003 年 1 月 5 日，她在肯特郡梅德斯通去世，77 岁。</p>
       <p>她的档案——大量文献和磁带——先转给作曲家休·戴维斯（Hugh Davies），戴维斯两年后去世，档案经 Sonic Arts Network 于 2008 年入藏伦敦大学金史密斯学院特藏与档案馆，公开供研究。那台 Oramics 机器在法国一座谷仓里搁了许多年，被找回后于 2011 年在伦敦科学博物馆《Oramics to Electronica》展览中展出，是她生前机器的原物；只是胶片条已经变色、变形、脆化，展出前不得不换掉。现在机器存放在科学博物馆库房里，等待再次展出。</p>
       <p>被 BBC 拒绝的那部《Still Point》，等了七十年。2016 年 6 月 24 日，希瓦·费沙雷基（Shiva Feshareki）、詹姆斯·布利（James Bulley）与伦敦当代乐团首演了它；最终修订乐谱被发现后，2018 年 7 月 23 日，它又登上 BBC 逍遥音乐节。2025 年 12 月 4 日，伦敦巴比肯中心为她办了百年诞辰纪念演出——她生于 1925 年 12 月 31 日。</p>
       <p>两个琴键之间没有音，这是钢琴的规矩，不是声音的规矩。奥拉姆用一辈子把这条规矩绕了过去，代价是机器没做成、名字没上字幕、作品等了七十年才响。绕过去的路还在：今天每一个在屏幕上拖动曲线的人，手底下都有她画过的那条线。</p>
     </div>
+
     <section class="sources">
       <h2>来源</h2>
       <ol>
-        <li>The Daphne Oram Trust：<a href="https://www.daphneoram.org/aboutoram/" target="_blank" rel="noopener">Daphne Oram – a brief biography</a>——童年想弹两个琴键之间的音、1942 年放弃皇家音乐学院进 BBC 与唱机同步直播、1956 年报告引语、《Still Point》被拒与 2016/2018 首演、1958 年布鲁塞尔后、开张不到一年辞职、1959 年 Tower Folly、Oramics 原理与引语、古尔本基安基金会 3,550 与 1,000 英镑、1963 年《Contrasts Essonic》、《诺博士》未署名且声音用到《金手指》、1971 年著作、“商业/神秘 Oramics”之分、Acorn Archimedes 软件未完成。</li>
-        <li>伦敦科学博物馆馆藏记录：<a href="https://collection.sciencemuseumgroup.org.uk/people/cp127589/daphne-oram" target="_blank" rel="noopener">Daphne Oram | Science Museum Group Collection</a>——BBC 无线电音工作室 1958 年 4 月 1 日成立、她为首任经理并在一年后辞职、第一位拥有独立电子音乐工作室的女性、两笔资助金额、系统“从未完全成功”、1990 年代中风入住疗养院、2003 年去世。</li>
-        <li>The Daphne Oram Trust：<a href="https://www.daphneoram.org/oramicstoelectronica/" target="_blank" rel="noopener">‘Oramics to Electronica’ at the Science Museum, London</a>——机器在法国谷仓搁置多年后找回、2011 年展出、原胶片条变色变形脆化须更换、现存科学博物馆库房。</li>
-        <li>维基百科（交叉核对）：<a href="https://en.wikipedia.org/wiki/Daphne_Oram" target="_blank" rel="noopener">Daphne Oram</a>——生于 1925 年 12 月 31 日威尔特郡、2003 年 1 月 5 日卒于梅德斯通享年 77 岁、与工程师格雷厄姆·伦奇合作、《无辜的人》未署名配乐、档案 2008 年入藏金史密斯学院、2025 年 12 月 4 日巴比肯中心百年诞辰纪念演出。</li>
+        <li>The Daphne Oram Trust：Daphne Oram – a brief biography（<a href="https://www.daphneoram.org/aboutoram/" target="_blank" rel="noopener">https://www.daphneoram.org/aboutoram/</a>）——童年想弹两个琴键之间的音、1942 年放弃皇家音乐学院进 BBC 与唱机同步直播、1956 年报告引语、《Still Point》被拒与 2016/2018 首演、1958 年布鲁塞尔后、开张不到一年辞职、1959 年 Tower Folly、Oramics 原理与引语、古尔本基安基金会 3,550 与 1,000 英镑、1963 年《Contrasts Essonic》、《诺博士》未署名且声音用到《金手指》、1971 年著作、“商业/神秘 Oramics”之分、Acorn Archimedes 软件未完成。</li>
+        <li>伦敦科学博物馆馆藏记录：Daphne Oram | Science Museum Group Collection（<a href="https://collection.sciencemuseumgroup.org.uk/people/cp127589/daphne-oram" target="_blank" rel="noopener">https://collection.sciencemuseumgroup.org.uk/people/cp127589/daphne-oram</a>）——BBC 无线电音工作室 1958 年 4 月 1 日成立、她为首任经理并在一年后辞职、第一位拥有独立电子音乐工作室的女性、两笔资助金额、系统“从未完全成功”、1990 年代中风入住疗养院、2003 年去世。</li>
+        <li>The Daphne Oram Trust：‘Oramics to Electronica’ at the Science Museum, London（<a href="https://www.daphneoram.org/oramicstoelectronica/" target="_blank" rel="noopener">https://www.daphneoram.org/oramicstoelectronica/</a>）——机器在法国谷仓搁置多年后找回、2011 年展出、原胶片条变色变形脆化须更换、现存科学博物馆库房。</li>
+        <li>维基百科（交叉核对）：Daphne Oram（<a href="https://en.wikipedia.org/wiki/Daphne_Oram" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Daphne_Oram</a>）——生于 1925 年 12 月 31 日威尔特郡、2003 年 1 月 5 日卒于梅德斯通享年 77 岁、与工程师格雷厄姆·伦奇合作、《无辜的人》未署名配乐、档案 2008 年入藏金史密斯学院、2025 年 12 月 4 日巴比肯中心百年诞辰纪念演出。</li>
       </ol>
     </section>
+
     <div class="next-nav">
       <button type="button" data-open="kiruna-moving-city"><span>← 上一篇 · NO.015</span><b>教堂走完五公里，城市又多六千人受影响</b></button>
-      <button type="button" class="nav-next" data-back><span>全部文章</span><b>返回列表</b></button>
+      <button type="button" class="nav-next" data-open="katsuko-saruhashi-seawater"><span>下一篇 · NO.017 →</span><b>同一桶海水，两个实验室</b></button>
     </div>
   </div>
 </main>
@@ -903,15 +1001,16 @@
         <span class="cat">城市 · 矿山 · 搬迁</span>
         <span>2026 年 12 月 19 日</span>
         <span>约 6 分钟</span>
-        <span class="byline">耕牛：木芽</span>
       </div>
       <h1>教堂走完五公里，城市又多六千人受影响</h1>
       <p class="standfirst">一座靠铁矿活着的北极小城，把自己最珍贵的教堂整栋装上轮子，慢慢推向东边。八天后，矿业公司公布新测算：又有约六千人被划进受影响的范围。</p>
     </header>
+
     <figure class="article-hero" style="margin-left:0;margin-right:0">
       <img src="assets/img-24.jpg" alt="红色木结构的基律纳教堂与钟楼航拍" />
-      <figcaption class="caption">基律纳教堂旧址航拍（2017 年 9 月摄）。照片：Arild Vågen，CC BY-SA 4.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Kiruna_kyrka_September_2017_04.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩</figcaption>
+      <figcaption class="caption">基律纳教堂旧址航拍（2017年9月）。Arild Vågen，CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:Kiruna_kyrka_September_2017_04.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
     </figure>
+
     <div class="prose">
       <p>2025年8月19日清晨，瑞典最北部的基律纳（Kiruna），一座红色木教堂开始走路。</p>
       <p>它走得很慢，每小时约半公里。672.4吨重的建筑压在两台遥控平板拖车上，沿着专门拓宽的道路，一点点挪过转弯和路口。出发前，基律纳教区的牧师莱娜·切恩贝里（Lena Tjärnberg）和主教一起为它祝福。切恩贝里对路透社说，这座教堂在某种意义上是基律纳的灵魂，也是一个让人安心的所在（经 Smithsonian 转引）。两天后，8月20日下午，它走完五公里，在新城中心与墓地之间停下。据法新社报道，瑞典国王卡尔十六世·古斯塔夫也参加了当天的庆祝活动，还和驾驶员说了几句话——驾驶员正是用操纵杆遥控这支含拖车在内总重1200吨的车队。</p>
@@ -922,11 +1021,13 @@
       <p>街边站满了看热闹的人。有人专程坐了十个小时的车赶来，说这事“又怪又大，必须亲眼看”。这也难怪：这种场面最容易被拍下来，一栋教堂在马路上走，全世界都看得懂。</p>
       <p>但同一条街上，也有人看得难受。两位主持本地新闻播客的基律纳人对瑞典电视台说，LKAB先毁了整座城，再办一场大街头派对；他们庆幸教堂至少保住了，没有像基律纳其余部分那样“变成木屑”。萨米村Gabna Sameby的董事会成员、驯鹿牧人卡琳·尼娅（Karin K. Niia）对《卫报》把庆典称作“一场大秀”，说它转移了人们的注意，让人看不见采矿对生物多样性、水、驯鹿和萨米文化的后果。驯鹿放牧要走固定的迁徙路线，矿山和新城都在切割这些路线。萨米牧人拉尔斯-马库斯·库穆嫩（Lars-Marcus Kuhmunen）对 Sweden Herald 说（经 Smithsonian 转引）：“我们已经无处可搬了。”他说再扩下去就得停下放牧，萨米文化在这里也会随之消失。</p>
       <p>教堂的外形借用了萨米人的棚屋。它被小心翼翼地保存下来，萨米人真正的生活方式却在被挤压。这座城要保住什么、保不住什么，在这栋建筑身上看得最清楚。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-25.jpg" alt="基律纳市中心全景，远处是森林与矿山地貌" loading="lazy" />
-        <figcaption>从卢奥萨瓦拉山俯瞰基律纳市中心（2006 年 7 月摄，红色教堂在画面左侧）。照片：Johan Arvelius，CC BY-SA 3.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Kiruna.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩</figcaption>
+        <figcaption>从卢奥萨瓦拉山俯瞰基律纳市中心（2006年7月，红色教堂在画面左侧）。Johan Arvelius，CC BY-SA 3.0，<a href="https://commons.wikimedia.org/wiki/File:Kiruna.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
       </figure>
-      <p>八天后，数字变了。</p>
+
+      <h2>八天后，数字变了。</h2>
       <p>2025年8月28日，LKAB公布更新后的地面变形预测：影响区沿着原先的边界线又往外扩了一圈，另外约2700套住宅、6000人将受城市转型影响——LKAB用的是“受影响”，不是“要搬”。未来十年，这部分补偿预计要花225亿瑞典克朗。公司首席执行官扬·穆斯特伦（Jan Moström）说，矿体继续向东延伸到旧城下方，向北在深处还没有尽头，“我们还看不到它的终点”。负责城市转型的斯特凡·海默莱宁（Stefan Hämäläinen）说得更直白：哪怕今天停矿，地面变形还会持续很多年。</p>
       <p>两组数字口径不同：2018年那组说的是6000人要搬，2025年这组说的是另外约6000人受影响，不能简单相加。但方向很清楚——教堂庆典结束八天后，基律纳人发现，受影响的范围又往外扩了一圈。搬迁的终点线，画在了矿体上，而矿体还没有画完。</p>
       <p>补偿方案本身并不刻薄。2025年9月公布的原则里，从永久住房搬出的人可以选一套新房；选择货币补偿而非新房的业主和公寓持有人，按市价加25%收购，还可以再租一套公司旗下的公寓；想换小一点房子的业主，差价由公司补。租户怎么办还没定，LKAB说要先和瑞典租户工会对话。第一批新纳入的区域在Triangelskolan学校周边，几年内还不会真正搬，因为新址土地还没落实——周边大部分土地归国家所有，市议会主席马茨·塔韦尼库（Mats Taaveniku）说，土地、住房、技能、城市设计和折旧成本五件事，市政府和LKAB谁都解决不了，需要国家出面。</p>
@@ -934,20 +1035,22 @@
       <p>切恩贝里牧师对美联社谈起旧址最后一场礼拜时说（经 Smithsonian 转引）：最后一天走下台阶、关上教堂的门，你知道要过好几年才能再打开它，而且是在一个新地方。“我们不知道重新推开那扇门时，会是什么感觉。”</p>
       <p>教堂已经推到新址了，门还关着。新划进影响区的人，正在等自己的那条线画到家门口。建筑可以整栋搬走，邻居、路线和记忆不行——基律纳接下来要回答的，是搬完之后剩下的那个东西，还算不算同一座城。</p>
     </div>
+
     <section class="sources">
-      <h2>来源</h2>
-      <ol>
-        <li>LKAB 2025 年 8 月 20 日发布：<a href="https://lkab.com/en/press/kiruna-church-has-found-a-new-home-a-historic-move-completed-as-planned/" target="_blank" rel="noopener">Kiruna Church has found a new home</a>——教堂 672.4 吨、宽 40 米、8 月 19–20 日走完五公里、转 180 度祭坛朝西、规划逾 20 年、瑞典最美建筑之称。</li>
-        <li>LKAB 2025 年 8 月 29 日发布：<a href="https://lkab.com/en/press/continued-mining-affects-more-of-kiruna/" target="_blank" rel="noopener">Continued mining affects more of Kiruna</a>——8 月 28 日更新变形预测，另外约 2700 套住宅、6000 人受影响，十年补偿约 225 亿瑞典克朗，穆斯特伦“看不到终点”与海默莱宁“停矿变形仍持续多年”两处引语。</li>
-        <li>LKAB：<a href="https://lkab.com/en/news/urban-transformation-up-to-2035/" target="_blank" rel="noopener">Urban transformation up to 2035</a>——主开采层标高 1365 米、至少 3000 套住宅受影响与 6000 名居民要搬、45 万平方米空间重建、新中心在东边三公里。</li>
-        <li>LKAB 2025 年 9 月 12 日发布：<a href="https://lkab.com/en/press/kiruna-municipality-and-lkab-present-way-forward-for-continued-urban-transformation/" target="_blank" rel="noopener">Kiruna Municipality and LKAB present way forward</a>——永久住房搬出者选新房、选货币补偿者市价加 25% 收购加租房、租户与工会对话、Triangelskolan 周边为第一批、土地多归国家、塔韦尼库五件事的说法。</li>
-        <li>Smithsonian Magazine 2025 年 8 月 25 日：<a href="https://www.smithsonianmag.com/smart-news/to-save-this-historic-church-workers-loaded-it-onto-trailers-and-rolled-it-across-town-see-how-they-pulled-it-off-180987219/" target="_blank" rel="noopener">To Save This Historic Church…</a>——1900 年建城与伦德布姆、教堂为公司礼物 1912 年启用、萨米棚屋外形、2004 年警告、切恩贝里与尼娅、库穆嫩引语、关闭一年与 2026 年底重开的预计。</li>
-        <li>The Hindu 转法新社 2025 年 8 月：<a href="https://www.thehindu.com/news/international/historic-swedish-church-arrives-at-new-home-after-two-day-journey/article69957634.ece" target="_blank" rel="noopener">Historic Swedish church arrives at new home</a>——每小时半公里、国王到场与操纵杆驾驶、1200 吨车队、新中心 2022 年 9 月启用、播客主持人批评、搬教堂预计约 5 亿克朗、手吹玻璃窗与管风琴。法新社全文另见转载：<a href="https://www.southtexasnews.com/historic-swedish-church-arrives-at-new-home-after-two-day-journey/article_702ada69-4947-530e-b742-d6e2ebf9be0d.html" target="_blank" rel="noopener">South Texas News 转法新社</a>。</li>
-        <li>The Guardian 2025 年 8 月 19 日：<a href="https://www.theguardian.com/world/2025/aug/19/the-big-church-move-sweden-kiruna-kyrka" target="_blank" rel="noopener">The big church move</a>——包括教堂在内 23 栋文化建筑搬迁、尼娅“大秀”引语与身份、首席执行官称耗资逾 5 亿克朗。</li>
-        <li>The Local 2025 年 8 月 19 日：<a href="https://www.thelocal.se/20250819/great-reverence-historic-swedish-wooden-church-starts-being-moved" target="_blank" rel="noopener">Historic Swedish wooden church starts being moved</a>——1200 吨为含拖车车队总重、耗资预计口径。</li>
-        <li>DW 2025 年 8 月：<a href="https://amp.dw.com/en/sweden-moves-landmark-kiruna-church-to-new-site/a-73687576" target="_blank" rel="noopener">Sweden moves landmark Kiruna church to new site</a>——常被票选为瑞典最美建筑、耗资预计口径。</li>
-      </ol>
+      <h2>参考来源</h2>
+      <ul>
+        <li>LKAB 2025年8月20日：Kiruna Church has found a new home <a href="https://lkab.com/en/press/kiruna-church-has-found-a-new-home-a-historic-move-completed-as-planned/" target="_blank" rel="noopener">https://lkab.com/en/press/kiruna-church-has-found-a-new-home-a-historic-move-completed-as-planned/</a></li>
+        <li>LKAB 2025年8月29日：Continued mining affects more of Kiruna <a href="https://lkab.com/en/press/continued-mining-affects-more-of-kiruna/" target="_blank" rel="noopener">https://lkab.com/en/press/continued-mining-affects-more-of-kiruna/</a></li>
+        <li>LKAB 2018年：Urban transformation up to 2035 <a href="https://lkab.com/en/news/urban-transformation-up-to-2035/" target="_blank" rel="noopener">https://lkab.com/en/news/urban-transformation-up-to-2035/</a> ——主开采层标高 1365 米、至少 3000 套住宅受影响与 6000 名居民要搬</li>
+        <li>LKAB 2025年9月12日：Kiruna Municipality and LKAB present way forward <a href="https://lkab.com/en/press/kiruna-municipality-and-lkab-present-way-forward-for-continued-urban-transformation/" target="_blank" rel="noopener">https://lkab.com/en/press/kiruna-municipality-and-lkab-present-way-forward-for-continued-urban-transformation/</a> ——永久住房搬出者选新房、选货币补偿者市价加 25% 收购加租房、租户与工会对话</li>
+        <li>Smithsonian Magazine 2025年8月25日 <a href="https://www.smithsonianmag.com/smart-news/to-save-this-historic-church-workers-loaded-it-onto-trailers-and-rolled-it-across-town-see-how-they-pulled-it-off-180987219/" target="_blank" rel="noopener">https://www.smithsonianmag.com/smart-news/to-save-this-historic-church-workers-loaded-it-onto-trailers-and-rolled-it-across-town-see-how-they-pulled-it-off-180987219/</a></li>
+        <li>The Hindu（法新社）2025年8月 <a href="https://www.thehindu.com/news/international/historic-swedish-church-arrives-at-new-home-after-two-day-journey/article69957634.ece" target="_blank" rel="noopener">https://www.thehindu.com/news/international/historic-swedish-church-arrives-at-new-home-after-two-day-journey/article69957634.ece</a> ——搬教堂预计约 5 亿克朗；法新社全文转载：<a href="https://www.southtexasnews.com/historic-swedish-church-arrives-at-new-home-after-two-day-journey/article_702ada69-4947-530e-b742-d6e2ebf9be0d.html" target="_blank" rel="noopener">https://www.southtexasnews.com/historic-swedish-church-arrives-at-new-home-after-two-day-journey/article_702ada69-4947-530e-b742-d6e2ebf9be0d.html</a></li>
+        <li>The Guardian 2025年8月19日 <a href="https://www.theguardian.com/world/2025/aug/19/the-big-church-move-sweden-kiruna-kyrka" target="_blank" rel="noopener">https://www.theguardian.com/world/2025/aug/19/the-big-church-move-sweden-kiruna-kyrka</a> ——含教堂共23栋、尼娅引语与身份</li>
+        <li>The Local 2025年8月19日 <a href="https://www.thelocal.se/20250819/great-reverence-historic-swedish-wooden-church-starts-being-moved" target="_blank" rel="noopener">https://www.thelocal.se/20250819/great-reverence-historic-swedish-wooden-church-starts-being-moved</a> ——1200吨为含拖车车队总重</li>
+        <li>DW <a href="https://amp.dw.com/en/sweden-moves-landmark-kiruna-church-to-new-site/a-73687576" target="_blank" rel="noopener">https://amp.dw.com/en/sweden-moves-landmark-kiruna-church-to-new-site/a-73687576</a> ——常被票选为瑞典最美建筑</li>
+      </ul>
     </section>
+
     <div class="next-nav">
       <button type="button" data-open="te-awa-tupua"><span>← 上一篇 · NO.014</span><b>一条河有了人脸</b></button>
       <button type="button" class="nav-next" data-open="daphne-oram-drawn-sound"><span>下一篇 · NO.016 →</span><b>两个琴键之间，她画出了一种声音</b></button>
@@ -969,28 +1072,35 @@
       <h1>一条河有了人脸</h1>
       <p class="standfirst">2017 年，新西兰旺格努伊河在法律上成了“人”，还配了两个共同担任的“人脸”。河还是不能说话。真正的问题从那天起变成：谁借它的名字说话，凭什么，又要向谁交代？</p>
     </header>
+
     <figure class="article-hero" style="margin-left:0;margin-right:0">
       <img src="assets/img-22.jpg" alt="旺格努伊河穿过新西兰北岛的绿色丘陵，河道在谷地中蜿蜒" />
-      <figcaption class="caption">旺格努伊河穿过北岛丘陵（2005 年摄）。照片：James Shook，CC BY 2.5，来源 <a href="https://commons.wikimedia.org/wiki/File:Whanganui_River.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩</figcaption>
+      <figcaption class="caption">旺格努伊河穿过新西兰北岛的绿色丘陵，河道在谷地中蜿蜒（2005 年摄）。照片：James Shook，CC BY 2.5，来源 <a href="https://commons.wikimedia.org/wiki/File:Whanganui_River.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>。</figcaption>
     </figure>
+
     <div class="prose">
       <p>2017 年 9 月，新西兰政府宣布了两个人选：塔里亚娜·图里亚女爵士（Dame Tariana Turia）和图拉马·哈维拉（Turama Hawira）。他们要共同担任一个职位，任期三年。官方说法很直白：他们是 Te Awa Tupua 的“人脸”（human face），要代表它行动，替它说话，维护它的健康与福祉。</p>
       <p>Te Awa Tupua 不是一个人。它是新西兰北岛中部的旺格努伊河（Whanganui River）：从内陆山地流向塔斯曼海，长约 290 公里，是新西兰第三长的河流，也是该国最长的可通航河流。同年 3 月，新西兰国会通过《Te Awa Tupua（旺格努伊河索赔和解）法》，在法律里写下：Te Awa Tupua 是一个法人，拥有法人的全部权利、权力、义务与责任。国家图书馆的说法是，它是世界上第一条获得与人同等法律权利的河流。</p>
       <p>先把话说清：这不等于河能自己走进法庭起诉谁。河还是不会说话。法律做的是另一件事——给它一个能在制度里被指认的身份，再指定两个活人，站在它名下开口。所以这篇真正要问的，不是“河是不是人”，而是：谁有资格替一条不会说话的河说话？</p>
+
       <h2>“我就是河，河就是我”</h2>
       <p>对旺格努伊河流域的毛利部落（iwi）及其分支社群（hapū）来说，河从来不只是一条水道。《新西兰百科全书》（Te Ara）记着他们的一句话：“Ko au te awa. Ko te awa ko au.”——我就是河，河就是我。几百年来，人们乘独木舟在河上往来，在河里捕鳗鱼，在河岸建村落，也为这条河打过仗。部落的名字、精神与力量，都取自这条河；在毛利人的理解里，它是祖先。</p>
       <p>2017 年的法律没有把这句话当口号挂在墙上，它把这句话写进了条文。法案第 13 条列出四项“内在价值”（Tupua te Kawa），第三项就是“Ko au te Awa, ko te Awa ko au”，后面跟着一句解释：旺格努伊河的 iwi 与 hapū，与 Te Awa Tupua 及其健康福祉，有着不可分割的联系与责任。第 12 条则先给河下了定义：它是一个不可分割的、活的整体，从山到海，包括它全部的物质与精神要素。</p>
       <p>注意这个顺序：法律先承认河与人的关系，再谈权利。法人身份是后来套上去的工具，不是故事的起点。</p>
       <p>故事的起点要早得多。1840 年 5 月，14 位毛利首领签署了《怀唐伊条约》；八年后，王室（Crown，即新西兰政府一方）买下旺格努伊一大块土地，开始对河流主张管辖。此后一百年里，河上有了汽船服务，河岸森林被砍伐，河床的沙砾被采挖，河水被引去发电。iwi 一再向国会请愿，说这些事正在损害河流的健康。1988 年，旺格努伊河毛利信托委员会成立，负责谈判；1990 年，以全体旺格努伊 iwi 名义向怀唐伊法庭提出的索赔正式立案。2014 年，双方签署和解契约；2017 年 3 月 16 日，法案在国会通过，3 月 20 日获御准。国家图书馆称，这是新西兰持续时间最长的法律斗争的终点，前后超过 160 年。</p>
+
       <h2>一张脸，两个人</h2>
       <p>法人要行使权利，总得有人出面。法案第 18 条设立了 Te Pou Tupua 这个职位，目的写得毫不含糊：“成为 Te Awa Tupua 的人脸，并以 Te Awa Tupua 的名义行动。”第 19 条列它的职能：代表河行动与发言，维护河的地位与那四项内在价值，促进并保护河的健康福祉，管理归到河名下的河床土地，管理一笔 3000 万新西兰元的基金，等等。</p>
       <p>最有意思的是第 20 条的任命办法：这个职位由两个人共同担任，一人由与河流利益相关的 iwi 提名，一人由王室提名，最后由提名双方共同任命。也就是说，历史上在河的两边对峙了一百多年的两方，如今要共用一张脸。2017 年第一任，就是图里亚与哈维拉；官方特意强调，这是一个“单一职位，由两人共同履行”。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-23.jpg" alt="旺格努伊河边 Koriniti 会堂的红色雕刻门楼，门后是草地与会堂建筑" loading="lazy" />
-        <figcaption>河边的 Koriniti 会堂（marae）红色雕刻门楼（2006 年摄）。照片：Markus Koljonen，CC BY-SA 3.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Marae_Whanganui_River.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩</figcaption>
+        <figcaption>旺格努伊河边 Koriniti 会堂的红色雕刻门楼，门后是草地与会堂建筑（2006 年摄）。照片：Markus Koljonen，CC BY-SA 3.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Marae_Whanganui_River.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩。</figcaption>
       </figure>
+
       <p>这套安排后来没有停在象征层面。2023 年 9 月，一份为整条河流域制定的长期战略 Te Heke Ngahuru 发布征求意见，前后花了四年。制定它的是法案设立的 17 人战略组 Te Kōpuka，成员包括 iwi、中央政府、地方市长与议会、电力公司 Genesis Energy、渔业与环保、旅游、农林等各方。发布仪式在河岸的 Pūtiki 会堂举行，最后发言的，是当时的两位“人脸”——凯里亚·蓬加（Keria Ponga）与哈维拉。战略组主席杰拉德·阿尔伯特（Gerrard Albert）说，这是“对我们在 Te Awa Tupua 流域做资源管理方式的一次改革”；他还说了一句更实在的话：既然这套框架来自国会立法，王室就有义务为这场改革提供对等的投入。</p>
       <p>换句话说，法人身份没有让争论消失，它把争论搬进了一个固定的房间，规定了谁必须坐在桌边。</p>
+
       <h2>冷水也要泼</h2>
       <p>但别把这件事讲成童话。法案第 16 条紧跟着划了边界：除非法案另有明文，这部法律不限制河流中任何既有的私有产权，也不创设、限制、转移或消灭任何用水权利。乌得勒支大学的马蒂亚斯·克拉姆（Matthias Kramm）分析这部法案时指出两点：其一，在新西兰普通法里，水本身不能被拥有，所以河的“所有权”不包括水，监护人的同意并非使用河水的严格前提；其二，河床部分地块的既有产权被保留下来，其中不少由经营水电大坝、农田灌溉、渔业和旅游的公司持有——监护人要在这些既有权利面前，替河守住它的利益。</p>
       <p>法案对决策者的要求也有分寸。第 15 条规定，相关法律下的决策者必须“承认并落实”或“特别考虑”河的地位与四项内在价值，决定文件里还要写明他们是怎样做到的；但同一条也说，这不剥夺决策者原有的裁量权。河没有一票否决。它有的是一个位置，和一条留痕的要求：以后谁再动这条河，得在文件里写清楚，自己怎样对待了这位“法人”。</p>
@@ -998,18 +1108,20 @@
       <p>这正是代表权的老问题，只是这次被代表者连点头摇头都做不到。替沉默者说话的人，最容易把自己的话说成对方的话。旺格努伊的办法，是让曾经对峙的两方共用一张脸，逼他们先在彼此之间达成一致，再以河的名义开口；又把四项价值写进法律，让每一次开口都有据可查。它不保证说得对，它保证说错了能找到是谁说的。</p>
       <p>2017 年那部法律没有让河开口。它让开口的人，从此要先报上河的名字，再讲自己的理由。</p>
     </div>
+
     <section class="sources">
       <h2>来源</h2>
       <ol>
-        <li>《Te Awa Tupua（旺格努伊河索赔和解）法》2017 年法案全文（新西兰立法网）：<a href="https://www.legislation.govt.nz/act/public/2017/0007/latest/whole.html" target="_blank" rel="noopener">Te Awa Tupua (Whanganui River Claims Settlement) Act 2017</a>——第 12 条不可分割的活整体、第 13 条四项内在价值与“Ko au te Awa”一句、第 14 条法人、第 15 条决策者义务与裁量、第 16 条不限制既有私有产权与用水权利、第 18–20 条“人脸”职位与双人共同任命；御准日期 2017 年 3 月 20 日。</li>
-        <li>新西兰国家图书馆：<a href="https://natlib.govt.nz/he-tohu/learning/social-inquiry-resources/cultural-interaction/cultural-interaction-supporting-activities-and-resources/change-maker-whanganui-river" target="_blank" rel="noopener">Change-maker — the Whanganui River</a>——最长可通航河流、2017 年 3 月成为首条获同等法律权利的河流、1840 年 14 位首领签署条约、1848 年王室购地、汽船/砍伐/采砂/引水发电、1988 年信托委员会、1990 年立案、2017 年 3 月 16 日法案通过、超过 160 年斗争。</li>
-        <li>Te Ara《新西兰百科全书》：<a href="https://teara.govt.nz/en/whanganui-tribes" target="_blank" rel="noopener">Whanganui tribes</a>——“Ko au te awa. Ko te awa ko au”、乘舟捕鳗建村、部落名与精神力量取自河流。</li>
-        <li>《大英百科全书》：<a href="https://www.britannica.com/place/Whanganui-River" target="_blank" rel="noopener">Whanganui River</a>——长约 290 公里、第三长、毛利人视河为祖先、2017 年首条获同等法律权利的河流。</li>
-        <li>新西兰政府 Beehive 2017 年 9 月 4 日发布：<a href="https://www.beehive.govt.nz/release/first-te-pou-tupua-appointed" target="_blank" rel="noopener">First Te Pou Tupua appointed</a>——图里亚与哈维拉任命、单一职位两人共同履行、3000 万新西兰元基金、任期三年。</li>
-        <li>RNZ 2023 年 9 月 15 日报道：<a href="https://www.rnz.co.nz/news/national/498102/this-is-a-reform-te-awa-tupua-strategy-unveiled-for-the-whanganui-river" target="_blank" rel="noopener">‘This is a reform’: Te Awa Tupua strategy unveiled for the Whanganui River</a>——Te Heke Ngahuru 战略发布、17 人战略组构成、四年制定、Pūtiki 会堂、蓬加与哈维拉最后发言、阿尔伯特“改革”与王室投入的说法。</li>
-        <li>Matthias Kramm, “When a River becomes a Person”（2020）：<a href="http://files.harmonywithnatureun.org/uploads/upload1028.pdf" target="_blank" rel="noopener">When a River becomes a Person</a>——水不能被拥有、监护人同意非用水的严格前提、既有产权保留、法案未给出“健康福祉”判断标准与问责依据。</li>
+        <li>《Te Awa Tupua（旺格努伊河索赔和解）法》2017 年法案全文（新西兰立法网）：<a href="https://www.legislation.govt.nz/act/public/2017/0007/latest/whole.html" target="_blank" rel="noopener">https://www.legislation.govt.nz/act/public/2017/0007/latest/whole.html</a> ——第 12 条不可分割的活整体、第 13 条四项内在价值与“Ko au te Awa”一句、第 14 条法人、第 15 条决策者义务与裁量、第 16 条不限制既有私有产权与用水权利、第 18–20 条“人脸”职位与双人共同任命；御准日期 2017 年 3 月 20 日。</li>
+        <li>新西兰国家图书馆“Change-maker — the Whanganui River”：<a href="https://natlib.govt.nz/he-tohu/learning/social-inquiry-resources/cultural-interaction/cultural-interaction-supporting-activities-and-resources/change-maker-whanganui-river" target="_blank" rel="noopener">https://natlib.govt.nz/he-tohu/learning/social-inquiry-resources/cultural-interaction/cultural-interaction-supporting-activities-and-resources/change-maker-whanganui-river</a> ——最长可通航河流、2017 年 3 月成为首条获同等法律权利的河流、1840 年 14 位首领签署条约、1848 年王室购地、汽船/砍伐/采砂/引水发电、1988 年信托委员会、1990 年立案、2017 年 3 月 16 日法案通过、超过 160 年斗争。</li>
+        <li>Te Ara《新西兰百科全书》“Whanganui tribes”：<a href="https://teara.govt.nz/en/whanganui-tribes" target="_blank" rel="noopener">https://teara.govt.nz/en/whanganui-tribes</a> ——“Ko au te awa. Ko te awa ko au”、乘舟捕鳗建村、部落名与精神力量取自河流。</li>
+        <li>《大英百科全书》“Whanganui River”：<a href="https://www.britannica.com/place/Whanganui-River" target="_blank" rel="noopener">https://www.britannica.com/place/Whanganui-River</a> ——长约 290 公里、第三长、毛利人视河为祖先、2017 年首条获同等法律权利的河流。</li>
+        <li>新西兰政府 Beehive 2017 年 9 月 4 日发布“First Te Pou Tupua appointed”：<a href="https://www.beehive.govt.nz/release/first-te-pou-tupua-appointed" target="_blank" rel="noopener">https://www.beehive.govt.nz/release/first-te-pou-tupua-appointed</a> ——图里亚与哈维拉任命、单一职位两人共同履行、3000 万新西兰元基金、任期三年。</li>
+        <li>RNZ 2023 年 9 月 15 日报道：<a href="https://www.rnz.co.nz/news/national/498102/this-is-a-reform-te-awa-tupua-strategy-unveiled-for-the-whanganui-river" target="_blank" rel="noopener">https://www.rnz.co.nz/news/national/498102/this-is-a-reform-te-awa-tupua-strategy-unveiled-for-the-whanganui-river</a> ——Te Heke Ngahuru 战略发布、17 人战略组构成、四年制定、Pūtiki 会堂、蓬加与哈维拉最后发言、阿尔伯特“改革”与王室投入的说法。</li>
+        <li>Matthias Kramm, “When a River becomes a Person”（2020）：<a href="http://files.harmonywithnatureun.org/uploads/upload1028.pdf" target="_blank" rel="noopener">http://files.harmonywithnatureun.org/uploads/upload1028.pdf</a> ——水不能被拥有、监护人同意非用水的严格前提、既有产权保留、法案未给出“健康福祉”判断标准与问责依据。</li>
       </ol>
     </section>
+
     <div class="next-nav">
       <button type="button" data-open="caedmon-nine-lines"><span>← 上一篇 · NO.013</span><b>躲琴的人，与走进正文的九行诗</b></button>
       <button type="button" class="nav-next" data-open="kiruna-moving-city"><span>下一篇 · NO.015 →</span><b>教堂走完五公里，城市又多六千人受影响</b></button>
@@ -1031,10 +1143,12 @@
       <h1>躲琴的人，与走进正文的九行诗</h1>
       <p class="standfirst">酒席上见琴就躲的牧人，梦里被叫住唱创世。他的九行诗先被写在页边，后来走进正文——保存一个声音，也要先决定它以什么样子被保存。</p>
     </header>
+
     <figure class="article-hero" style="margin-left:0;margin-right:0">
       <img src="assets/img-20.jpg" alt="罗马国家中央图书馆藏9世纪《英吉利教会史》抄本内页：拉丁文正文中间嵌着古英语的凯德蒙九行诗，页边有一只手绘小手指向这段文字" />
-      <figcaption class="caption">罗马国家中央图书馆藏《英吉利教会史》抄本（Vitt. Em. 1452，800–830 年抄于意大利北部 Nonantola 修道院）内页：凯德蒙的九行古英语诗直接写进拉丁文正文，页边手绘小手指着它。照片：Luistxo，CC BY-SA 4.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Tesori_BNCR_Roma_Beda_Anglorum_757.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩</figcaption>
+      <figcaption class="caption">罗马国家中央图书馆藏《英吉利教会史》抄本（Vitt. Em. 1452，800–830 年抄于意大利北部 Nonantola 修道院）内页：凯德蒙的九行古英语诗直接写进拉丁文正文，页边手绘小手指着它。照片：Luistxo，CC BY-SA 4.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Tesori_BNCR_Roma_Beda_Anglorum_757.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩。</figcaption>
     </figure>
+
     <div class="prose">
       <p>存世的英语诗歌，能叫出作者名字的起点，只有九行。</p>
       <p>那是 7 世纪下半叶的一首创世赞美诗，作者叫凯德蒙，后人称他为第一位古英语基督教诗人。这九行存于 17 部抄本，方言版本各有差异，却为后来几乎整个盎格鲁-撒克逊诗歌定下了格律的基调。奇怪的是，写下它的人不识字，是英格兰北部惠特比修道院庄园里的一个牧人，而且他最怕的事，就是唱歌。</p>
@@ -1048,9 +1162,10 @@
       <p>没有这套配合，牧人随口哼出的歌，大概和当时无数没被记下来的口头歌谣一样，风一吹就散了。修道院给了纸笔、识字的人、传抄的渠道，还有一套把零散吟唱整理成文本的秩序。在书面记录极其稀缺的时代，这几乎是唯一能让一段声音穿过几百年、落到后人眼前的办法。</p>
       <p>可问题也藏在这套办法里。</p>
       <p>保存从来不是原封不动的复印，它总是伴随着筛选、转译和改写。凯德蒙唱的是古英语诗歌，内容被纳入基督教神学的轨道；修道院愿意记下、传抄并推崇的，也是符合教会视野与教化目的的作品。那些没进入这套记录体系的民间歌谣、日常玩笑或异教记忆，很难留下同等分量的文字底稿。记录替声音撑开了时间，也划定了哪些声音值得留存、以什么面貌留存的边界。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-21.jpg" alt="雪后草坡远处左方是惠特比修道院的哥特式遗址，中间是修道院农场建筑" loading="lazy" />
-        <figcaption>惠特比修道院遗址与修道院农场（2009 年摄）。现存遗址是后世建筑，不是凯德蒙时代的原貌；他当年工作的修道院就在这一带。照片：Michael Jagger，CC BY-SA 2.0，来源 <a href="https://commons.wikimedia.org/wiki/File:View_of_Whitby_Abbey_and_Abbey_Farm_-_geograph.org.uk_-_1655205.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩</figcaption>
+        <figcaption>惠特比修道院遗址与修道院农场（2009 年摄）。现存遗址是后世建筑，不是凯德蒙时代的原貌；他当年工作的修道院就在这一带。照片：Michael Jagger，CC BY-SA 2.0，来源 <a href="https://commons.wikimedia.org/wiki/File:View_of_Whitby_Abbey_and_Abbey_Farm_-_geograph.org.uk_-_1655205.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，本站缩放压缩。</figcaption>
       </figure>
       <p>还有一层距离：我们今天读到的凯德蒙故事，不是现场速记。比德在 731 年完成《英吉利教会史》时，凯德蒙活跃的年代（约 658–680 年）已经过去约半个世纪，叙事里早已渗入口耳相传的层叠。连那首常被称为英语诗歌开端之一的《凯德蒙赞美诗》，留存下来的也只有九行，散见于十余部抄本，方言版本各有差异。</p>
       <p>在较早的抄本里，古英语诗行被写在页边或末尾，像附记一样紧挨着拉丁文正文——比德自己只把诗意译成了拉丁文，没有收进古英语原诗。2026 年，研究者在罗马国家中央图书馆确认了一部 800–830 年抄于意大利北部 Nonantola 修道院的《英吉利教会史》抄本：九行诗直接写进了拉丁文正文之中。这是现存第三古老的《凯德蒙赞美诗》文本，也是最早把古英语原诗嵌进正文的一部。</p>
@@ -1058,15 +1173,17 @@
       <p>他临终病了十四天，还能走动说话。最后一夜，他让人把他抬到病人的屋里，半夜要了圣餐，问清与众人没有嫌隙，画了十字，躺下睡去，没等到夜祷的钟声。比德说，他像预先知道自己要走一样。</p>
       <p>可这一辈子的歌，能确证是他本人的，只剩梦里那九行。从页边附记到走进正文，这首诗的位置变了，起初那声在马厩里响起的吟唱却找不回来了。我们能确认的只有：一个躲琴的人开了口，一套记录的秩序接住了他，也改写了他。九行诗留了下来，声音没有。</p>
     </div>
+
     <section class="sources">
       <h2>来源</h2>
-      <ol>
-        <li>比德《英吉利教会史》第四卷第24章凯德蒙记载（英译全文）：<a href="https://www.csun.edu/~sk36711/WWW/Common%20Files/bede.htm" target="_blank" rel="noopener">The Story of Cædmon</a>——躲琴、马厩之梦、希尔达出题验看、次日晨吟唱交卷、反刍比喻、老师反成听众、入院后所唱题材与临终经过，均出于此。</li>
-        <li>Encyclopaedia Britannica：<a href="https://britannica.com/biography/Caedmon" target="_blank" rel="noopener">Caedmon</a>——凯德蒙活跃期约 658–680 年、不识字的牧人、第一位古英语基督教诗人、九行赞美诗存于 17 部抄本且有方言差异、为盎格鲁-撒克逊诗歌定下格律基调。</li>
-        <li>Magnanti &amp; Faulkner, <i>Early Medieval England and its Neighbours</i> (2026)：<a href="https://www.cambridge.org/core/journals/early-medieval-england-and-its-n/article/new-earlyninthcentury-manuscript-of-caedmons-hymn-rome-biblioteca-nazionale-centrale-vitt-em-1452-122v/2496FC9C9E4876935BB4190048C7C8A9" target="_blank" rel="noopener">A New Early-Ninth-Century Manuscript of Cædmon’s Hymn</a>——罗马抄本抄于 Nonantola、9 世纪前三分之一，第三古老文本、最早嵌进比德拉丁文正文，比德 731 年完成《英吉利教会史》。</li>
-        <li>都柏林圣三一学院 2026-04-30 消息：<a href="https://www.tcd.ie/news_events/articles/2026/caedmons-hymn-discovery/" target="_blank" rel="noopener">Caedmon’s Hymn Discovery</a>——罗马抄本断代 800–830 年、现存第三古老，剑桥与圣彼得堡两部较早抄本把古英语写在页边或末尾。</li>
-      </ol>
+      <ul>
+        <li>比德《英吉利教会史》第四卷第24章凯德蒙记载（英译全文）：<a href="https://www.csun.edu/~sk36711/WWW/Common%20Files/bede.htm" target="_blank" rel="noopener">https://www.csun.edu/~sk36711/WWW/Common%20Files/bede.htm</a> ——躲琴、马厩之梦、希尔达出题验看、次日晨吟唱交卷、反刍比喻、老师反成听众、入院后所唱题材与临终经过，均出于此。</li>
+        <li>Encyclopaedia Britannica《Caedmon》：<a href="https://britannica.com/biography/Caedmon" target="_blank" rel="noopener">https://britannica.com/biography/Caedmon</a> ——第一位古英语基督教诗人、九行赞美诗存于 17 部抄本且有方言差异、为盎格鲁-撒克逊诗歌定下格律基调。</li>
+        <li>Magnanti &amp; Faulkner, Early Medieval England and its Neighbours (2026)：<a href="https://www.cambridge.org/core/journals/early-medieval-england-and-its-n/article/new-earlyninthcentury-manuscript-of-caedmons-hymn-rome-biblioteca-nazionale-centrale-vitt-em-1452-122v/2496FC9C9E4876935BB4190048C7C8A9" target="_blank" rel="noopener">https://www.cambridge.org/core/journals/early-medieval-england-and-its-n/article/new-earlyninthcentury-manuscript-of-caedmons-hymn-rome-biblioteca-nazionale-centrale-vitt-em-1452-122v/2496FC9C9E4876935BB4190048C7C8A9</a> ——罗马抄本抄于 Nonantola、9 世纪前三分之一，第三古老文本、最早嵌进比德拉丁文正文，比德 731 年完成《英吉利教会史》。</li>
+        <li>都柏林圣三一学院 2026-04-30 消息：<a href="https://www.tcd.ie/news_events/articles/2026/caedmons-hymn-discovery/" target="_blank" rel="noopener">https://www.tcd.ie/news_events/articles/2026/caedmons-hymn-discovery/</a> ——罗马抄本断代 800–830 年、现存第三古老，剑桥与圣彼得堡两部较早抄本把古英语写在页边或末尾。</li>
+      </ul>
     </section>
+
     <div class="next-nav">
       <button type="button" data-open="what-is-center"><span>← 上一篇 · NO.012</span><b>何为中心</b></button>
       <button type="button" class="nav-next" data-open="te-awa-tupua"><span>下一篇 · NO.014 →</span><b>一条河有了人脸</b></button>
@@ -1088,11 +1205,11 @@
       <h1>何为中心</h1>
       <p class="standfirst">人类离开中心以后，AI 会坐上那个位置吗？回望认知史，每一次中心倒下，接替它的都不是一位新王。</p>
     </header>
+
     <figure class="article-hero" style="margin-left:0;margin-right:0">
       <img src="assets/img-18.jpg" alt="1661年塞拉里乌斯绘制的哥白尼体系图：太阳居于中心，行星轨道环绕，地球退居行星之列" />
       <figcaption class="caption">1661 年 Andreas Cellarius《和谐大宇宙》中的哥白尼体系图：太阳居中，地球退到行星之列——人类住所第一次被请下中心。图：Andreas Cellarius，公有领域，来源 <a href="https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_CopernicaniFXD.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
     </figure>
-
 
     <div class="prose">
       <p>12 月 11 日，World Science Festival 的节目《Is the Human Mind Ceding Center Stage?》里，陶哲轩与 Brian Greene 谈起人类心智是否正在让出舞台中央。陶哲轩在结尾说，我们正在经历一次“认知的哥白尼革命”，放弃中心位置，未必是最初看起来那样的损失。</p>
@@ -1101,11 +1218,11 @@
       <p>是 AI 吗？机器算得更快，记得更多，写得更流畅。人类从智力舞台中央退下，难道只是为了给另一位主角让座？还是说，中心这个位置本身，正在消失？</p>
       <p>人类不是第一次被请下王座。</p>
       <p>1917 年，弗洛伊德把科学给人类自恋的三次打击排成一列。第一次来自哥白尼：地球不是宇宙中心，人类住所只是一个普通天体。第二次来自达尔文：人不是被单独创造出来、高踞动物之上的物种，而是动物谱系中的一支。第三次来自精神分析：连自我也不是自己家里的主人，无意识的活动并不听从意识指挥。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-19.jpg" alt="达尔文1837年笔记本手稿页：左上角写着 I think，下方画着一棵分叉的演化树" loading="lazy" />
         <figcaption>达尔文 1837 年笔记本 B 第 36 页：左上写着“I think”，下方是他最早画下的演化树——没有阶梯顶端，只有一根共同的干和不断分叉的枝。图：Charles Darwin，公有领域，来源 <a href="https://commons.wikimedia.org/wiki/File:Darwin_Tree_1837.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
       </figure>
-
       <p>弗洛伊德把自己排进哥白尼和达尔文的行列，当然有自抬身价的嫌疑。但这条线索确实成立：人类先失去空间中心，又失去物种中心，最后连心灵内部的统治权也保不住。</p>
       <p>其实早在弗洛伊德之前，18 世纪末的康德已经完成过一次反扑。</p>
       <p>哥白尼把地球移出宇宙中心之后，康德又把人的认知放回经验的中心。他提出，不妨反过来假设：不是我们的认知必须符合对象，而是对象必须符合我们的认知。世界怎样向我们显现，要经过人的感性和知性形式。人类在宇宙中降了格，却在认识论里重新坐回中央：我看不见世界本身，我只能看见经过我的认知结构整理过的世界。</p>
@@ -1168,11 +1285,11 @@
       <h1>预警叫醒了远处的人</h1>
       <p class="standfirst">会宁5.8级地震之后，一个问题绕不过去——震级只有一个，破坏为什么看落点</p>
     </header>
+
     <figure class="article-hero" style="margin-left:0;margin-right:0">
       <img src="assets/img-16.jpg" alt="陕西清涧县二郎岔村雪中的黄土窑洞，窑洞沿黄土坡面一排排开" />
       <figcaption class="caption">陕西清涧县二郎岔村雪中的黄土窑洞（2010 年摄，非会宁现场）。会宁同属黄土高原：冬夜里土屋更保暖，也是这次地震里最脆弱的房子。照片：dayu490301，CC BY 3.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Snowfall_on_Yaodong,_Qingjian_County.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
     </figure>
-
 
     <div class="prose">
       <p>同一场地震，有两种醒法。</p>
@@ -1188,11 +1305,11 @@
 
       <h2>一百零六年前的回声</h2>
       <p>中国地震台网中心组织专家分析说，这次会宁地震位于1920年宁夏海原8.5级地震的九度烈度区内，震中距海原地震震中约110公里。海原大地震发生在1920年12月16日，几乎在同一个星期。它的震级口径至今有出入：中国常用8.5级，现代矩震级估算约7.9级。死亡人数的口径出入更大，旧统计有234,117人，英文维基百科给出的区间是258,707至273,407人。数字对不齐，本身就是灾难的一部分：那一年，很多人住在窑洞里，冬天，山崩，黄土成片滑下来，账根本算不清。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-17.jpg" alt="1920年海原大地震烈度图，震中附近呈黄色高烈度区，向外渐变为绿色" loading="lazy" />
         <figcaption>1920 年海原大地震烈度图（USGS ShakeMap）：会宁位于当年九度烈度区内，距海原震中约 110 公里。图：USGS，公有领域，来源 <a href="https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8E%9F%E5%A4%A7%E5%9C%B0%E9%9C%87%E7%9A%84MMI%E7%83%88%E5%BA%A6%E5%9B%BE.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
       </figure>
-
       <p>把两次地震放在一起，不是说它们是同一条断裂的重复。能确认的只是位置：会宁这片土地，一百多年前已经在九度烈度区里晃过一次。土地记得，房子不一定记得。窑洞换成了土坯房，土坯房旁边盖起了砖房，可到了夜里，人还是回到更暖和的那间土屋里去睡。</p>
 
       <h2>索拉里斯的海洋，盖亚的沉默</h2>
@@ -1241,11 +1358,11 @@
       <h1>墙的历史和未来：它真正的工作，是开门</h1>
       <p class="standfirst">一堵墙最诚实的地方不在砖上，在门上。谁能过、谁要等、谁拿钥匙——从一万年前的耶利哥到手机里的信息流，墙一直在回答这三个问题。</p>
     </header>
+
     <figure class="article-hero" style="margin-left:0;margin-right:0">
       <img src="assets/img-14.jpg" alt="耶利哥 Tell es-Sultan 新石器时代石塔与墙体遗迹的发掘现场，巨石层层叠砌" />
       <figcaption class="caption">耶利哥 Tell es-Sultan 的新石器时代石塔与墙体遗迹：已知最古老的防护墙之一，它挡的可能先是水，不是人。照片：Deror_avi，CC BY-SA 3.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Jericho_Neolitic_Tower_P1190761.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
     </figure>
-
 
     <div class="prose">
       <h2>第一堵墙，可能不是用来防人的</h2>
@@ -1267,11 +1384,11 @@
       <p>公元122年，哈德良皇帝到不列颠后下令修墙。哈德良长城长73英里（80罗马英里，约117公里），从东边的泰恩河畔沃尔森德到西边的鲍内斯，横切整个岛。修了至少六年，守了近300年。</p>
       <p>它最有意思的不是长，是密密麻麻的门。最初设计里，每一罗马英里有一座带守卫的门楼，两座门楼之间还有两座瞭望塔。后来计划改了，14座堡垒直接压到墙线上，堡垒有多个出入口，方便部队向北机动。墙南边又挖了一道叫 Vallum 的土壕沟，保护边防区的后方。</p>
       <p>所以这堵墙同时管两边：北边的人不能随便进来，南边的人也不能随便靠近、穿越、做买卖。帝国要的不是把世界切成两半就完事，它要的是所有穿越都发生在它看得见的地方。墙是分拣机，门是分拣口。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-15.jpg" alt="哈德良长城37号里堡遗迹：低矮的石墙围出院落，草地上留着门道" loading="lazy" />
         <figcaption>哈德良长城 37 号里堡（Milecastle 37）遗迹：长城每英里一座这样的门楼堡垒，穿越只能发生在守卫看得见的地方。照片：Mike Quinn / Geograph，CC BY-SA 2.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Milecastle_37_-_geograph.org.uk_-_526779.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
       </figure>
-
       <p>今天很多边境墙也是这样。研究边境墙的政治地理学者伊丽莎白·瓦莱指出，现代边境墙通常不只是砌体，还包括传感器、巡逻路、照明、摄像头、检查站和无人机。砖越来越少，眼睛越来越多。墙从“你过不去”变成“你一靠近，我就知道”。</p>
 
       <h2>柏林墙把方向掉转了</h2>
@@ -1343,20 +1460,20 @@
       <h1>数据不能当水喝，然后呢？</h1>
       <p class="standfirst">抗议能逼一家公司改图纸。破局要改的，是图纸背后的账。</p>
     </header>
+
     <figure class="article-hero" style="margin-left:0;margin-right:0">
       <img src="assets/img-12.jpg" alt="数据中心机房内两排黑色服务器机柜之间的通道，机柜指示灯密布" />
       <figcaption class="caption">数据中心机房内的服务器机柜通道（维基媒体服务器，2012 年摄）。每一排机柜吃进去的电，最后都变成要排出去的热。照片：Helpameout，CC BY-SA 3.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Servers-0051_10.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
     </figure>
 
-
     <div class="prose">
       <p>2023 年，乌拉圭遭遇 74 年来最严重的旱灾。首都蒙得维的亚的自来水咸得难以下咽，公共卫生部门建议孕妇和慢性病患者别喝，有条件的家庭拿矿泉水冲奶粉。就在这时，人们得知谷歌计划在该国南部建一座数据中心，原方案每天最多要用 760 万升水给服务器降温，取自公共饮用水系统，相当于 5.5 万人一天的生活用水。</p>
       <p>这个数字不是谷歌主动公布的。当地学者和水资源团体打官司，才把文件从环境部手里要出来。后来谷歌修改了方案，缩小规模，改用空气冷却。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-13.jpg" alt="2023年6月乌拉圭 Paso Severino 水库卫星图：绿色农田之间，水库只剩一条细细的深色河道" loading="lazy" />
         <figcaption>2023 年 6 月 13 日 Landsat 9 拍下的乌拉圭 Paso Severino 水库，摄于政府宣布水危机一周后：旱灾中水位骤降，库区只剩一条细线。图：NASA，公有领域，来源 <a href="https://commons.wikimedia.org/wiki/File:Reserva_Paso_Severino_(Uruguay)_Junio_2023.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
       </figure>
-
       <p>类似的故事这几年在很多地方重演。《南风窗》最近的一篇报道把它们串在了一起：墨西哥克雷塔罗州的一些居民一周只有三天有水，附近却立着微软、谷歌、亚马逊的数据中心；肯尼亚总统鲁托谈起微软和 G42 的项目时说，要让它运转，恐怕得让半个国家断电——这句话后来被分析人士指为夸大：项目一期只有 100 兆瓦，鲁托说的 1000 兆瓦是远期满负荷规模。印度维沙卡帕特南则有因项目失去土地的农民抗议，要求兑现补偿承诺；“数据不能当水喝”是这场争论里流传的一句标语，与农民抗议并非同一件事。</p>
       <p>故事讲到这里，通常就停在愤怒上。这篇想多问一句：然后呢？有没有哪条路，能让算力扩张不再先从穷人的水箱和电表里扣钱？</p>
 
@@ -1431,11 +1548,11 @@
         <div class="olo-block" role="img" aria-label="最接近 olo 的屏幕色 #00ffcc 色块"></div>
         <figcaption>这是研究者给出的最接近的屏幕色 #00ffcc。真正的 olo，屏幕显示不出来。</figcaption>
       </figure>
+
       <figure class="inline-fig">
         <img src="assets/img-10.jpg" alt="人眼感光细胞光谱敏感度曲线图：S、M、L三型视锥曲线与视杆曲线大面积重叠" loading="lazy" />
         <figcaption>人眼感光细胞的光谱敏感度：S、M、L 三型视锥的曲线大面积重叠，M 型几乎从不单独响应——olo 绕开的正是这道重叠。图：Blume、Garbazza &amp; Spitschan（2019），CC BY 4.0，来源 <a href="https://commons.wikimedia.org/wiki/File:Overview_of_the_retina_photoreceptors_(b).png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
       </figure>
-
 
       <p>2025 年 4 月，加州大学伯克利分校的一个团队在《科学·进展》发表论文，宣布五名受试者看见了一种自然光里不存在的颜色。他们形容它蓝绿、孔雀绿，饱和得过分。团队成员奥斯汀·罗尔达说，最饱和的自然颜色跟它一比，都显得苍白。另一位成员任·吴（Ren Ng）用了个日常的比方：假如你一辈子只见过粉红、浅粉、淡粉，某天有人穿着一件浓烈得多的粉红走进来，告诉你，这叫红色。</p>
       <p>听起来像噱头。可这件事有意思的地方，恰恰在于它不是在世界里发现了一种新颜料，而是在人的眼睛里，绕开了一道进化留下的限制。</p>
@@ -1447,11 +1564,11 @@
       <h2>先给每只眼睛画一张地图</h2>
       <p>要做到这一点，得先知道每颗视锥细胞在哪儿、是哪一型。每个人的视网膜排布都不一样，所以团队先为每位受试者绘制专属的细胞地图，再用一套叫 Oz 的系统，追踪眼球细微的抖动，把极小剂量的激光脉冲逐个送到选定的细胞上，一次能控制上千个感光细胞。激光本身只有一种颜色，类似绿色激光笔；但它打中谁，决定了你看见什么。</p>
       <p>名字 Oz 来自《绿野仙踪》：翡翠城绿得耀眼，访客要戴绿眼镜——而在原著里，那不过是巫师的骗局。伯克利这群人反过来，想做一次真的。</p>
+
       <figure class="inline-fig">
         <img src="assets/img-11.jpg" alt="1900年《绿野仙踪》初版插图：小狗托托站在翡翠城的绿色城门前" loading="lazy" />
         <figcaption>《绿野仙踪》1900 年初版插图：托托与翡翠城。Oz 系统的名字借自这里——原著里翡翠城的绿是巫师的骗局，这次他们想做一次真的。图：W. W. Denslow，公有领域，来源 <a href="https://commons.wikimedia.org/wiki/File:Emerald_City.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
       </figure>
-
       <p>当激光主要只打 M 型细胞时，五名受试者看见了 olo。这个名字来自坐标 010：L 关、M 开、S 关。看见的色块并不大，罗尔达说，把食指指甲伸到一臂之外，大概就是那个尺寸。他补了一句：如果可以，他们想把它铺满整个视野，像 IMAX。</p>
       <p>检验它是不是“新”的方法很朴素：旁边放一块普通蓝绿，让受试者去配。配不上。最后只能往 olo 里掺白光，把它冲淡，才勉强和普通颜色对上。</p>
       <p>还有个对照实验。研究者故意把激光打偏一点，让脉冲随机落到各种细胞上，olo 立刻消失，变回激光本身的普通绿色。共同作者汉娜·多伊尔说，那一瞬间，普通绿甚至看起来发黄——差距就是这么大。</p>
