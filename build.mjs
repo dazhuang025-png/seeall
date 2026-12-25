@@ -64,6 +64,16 @@ if (!html.includes('jianjian.js')) {
   const js = '<script defer src="jianjian.js"></script>';
   html = html.includes('</body>') ? html.replace('</body>', `${js}\n</body>`) : html + js;
 }
+// Per-article view counts （阅读量， 2026-12-25): same injection pattern.
+// views.js renders counts on the cards/reader and reports opens to
+// /api/views (Blob-backed, see api/views.js). Daily sync must never
+// delete views.js or api/views.js, or the displayed counts vanish.
+// This is separate from Vercel Analytics above, which only feeds the
+// Vercel dashboard and shows nothing on the page.
+if (!html.includes('views.js')) {
+  const js = '<script defer src="views.js"></script>';
+  html = html.includes('</body>') ? html.replace('</body>', `${js}\n</body>`) : html + js;
+}
 
 /* ------------------------------------------------------------------ */
 /* Per-article standalone pages + SEO meta (2026-12-14, absorbing     */
@@ -135,6 +145,7 @@ await copyFile('guestbook.js', 'dist/guestbook.js');
 await copyFile('guestbook.css', 'dist/guestbook.css');
 await copyFile('reader-fix.js', 'dist/reader-fix.js');
 await copyFile('reader-fix.css', 'dist/reader-fix.css');
+await copyFile('views.js', 'dist/views.js');
 await copyFile('jianjian.js', 'dist/jianjian.js');
 await copyFile('jianjian.css', 'dist/jianjian.css');
 await mkdir('dist/jianjian', { recursive: true });
@@ -339,6 +350,7 @@ ${body}
 </footer>
 ${standaloneScript}
 <script defer src="/guestbook.js"></script>
+<script defer src="/views.js"></script>
 ${analytics}
 </body>
 </html>
