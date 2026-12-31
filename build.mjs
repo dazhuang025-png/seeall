@@ -148,6 +148,11 @@ await copyFile('reader-fix.css', 'dist/reader-fix.css');
 await copyFile('views.js', 'dist/views.js');
 await copyFile('jianjian.js', 'dist/jianjian.js');
 await copyFile('jianjian.css', 'dist/jianjian.css');
+// Site-verification files (WeChat appeal 2026-12-31, etc.): any .txt at
+// the repo root must be served from the site root, so copy it into dist/.
+for (const name of await readdir('.')) {
+  if (name.endsWith('.txt')) await copyFile(name, path.join('dist', name));
+}
 await mkdir('dist/jianjian', { recursive: true });
 for (const name of await readdir('jianjian')) {
   if (!name.endsWith('.b64')) continue;
